@@ -40,7 +40,7 @@ jobs:
       - name: 清理快照误入的 macOS AppleDouble 元数据文件
         # ._ * 是 macOS 资源叉元数据、不是源码；留在检出目录会让契约门禁误报「缺少首行用途」。
         # 只删 CI 检出副本，不改仓库内容；下次快照应从源头排除这类文件，届时可删本步。
-        run: find . -path ./.git -prune -o -name '._*' -type f -print -delete
+        run: find . -name '._*' -type f -not -path './.git/*' -print -delete
 
       - name: 安装 Node 22
         uses: actions/setup-node@v4
