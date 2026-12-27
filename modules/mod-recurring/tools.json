@@ -1,0 +1,67 @@
+[
+  {
+    "name": "propose_recurring_or_bill",
+    "handler": "recurring.propose_recurring_or_bill",
+    "tier": 1,
+    "description": "Draft or update a recurring_entry template (weekly/biweekly/monthly/quarterly/yearly income or expense), an accounts-payable vendor bill, or a financial reminder. The kernel computes tax and totals in integer cents. Creates a pending proposal card for owner confirmation; supports dry_run and idempotency_key.",
+    "inputSchema": {
+      "type": "object",
+      "required": ["idempotency_key", "doc_type"],
+      "properties": {
+        "idempotency_key": { "type": "string", "description": "Stable unique key for this intent; retries with the same key never duplicate." },
+        "dry_run": { "type": "boolean", "default": false, "description": "Simulate only: returns computed amounts and diff without writing." },
+        "doc_type": { "type": "string", "enum": ["recurring_entry", "bill", "reminder"], "description": "Document type under mod-recurring." },
+        "doc_id": { "type": "string", "description": "Existing draft document id to update. Omit to create a new document." },
+        "title": { "type": "string", "description": "Template name or reminder title (for bill, falls back to vendor)." },
+        "vendor": { "type": "string", "description": "Vendor/counterparty display name (required for bill)." },
+        "bill_number": { "type": "string", "description": "Vendor's external bill reference number." },
+        "direction": { "type": "string", "enum": ["expense", "income"], "default": "expense", "description": "recurring_entry only: expense or income." },
+        "frequency": { "type": "string", "enum": ["once", "weekly", "biweekly", "monthly", "quarterly", "yearly"], "description": "Schedule cadence (default monthly for recurring_entry, once for reminder)." },
+        "day_of_month": { "type": "integer", "minimum": 1, "maximum": 31 },
+        "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "date": { "type": "string", "format": "date", "description": "Document / issue / start date YYYY-MM-DD (default today)." },
+        "due_date": { "type": "string", "format": "date", "description": "Due date YYYY-MM-DD (for bill, defaults to date + terms_days)." },
+        "terms_days": { "type": "integer", "minimum": 0, "default": 30 },
+        "amount": { "type": ["number", "string"], "description": "Amount in major currency units (required for bill and recurring_entry; optional for reminder)." },
+        "amount_is_gross": { "type": "boolean", "default": true, "description": "true if amount includes sales tax." },
+        "tax_rate": { "type": "number", "description": "Override tax rate as fraction (e.g. 0.13). Default: book's regional rate if tax-registered, else 0." },
+        "tax_exempt": { "type": "boolean", "default": false },
+        "expense_account": { "type": "string", "description": "Account code for bill expense (default matched merchant rule or 9270)." },
+        "payable_account": { "type": "string", "description": "AP account code for bill (default 2100)." },
+        "category_account": { "type": "string", "description": "Expense or revenue account code for recurring_entry." },
+        "payment_account": { "type": "string", "description": "Bank/card account code for recurring_entry (default 1000)." },
+        "priority": { "type": "string", "enum": ["urgent_important", "important_not_urgent", "urgent_not_important", "not_urgent_not_important"], "default": "important_not_urgent" },
+        "lead_days": { "type": "integer", "minimum": 0, "default": 7 },
+        "linked_doc_id": { "type": "string" },
+        "active": { "type": "boolean", "default": true },
+        "drive_file_id": { "type": "string", "description": "Google Drive file id of the vendor bill attachment." },
+        "memo": { "type": "string" },
+        "reasoning": { "type": "string" },
+        "source_ref": { "type": "string" }
+      }
+    }
+  },
+  {
+    "name": "propose_pay_bill",
+    "handler": "recurring.propose_pay_bill",
+    "tier": 1,
+    "description": "Propose paying an open vendor bill (partial or full). Debits Accounts Payable 2100 (if already accrued on issue) or Expense + ITC (if unposted draft/legacy bill) and credits Bank/Card (default 1000). Tier 2 when >= 1,000.00. Supports dry_run and idempotency_key.",
+    "inputSchema": {
+      "type": "object",
+      "required": ["idempotency_key"],
+      "properties": {
+        "idempotency_key": { "type": "string", "description": "Stable unique key for this payment intent." },
+        "dry_run": { "type": "boolean", "default": false, "description": "Simulate only: returns the ledger diff without writing." },
+        "bill_id": { "type": "string", "description": "Target bill document id. Omit to match by vendor (and optional amount)." },
+        "vendor": { "type": "string", "description": "Vendor name when bill_id is omitted." },
+        "amount": { "type": ["number", "string"], "description": "Payment amount in major currency units; defaults to full remaining balance when bill_id is given." },
+        "date": { "type": "string", "format": "date", "description": "Payment date YYYY-MM-DD (default today)." },
+        "payment_account": { "type": "string", "default": "1000", "description": "1000 bank (default) or 2000 credit card." },
+        "drive_file_id": { "type": "string", "description": "Google Drive file id of payment proof." },
+        "memo": { "type": "string" },
+        "reasoning": { "type": "string" },
+        "source_ref": { "type": "string" }
+      }
+    }
+  }
+]

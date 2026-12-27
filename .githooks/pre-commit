@@ -1,0 +1,3 @@
+#!/bin/sh
+# 用途：可移植 Git pre-commit 钩子入口，委托 scripts/pre-commit-fast.mjs 执行色彩门禁与代码地图同步。
+exec node scripts/pre-commit-fast.mjs

@@ -1,0 +1,19 @@
+{
+  "id": "taxpack-2026",
+  "name": "CA/US 2026 税率与工资规则包",
+  "summary": "加拿大 T4127/T2125/GIFI/GST 与美国 Pub 15-T/FICA/州地税/里程表",
+  "kind": "taxpack",
+  "countries": [
+    "CA",
+    "US"
+  ],
+  "entry": "taxpack.json",
+  "version": "2026.4.0",
+  "dependencies": [],
+  "contentSha256": "6c26286db0ead1e615088f92646fd60eb41f7d28751928d844ce76be2c7175a5",
+  "signature": {
+    "alg": "ed25519",
+    "keyId": "obb-taxpack-ed25519-2026-1",
+    "sig": "16907da73e6b1f79251dc0e8459de6b3c78a34f4e7694e34eb9e466e0520414da03c1167a62f448fe93d1b590d0026a700b1ad3be4b52a6243bfedc13f730607"
+  }
+}

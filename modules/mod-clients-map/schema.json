@@ -1,0 +1,29 @@
+{
+  "contactGeocodeStorage": {
+    "table": "contacts",
+    "column": "geocode_json",
+    "fields": ["addressFp", "status", "lat", "lng", "updatedAt"],
+    "syncVia": "contacts"
+  },
+  "docTypes": {
+    "site_visit": {
+      "fields": {
+        "contactId": { "type": "string" },
+        "contactName": { "type": "string", "required": true },
+        "address": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "purpose": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "stateMachine": {
+        "draft": ["issued", "void"],
+        "issued": ["void", "draft"],
+        "void": ["archived", "draft"],
+        "archived": ["draft"]
+      },
+      "lockedStatuses": ["issued", "void", "archived"]
+    }
+  },
+  "posting": {}
+}

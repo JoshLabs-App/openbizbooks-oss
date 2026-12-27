@@ -1,0 +1,64 @@
+{
+  "docTypes": {
+    "employee": {
+      "fields": {
+        "name": { "type": "string", "required": true },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "country": { "type": "string" },
+        "province": { "type": "string" },
+        "state": { "type": "string" },
+        "frequency": { "type": "string", "enum": ["weekly", "biweekly", "semimonthly", "monthly"] },
+        "grossPayCents": { "type": "integer", "required": true },
+        "grossPay": { "type": "decimal" },
+        "localTaxCode": { "type": "string" },
+        "td1": { "type": "object" },
+        "w4": { "type": "object" },
+        "ytd": { "type": "object" }
+      },
+      "stateMachine": {
+        "draft": ["issued", "void"],
+        "issued": ["void", "draft"],
+        "void": ["archived", "draft"],
+        "archived": ["draft"]
+      },
+      "lockedStatuses": ["issued", "void", "archived"]
+    },
+    "pay_run": {
+      "fields": {
+        "payDate": { "type": "string", "required": true },
+        "periodStart": { "type": "string" },
+        "periodEnd": { "type": "string" },
+        "country": { "type": "string" },
+        "statutory": { "type": "boolean" },
+        "mode": { "type": "string" },
+        "complianceNotice": { "type": "string" },
+        "payslips": { "type": "array" },
+        "grossCents": { "type": "integer" },
+        "employeeWithheldCents": { "type": "integer" },
+        "employerContribCents": { "type": "integer" },
+        "payrollLiabilitiesCents": { "type": "integer" },
+        "netPayCents": { "type": "integer" },
+        "totalExpenseCents": { "type": "integer" },
+        "memo": { "type": "string" }
+      },
+      "stateMachine": {
+        "draft": ["issued", "void"],
+        "issued": ["void", "draft"],
+        "void": ["archived", "draft"],
+        "archived": ["draft"]
+      },
+      "lockedStatuses": ["issued", "void", "archived"]
+    }
+  },
+  "posting": {
+    "pay_run.issue": {
+      "debit": [{ "account": "9060", "amount": "total_expense_cents" }],
+      "credit": [
+        { "account": "2300", "amount": "payroll_liabilities_cents" },
+        { "account": "1000", "amount": "net_pay_cents" }
+      ]
+    },
+    "pay_run.revert_to_draft": { "reverse": "all_postings" }
+  }
+}

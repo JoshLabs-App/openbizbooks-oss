@@ -1,0 +1,381 @@
+/* 用途：界面重做层（最后加载）：底栏四栏+正中「交给 Bibi」、页头、单据分段、弹层外壳、AI 同事卡片语气；逐步取代旧页面里各写一套的样式。只用 tokens.css 令牌。 */
+
+/* ---------- 底栏：今天 / 账本 /（交给 Bibi）/ 单据 / 报税 ---------- */
+nav.mobile-bottom-nav { padding-top: var(--space-1) !important; background: var(--bg-surface) !important; border-top: 1px solid var(--border-subtle) !important; box-shadow: none !important; align-items: flex-end !important; }
+nav.mobile-bottom-nav .mobile-nav-item { min-height: var(--tap-min) !important; min-width: var(--tap-min) !important; touch-action: manipulation; transition: transform var(--dur-fast) var(--ease-out), color var(--dur-base) var(--ease-out); }
+nav.mobile-bottom-nav .mobile-nav-item:active { transform: scale(0.94); }
+nav.mobile-bottom-nav .mobile-nav-item .nav-label { font-size: var(--fs-2xs) !important; font-weight: var(--fw-medium) !important; }
+nav.mobile-bottom-nav .mobile-nav-item.active .nav-label { font-weight: var(--fw-semibold) !important; }
+nav.mobile-bottom-nav { z-index: 41 !important; }
+nav.mobile-bottom-nav .nav-assist { margin-top: calc(-1 * var(--space-3)); color: var(--text-secondary) !important; }
+nav.mobile-bottom-nav .nav-assist-orb { width: 56px; height: 56px; border-radius: var(--radius-full); background: var(--bg-surface); border: 2px solid var(--brand-teal); box-shadow: var(--shadow-md); display: grid; place-items: center; overflow: hidden; transition: transform var(--dur-fast) var(--ease-out); }
+nav.mobile-bottom-nav .nav-assist-orb img { width: 44px; height: 44px; border-radius: var(--radius-full); object-fit: cover; pointer-events: none; }
+nav.mobile-bottom-nav .nav-assist:active .nav-assist-orb { transform: scale(0.92); }
+nav.mobile-bottom-nav .nav-assist svg { width: auto !important; height: auto !important; }
+
+/* 悬浮头像与旧「呼吸钮」整体下线；账本页右下 + 号由底栏中间入口取代 */
+.obb-breathe-dock { display: none !important; }
+#pane-ledger .jm-plus-fab { display: none; }
+
+/* ---------- 页头与单据分段 ---------- */
+.ui-page-head { padding-left: 0; padding-right: 0; }
+.ui-doc-switch { width: 160px; margin: 0; flex: none; }
+.ui-doc-switch button { min-height: var(--tap-min); }
+body[data-active-tab="invoices"] #pane-invoices > .ui-page-head, body[data-active-tab="payroll"] #pane-payroll > .ui-page-head { padding-top: var(--space-2); }
+
+.ui-sheet-body { padding-bottom: var(--space-2); }
+
+/* ---------- 交给 Bibi ---------- */
+.ui-assist-lead { margin: 0 0 var(--space-3); font-size: var(--fs-sm); line-height: var(--lh-body); color: var(--text-tertiary); }
+.ui-assist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-3); }
+.ui-assist-tile { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-height: 96px; padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-lg); background: var(--bg-subtle); color: var(--text-primary); font: inherit; text-align: left; }
+.ui-assist-ic { width: var(--tap-min); height: var(--tap-min); margin: calc(-1 * var(--space-1)) 0 0 calc(-1 * var(--space-1)); display: grid; place-items: center; color: var(--brand-teal); }
+.ui-assist-t { font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+.ui-assist-s { font-size: var(--fs-xs); color: var(--text-tertiary); }
+.ui-assist-manual { border-radius: var(--radius-lg); background: var(--bg-subtle); }
+.ui-assist-manual .ui-cell-main { display: flex; flex-direction: column; }
+.ui-assist-manual .ui-cell-title { font-size: var(--fs-md); font-weight: var(--fw-medium); }
+.ui-assist-manual .ui-cell-sub { font-size: var(--fs-xs); color: var(--text-tertiary); margin-top: var(--space-1); }
+
+/* 页头与页面内容左右对齐（内容区已有 16px 内边距时页头不再加） */
+.workbench-tab-panel > .ui-page-head { padding-left: var(--space-4); padding-right: var(--space-4); }
+/* 三点分页指示器与底栏重复、没有手势对应：下线 */
+.jm-page-dots { display: none !important; }
+
+/* ---------- 首页：AI 同事汇报为主，本月数字为辅 ---------- */
+.ui-month-strip { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2); width: 100%; min-width: 0; box-sizing: border-box; border: 0; text-align: left; font: inherit; color: var(--text-primary); }
+.ui-month-main { display: flex; flex-direction: column; gap: var(--space-1); }
+.ui-month-lab { font-size: var(--fs-xs); color: var(--text-tertiary); }
+.ui-month-side { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: baseline; font-size: var(--fs-xs); color: var(--text-tertiary); }
+.ui-month-side b { font-size: var(--fs-md); }
+#wb-today-hero { margin-bottom: var(--space-3); }
+
+/* ---------- AI 填好的表（已入账卡片里可展开） ---------- */
+.ui-filled-form { margin-top: var(--space-2); font-size: var(--fs-sm); }
+.ui-filled-form > summary { min-height: var(--tap-min); display: flex; align-items: center; color: var(--brand-teal); font-weight: var(--fw-medium); list-style: none; cursor: pointer; }
+.ui-filled-form > summary::-webkit-details-marker { display: none; }
+.ui-filled-grid { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-3); margin: 0; padding: var(--space-3); border-radius: var(--radius-md); background: var(--bg-subtle); }
+.ui-filled-grid dt { color: var(--text-tertiary); }
+.ui-filled-grid dd { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+.ui-filled-note { margin: var(--space-2) 0 0; font-size: var(--fs-xs); color: var(--text-tertiary); line-height: var(--lh-body); }
+
+/* ---------- 设置里的偏好行 ---------- */
+.ui-pref-group { padding: var(--space-2) var(--space-4); }
+.ui-field-seg { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2) 0; }
+.ui-field-seg-label { font-size: var(--fs-sm); color: var(--text-secondary); }
+.ui-pref-note { margin: var(--space-2) 0; font-size: var(--fs-xs); line-height: var(--lh-body); color: var(--text-tertiary); }
+
+/* ---------- 所有 modal() 弹层：小屏自底部滑入，抓手区可下拉关闭 ---------- */
+@keyframes ui-sheet-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 640px) { .modal-overlay.active .modal-window { animation: ui-sheet-in var(--dur-sheet) var(--ease-out); touch-action: pan-y; } }
+@media (prefers-reduced-motion: reduce) { .modal-overlay.active .modal-window { animation: none; } }
+
+/* 页面切换淡入（120ms），不依赖悬停 */
+@keyframes ui-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.workbench-tab-panel.active { animation: ui-fade-in var(--dur-fast) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .workbench-tab-panel.active { animation: none; } }
+
+/* ---------- 触控目标 ≥ 44pt（实测扫描 scripts/ui-scan.js 得出的清单；日历格子除外，它是密集网格） ---------- */
+.btn, .btn-sm, .btn-xs, .jm-chip, .jm-mod-tab, .seg-btn, select.mf-input, .muse-seg-btn, .m-nav-back, .jm-home-icon-btn, .jm-inv-circle-btn,
+.jm-search-fab, .muse-composer-btn, .muse-circle-btn, .muse-name-pill, .muse-sync-chip, .muse-duo-icon-btn, .jm-home-back-pill, .jm-cal-nav, .jm-mini-link, .jm-home-link-btn, .jm-inbox-act {
+  min-height: var(--tap-min) !important; min-width: var(--tap-min) !important; box-sizing: border-box;
+}
+.btn-xs, .jm-chip { padding-left: var(--space-3); padding-right: var(--space-3); }
+.muse-top-inner .muse-circle-btn, .muse-top-inner .muse-duo-icon-btn { display: inline-flex; align-items: center; justify-content: center; }
+
+details.muse-keypad-fold > summary { min-height: var(--tap-min); display: flex; align-items: center; justify-content: space-between; }
+.ui-chev { width: var(--space-4); height: var(--space-4); transition: transform var(--dur-base) var(--ease-out); }
+details[open] > summary .ui-chev { transform: rotate(180deg); }
+.m-nav-back { display: inline-flex; align-items: center; gap: var(--space-1); }
+
+/* 大金额不撑破版面（实测 $1,094,707.63 曾把首页撑宽）：容器可收缩，大数字随宽度缩小 */
+.colleague-layout > *, #wb-today-hero, .ui-month-main { min-width: 0; max-width: 100%; }
+.ui-month-main .ui-amount.is-hero { font-size: clamp(var(--fs-2xl), 8.5vw, var(--fs-hero)); overflow-wrap: anywhere; }
+#wb-today-hero.today-hero { background: none; border: 0; box-shadow: none; padding: 0; }
+
+/* ---------- 桌面宽屏（≥1024）：账本是「左列表 + 右详情」双栏，内容区放宽；右栏已有操作，行内小按钮不再重复 ---------- */
+@media (min-width: 961px) { .jm-tx-inline-ops { display: none !important; } }
+@media (min-width: 1024px) {
+  html:not([data-obb-phone-model="1"]) body[data-active-tab="ledger"] .workbench-main { max-width: 1040px !important; }
+  html:not([data-obb-phone-model="1"]) body[data-active-tab="invoices"] .workbench-main,
+  html:not([data-obb-phone-model="1"]) body[data-active-tab="payroll"] .workbench-main { max-width: 1040px !important; }
+}
+.m-nav-act, .m-cell-input, .muse-sidechat-btn, .muse-profile-tab, .muse-profile-edit-btn, .obb-picker-search { min-height: var(--tap-min) !important; box-sizing: border-box; }
+.m-nav-act, .muse-profile-edit-btn { min-width: var(--tap-min) !important; display: inline-flex; align-items: center; justify-content: center; }
+.jm-cal-day { min-height: calc(var(--tap-min) - var(--space-1)) !important; }
+.m-nav-act { height: var(--tap-min) !important; }
+.m-cell-select { min-height: var(--tap-min) !important; box-sizing: border-box; }
+details > summary { min-height: var(--tap-min); display: flex; align-items: center; }
+.ui-seg { flex-wrap: wrap; }
+.ui-seg button { white-space: nowrap; flex: 1 1 auto; }
+
+/* ---------- 行左滑 ---------- */
+.ui-swipe-row { position: relative; overflow: hidden; touch-action: pan-y; }
+.ui-swipe-content { background: var(--bg-surface); display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.ui-swipe-actions { position: absolute; top: 0; right: 0; bottom: 0; display: flex; }
+.ui-swipe-btn { width: 72px; height: auto; min-height: 0; align-self: stretch; border-radius: 0; border: 0; padding: 0; color: var(--text-on-brand); font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.ui-swipe-btn.is-edit { background: var(--brand-teal); }
+.ui-swipe-btn.is-del { background: var(--expense-solid); }
+[data-swipe-id] { touch-action: pan-y; }
+
+/* ---------- 下拉刷新指示 ---------- */
+.ui-ptr { position: fixed; top: calc(env(safe-area-inset-top, 0px) + var(--space-8)); left: 50%; width: var(--space-8); height: var(--space-8); margin-left: calc(-1 * var(--space-4)); border-radius: var(--radius-full); background: var(--bg-surface); box-shadow: var(--shadow-md); display: grid; place-items: center; opacity: 0; z-index: 70; pointer-events: none; transform: translate(-50%, 0); }
+.ui-ptr-dot { width: var(--space-4); height: var(--space-4); border: 2px solid var(--border-default); border-top-color: var(--brand-teal); border-radius: var(--radius-full); }
+.ui-ptr.is-ready .ui-ptr-dot { border-top-color: var(--income-solid); }
+.ui-ptr.is-spin .ui-ptr-dot { animation: ui-spin 0.7s linear infinite; }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+
+/* ---------- 页面转场：按页签顺序左右推入（前进从右、后退从左）；覆盖前面的纯淡入 ---------- */
+@keyframes ui-slide-fwd { from { opacity: 0; transform: translateX(var(--space-6)); } to { opacity: 1; transform: none; } }
+@keyframes ui-slide-back { from { opacity: 0; transform: translateX(calc(-1 * var(--space-6))); } to { opacity: 1; transform: none; } }
+body[data-nav-dir="fwd"] .workbench-tab-panel.active { animation: ui-slide-fwd var(--dur-base) var(--ease-out); }
+body[data-nav-dir="back"] .workbench-tab-panel.active { animation: ui-slide-back var(--dur-base) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { body[data-nav-dir] .workbench-tab-panel.active { animation: none; } .ui-swipe-content { transition: none !important; } }
+
+/* ---------- 骨架屏（启动到首次渲染、网络读取时的占位） ---------- */
+.ui-skel-list { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) 0; }
+.ui-skel-hero { height: var(--space-16); border-radius: var(--radius-lg); }
+.ui-skel-row { height: var(--space-12); border-radius: var(--radius-md); }
+
+/* 手机状态栏：无顶栏的页签（账本 / 单据 / 报税 / 工具箱）内容整体让出状态栏高度，页面大标题不压在时间 / 电量上 */
+html body[data-active-tab]:not([data-active-tab="home"]) .workbench-main { padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-1)) !important; box-sizing: border-box; }
+@media (min-width: 769px) { html body[data-active-tab]:not([data-active-tab="home"]) .workbench-main { padding-top: var(--space-2) !important; } }
+
+/* 视觉很小但要好点：用透明扩展层把可点区域撑到 ≥44pt（单据勾选框、回执里的「看原图」链接） */
+.jm-order-chk, .de-link-btn { position: relative; }
+.jm-order-chk::after, .de-link-btn::after { content: ""; position: absolute; inset: calc(-1 * var(--space-3)); }
+
+/* ===== 全面简化（D-309）：一屏一个主角，少卡片边框与阴影，用留白与字号层级分组 ===== */
+.jm-log-summary, .jm-grouped-card, .jm-flat-summary, .jm-list-stack, .jm-tax-profit-card, .jm-tax-card, .tb-card, .m-group, .obb-peace-strip, .dry-run-collapsible { border-color: transparent !important; box-shadow: none !important; }
+.mf-tabs, .jm-mod-pager, .muse-seg-capsule { border-color: transparent !important; }
+/* 首页顶栏：头像与电话 / 相机重复（拍、说都在「交给 Bibi」里）→ 只留头像一个入口；名字胶囊只在 Bibi 工作中才出现 */
+.muse-right-duo { display: none !important; }
+.muse-name-pill:not(:has(.muse-pill-status-row:not([hidden]))) { display: none; }
+.muse-avatar-btn { width: calc(var(--space-8) + var(--space-6)); height: calc(var(--space-8) + var(--space-6)); min-height: 0; box-shadow: none; }
+.muse-top-chrome { height: calc(env(safe-area-inset-top, 0px) + var(--space-16)); }
+.muse-companion-anchor { top: calc(env(safe-area-inset-top, 0px) + var(--space-2)); }
+body[data-active-tab="home"] .workbench-main { padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-16) + var(--space-2)) !important; }
+/* 单据页低频图标（客户地图 / 路线 / 导出）：去掉实心圆，改成安静的描边图标 */
+.jm-inv-circle-btn { background: transparent !important; color: var(--text-secondary) !important; box-shadow: none !important; border: 0 !important; }
+.jm-inv-actions-row { gap: var(--space-1); }
+
+/* D-309：侧栏行左对齐 */
+.muse-drawer-nav-item, .muse-drawer-nav-item span { text-align: left; }
+.muse-drawer-nav-item { display: flex; align-items: center; }
+
+/* D-309 第二轮：工具箱卡片只留「打开」，收起/移除要点「整理」才出现 */
+.tb-section-row { display: flex; align-items: center; justify-content: space-between; }
+.tb-wrap:not(.tb-editing) .tb-actions .btn-ghost { display: none; }
+
+/* D-309 第二轮：报税页——利润并入收支卡，不再单独染色；说明文字沉到页底 */
+.jm-tax-profit-card, .jm-tax-profit-card.is-loss { background: transparent; padding-top: var(--space-2); padding-bottom: var(--space-3); margin-bottom: 0; }
+.jm-tax-more > summary { cursor: pointer; list-style: none; }
+.jm-tax-more > summary::-webkit-details-marker { display: none; }
+.jm-tax-more[open] > summary { margin-bottom: var(--space-3); }
+.jm-tax-disclaimer { margin-top: var(--space-3); text-align: center; color: var(--text-tertiary); font-size: var(--fs-xs); }
+.m-cell[hidden], .btn[hidden] { display: none !important; }
+
+/* =====================================================================
+   界面精修（docs/UI-POLISH.md）：最后一层，只用令牌。
+   规则：页面底色 → 卡片 → 卡内嵌块 三层，深浅两套都是「越往上越亮」；
+        一屏只有一种主按钮（品牌青）；选中态只有一种写法；每张卡只声明一次层次（浅色靠阴影，深色靠发丝边）。
+   ===================================================================== */
+
+/* ---------- 一、页面底色与卡片层次 ---------- */
+body, body[data-active-tab], body[data-active-tab] .workbench-main { background: var(--bg-page); }
+.jm-period-bar-row, .jm-page-frame .jm-period-strip, .jm-page-frame .jm-pay-topbar { background: var(--bg-page); }
+/* 深色里没有「阴影」这回事：卡片靠一条发丝边与页面分开，浅色靠阴影，二选一 */
+[data-theme="dark"] .jm-flat-summary, [data-theme="dark"] .jm-log-summary, [data-theme="dark"] .jm-list-stack, [data-theme="dark"] .jm-tax-card, [data-theme="dark"] .tb-card, [data-theme="dark"] .jm-ov-flat-card { box-shadow: none; border: 1px solid var(--border-subtle) !important; }
+
+/* ---------- 二、控件：一种主按钮、一种选中态、一种分段 ---------- */
+.btn-primary, .btn-approve { background: var(--brand-teal); color: var(--text-on-brand); }
+.btn { font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+.btn-sm { font-size: var(--fs-sm); }
+.btn-xs { font-size: var(--fs-xs); }
+.btn, .jm-chip, .jm-mod-tab, .seg-btn, .muse-seg-btn, .jm-fab, .jm-search-fab, .quick-cat-chip, .suggestion-chip {
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+.btn:active, .jm-chip:active, .jm-fab:active, .jm-search-fab:active, .quick-cat-chip:active, .suggestion-chip:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .btn:active, .jm-chip:active, .jm-fab:active, .jm-search-fab:active, .quick-cat-chip:active, .suggestion-chip:active { transform: none; } }
+/* 分段控件的轨道要比页面底色深一档，浅灰页面上才看得见 */
+.ui-seg { background: var(--bg-sunken); }
+[data-theme="dark"] .ui-seg { border: 1px solid var(--border-subtle); }
+/* 年份下拉是「选择器」不是「选中项」：中性底，不再用实心深色抢走选中态 */
+.jm-period-year { background-color: var(--bg-surface) !important; color: var(--text-primary) !important; border-color: var(--border-default) !important; }
+.jm-chip.active { background: var(--brand-teal-light); border-color: var(--brand-teal); color: var(--brand-teal); }
+
+/* ---------- 三、悬浮按钮：往下滑让开，往上滑回来，不再压住金额 ---------- */
+.jm-fab, .jm-ledger-fabs { transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
+.jm-fab.is-away, .jm-ledger-fabs.is-away { transform: translateY(var(--space-16)); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .jm-fab.is-away, .jm-ledger-fabs.is-away { transform: none; } }
+
+/* ---------- 四、单据列表行：金额不染琥珀，日期不折行 ---------- */
+.jm-inv-dates { margin-top: var(--space-1); font-size: var(--fs-xs); color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jm-inv-amt { color: var(--text-primary); }
+.jm-inv-amt.is-paid { color: var(--income-text); }
+.jm-inv-amt.is-draft { color: var(--text-tertiary); }
+.jm-inv-cap { color: var(--text-secondary); }
+.jm-inv-cap.is-paid { color: var(--income-text); }
+.jm-inv-cap.is-open { color: var(--expense-text); }
+select.jm-period-year { background-image: linear-gradient(45deg, transparent 50%, var(--text-secondary) 50%), linear-gradient(135deg, var(--text-secondary) 50%, transparent 50%) !important; }
+
+/* ---------- 五、AI 同事的卡片：同一套外壳（说话 / 待办 / 确认 / 计划 / 回报）----------
+   外壳 = 白卡 + 圆角 16 + 阴影（深色发丝边）；卡内的小块一律用「内嵌底色」，不再套第二层描边白盒；
+   主动作在右、次动作居中、放弃在左，主按钮全部品牌青。 */
+.colleague-say, .answer-card, .answer-card.colleague-reply, .proposal-full-card, .probe-card, .wheel-card, .de-result-card, .ui-aicard {
+  background: var(--bg-surface) !important; border: 0 !important; border-radius: var(--radius-lg) !important;
+  padding: var(--space-4) !important; box-shadow: var(--shadow-sm) !important;
+}
+[data-theme="dark"] .colleague-say, [data-theme="dark"] .answer-card, [data-theme="dark"] .proposal-full-card, [data-theme="dark"] .probe-card, [data-theme="dark"] .wheel-card, [data-theme="dark"] .de-result-card, [data-theme="dark"] .ui-aicard {
+  box-shadow: none !important; border: 1px solid var(--border-subtle) !important;
+}
+.say-safe-box, .ans-hero, .ans-formula, .hero-formula, .proposal-reasoning-box, .dry-run-collapsible {
+  background: var(--bg-subtle) !important; border: 0 !important; border-radius: var(--radius-md) !important; padding: var(--space-3) var(--space-4) !important;
+}
+.say-safe-box .hero-formula { background: var(--bg-surface) !important; }
+.say-trade-pill { background: var(--bg-subtle) !important; border: 0 !important; color: var(--text-secondary) !important; }
+.proposals-deck, .probes-deck, .de-cards-stack { gap: var(--space-3) !important; }
+.de-cards-stack { display: flex; flex-direction: column; margin-top: var(--space-2); }
+
+/* 待办卡（催款等）：文字在上、动作在下，不再左右挤 */
+.probe-card, .probe-card.probe-card-multi { flex-direction: column !important; align-items: stretch !important; gap: var(--space-3) !important; }
+.probe-card .probe-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--space-2); width: 100%; }
+.probe-card.severity-high svg:first-of-type { color: var(--expense-text); }
+.probe-card.severity-warning svg:first-of-type { color: var(--locked-text); }
+.probe-card.severity-info svg:first-of-type { color: var(--brand-teal); }
+
+/* 确认卡 */
+.proposal-full-card { gap: var(--space-3) !important; }
+.proposal-amount-pill { padding: 0 !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; font-size: var(--fs-2xl); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums lining-nums; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); }
+.proposal-amount-pill.pill-expense { color: var(--expense-text); }
+.proposal-amount-pill.pill-income { color: var(--income-text); }
+.proposal-line-1 > div:first-child { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.proposal-line-2 { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.proposal-title-inline { font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+.proposal-tap-pill { background: var(--bg-subtle) !important; border: 0 !important; min-height: var(--tap-min); padding: 0 var(--space-3) !important; }
+.proposal-quote-line { background: var(--bg-subtle) !important; border: 0 !important; border-radius: var(--radius-md) !important; padding: var(--space-3) var(--space-4) !important; font-size: var(--fs-sm); color: var(--text-secondary) !important; }
+.proposal-coach-banner { background: var(--tax-bg) !important; border: 0 !important; border-radius: var(--radius-md) !important; color: var(--tax-text); font-size: var(--fs-sm); }
+.proposal-actions-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-top: var(--space-1); }
+.proposal-actions-row > div { display: flex; align-items: center; gap: var(--space-2); }
+/* 选分类：一排圆角小按钮，不再是三条虚线大框 */
+.quick-cat-row { flex-direction: row !important; flex-wrap: wrap; align-items: center !important; gap: var(--space-2) !important; }
+.quick-cat-label { flex: 1 0 100%; font-size: var(--fs-xs); color: var(--text-tertiary); }
+.quick-cat-chip { width: auto !important; min-height: var(--tap-min) !important; padding: 0 var(--space-4) !important; border-radius: var(--radius-full) !important; border: 1px solid var(--border-default) !important; font-size: var(--fs-sm) !important; justify-content: center !important; }
+.quick-cat-chip.is-current { border-color: var(--brand-teal) !important; color: var(--brand-teal) !important; background: var(--brand-teal-light) !important; }
+
+/* 回报卡（已入账）：之前完全没有外壳，是一段裸文字 */
+.de-result-card { display: flex; flex-direction: column; gap: var(--space-2); }
+.de-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.de-card-head > div { display: flex; align-items: center; gap: var(--space-2); min-width: 0; flex: 1; }
+.de-card-title { font-size: var(--fs-lg); font-weight: var(--fw-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.de-card-amt { font-size: var(--fs-xl); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.de-card-meta { font-size: var(--fs-xs); color: var(--text-tertiary); }
+.de-card-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--border-subtle); }
+.de-card-tax { font-size: var(--fs-xs); color: var(--text-secondary); }
+.de-card-actions { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; }
+.de-result-card.is-voided { opacity: 0.6; }
+.de-result-card.is-voided .de-card-title, .de-result-card.is-voided .de-card-amt { text-decoration: line-through; }
+
+/* 聊天气泡：Bibi 的话和卡片同一个外壳，用户的话是品牌青浅底 */
+.chat-bubble-ai { background: var(--bg-surface) !important; border: 0 !important; border-radius: var(--radius-lg) !important; box-shadow: var(--shadow-sm) !important; padding: var(--space-3) var(--space-4) !important; }
+[data-theme="dark"] .chat-bubble-ai { box-shadow: none !important; border: 1px solid var(--border-subtle) !important; }
+.chat-ai-text { font-size: var(--fs-md); line-height: var(--lh-body); }
+.chat-bubble-user { background: var(--brand-teal-light) !important; color: var(--text-primary) !important; border-radius: var(--radius-lg) !important; }
+
+/* 统一外壳：计划 / 确认 / 回报容器（等 AI 侧接口落地后只需填数据；结构见 ui-ai-cards.mjs） */
+.ui-aicard { display: flex; flex-direction: column; gap: var(--space-3); }
+.ui-aicard-head { display: flex; align-items: center; gap: var(--space-2); }
+.ui-aicard-ic { flex: none; display: grid; place-items: center; width: var(--space-8); height: var(--space-8); border-radius: var(--radius-full); background: var(--brand-teal-light); color: var(--brand-teal); }
+.ui-aicard.is-confirm .ui-aicard-ic { background: var(--locked-bg); color: var(--locked-text); }
+.ui-aicard.is-result .ui-aicard-ic { background: var(--income-bg); color: var(--income-text); }
+.ui-aicard.is-error .ui-aicard-ic { background: var(--expense-bg); color: var(--expense-text); }
+.ui-aicard-label { flex: 1; min-width: 0; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--text-secondary); }
+.ui-aicard-chip { flex: none; padding: var(--space-1) var(--space-2); border-radius: var(--radius-full); background: var(--bg-subtle); color: var(--text-secondary); font-size: var(--fs-2xs); font-weight: var(--fw-semibold); }
+.ui-aicard-chip.is-ok { background: var(--income-bg); color: var(--income-text); }
+.ui-aicard-chip.is-wait { background: var(--locked-bg); color: var(--locked-text); }
+.ui-aicard-chip.is-bad { background: var(--expense-bg); color: var(--expense-text); }
+.ui-aicard-title { margin: 0; font-size: var(--fs-lg); font-weight: var(--fw-semibold); line-height: var(--lh-tight); color: var(--text-primary); }
+.ui-aicard-sub { margin: 0; font-size: var(--fs-sm); line-height: var(--lh-body); color: var(--text-secondary); }
+.ui-aicard-block { background: var(--bg-subtle); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); }
+.ui-aicard-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ui-aicard-step { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap-min); font-size: var(--fs-md); color: var(--text-primary); }
+.ui-aicard-step + .ui-aicard-step { border-top: 1px solid var(--border-subtle); }
+.ui-aicard-step-no { flex: none; display: grid; place-items: center; width: var(--space-6); height: var(--space-6); border-radius: var(--radius-full); border: 1px solid var(--border-strong); font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.ui-aicard-step-t { flex: 1; min-width: 0; }
+.ui-aicard-step-s { flex: none; font-size: var(--fs-xs); color: var(--text-tertiary); }
+.ui-aicard-step.is-done .ui-aicard-step-no { background: var(--income-bg); border-color: var(--income-border); color: var(--income-text); }
+.ui-aicard-step.is-run .ui-aicard-step-no { border-color: var(--brand-teal); color: var(--brand-teal); }
+.ui-aicard-step.is-run .ui-aicard-step-s { color: var(--brand-teal); }
+.ui-aicard-step.is-fail .ui-aicard-step-no { background: var(--expense-bg); border-color: var(--expense-border); color: var(--expense-text); }
+.ui-aicard-step.is-fail .ui-aicard-step-s { color: var(--expense-text); }
+.ui-aicard-step.is-skip { color: var(--text-tertiary); }
+.ui-aicard-changes, .ui-aicard-changes.ui-aicard-block { list-style: none; margin: 0; padding: var(--space-3) var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--fs-sm); }
+.ui-aicard-changes li { display: flex; justify-content: space-between; gap: var(--space-3); }
+.ui-aicard-changes .num { font-variant-numeric: tabular-nums lining-nums; font-weight: var(--fw-semibold); }
+.ui-aicard-warn { display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--locked-bg); color: var(--locked-text); font-size: var(--fs-sm); line-height: var(--lh-body); }
+.ui-aicard-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-2); }
+.ui-aicard-actions .is-lead { margin-right: auto; }
+.proposal-title-inline { flex: 1 0 100%; }
+.proposal-line-1 > div:last-child { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-xs); color: var(--text-tertiary); }
+.proposal-line-1 > div:last-child .pill-subtle { background: transparent; border: 0; padding: 0; color: var(--text-tertiary); font-size: var(--fs-xs); }
+.proposal-actions-row { border-top: 0 !important; }
+
+/* ---------- 六、空状态：图标 + 标题 + 说明 + 至多一个动作（ui-empty.mjs） ---------- */
+.ui-empty { gap: var(--space-2); padding: var(--space-8) var(--space-6); }
+.ui-empty-ic { display: grid; place-items: center; width: calc(var(--space-12) + var(--space-2)); height: calc(var(--space-12) + var(--space-2)); margin-bottom: var(--space-1); border-radius: var(--radius-full); background: var(--bg-subtle); color: var(--text-tertiary); }
+.ui-empty-ic svg { width: var(--space-6); height: var(--space-6); }
+.ui-empty-t { font-size: var(--fs-lg); font-weight: var(--fw-semibold); color: var(--text-primary); }
+.ui-empty-h { max-width: 28em; font-size: var(--fs-sm); line-height: var(--lh-body); color: var(--text-tertiary); }
+.ui-empty .ui-btn { margin-top: var(--space-3); }
+.jm-grouped-card .ui-empty { padding: var(--space-6) var(--space-4); }
+
+/* ---------- 七、提示条与数字 ---------- */
+/* 普通提示反色（深底浅字）压在内容上更醒目也更像系统提示；成功 / 出错仍用各自的语义底色 */
+#obb-toast:not([style*="expense-bg"]):not([style*="income-bg"]) { background: var(--text-primary) !important; color: var(--bg-surface) !important; border: 0 !important; box-shadow: var(--shadow-lg); border-radius: var(--radius-lg) !important; font-size: var(--fs-sm); line-height: var(--lh-body); }
+#obb-toast { box-shadow: var(--shadow-lg); }
+/* 所有金额等宽对齐（列表里小数点上下对齐） */
+.num, .ui-amount, .jm-tx-amt, .jm-inv-amt, .de-card-amt, .proposal-amount-pill { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---------- 八、账本流水行：税额写进副标题，右端只留金额（原先「税」小标 + 金额 + 箭头三样挤在一起） ---------- */
+.jm-tx-taxnote { color: var(--tax-text); }
+/* H3 年份提示：去掉左侧色条，改整框淡底 */
+.year-warn { border: 1px solid var(--locked-border); border-left-width: 1px; background: var(--locked-bg); color: var(--locked-text); }
+.year-warn strong { color: var(--locked-text); }
+.jm-tax-profit-note { margin-top: var(--space-1); font-size: var(--fs-xs); line-height: var(--lh-body); color: var(--text-tertiary); text-align: center; }
+
+/* ---------- 九、单据 / 工资：两层分段合成一个主控件 ----------
+   页头「发票 | 工资」是唯一的分段（胶囊）；内层「项目 / 发票 / 客户」「员工 / 工资 / T4」降为下划线页签，不再是第二块带底的分段条。 */
+#pane-invoices .mf-tabs, #pane-payroll .mf-tabs, #pane-invoices .jm-mod-pager, #pane-payroll .jm-mod-pager {
+  background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--border-default) !important; border-radius: 0 !important;
+  padding: 0 !important; margin: 0 0 var(--space-3) !important; gap: 0 !important;
+}
+#pane-invoices .mf-tabs .seg-btn, #pane-payroll .mf-tabs .seg-btn, #pane-invoices .jm-mod-tab, #pane-payroll .jm-mod-tab {
+  position: relative; height: var(--tap-min) !important; min-height: var(--tap-min) !important; border-radius: 0 !important;
+  color: var(--text-tertiary) !important; font-size: var(--fs-md) !important; font-weight: var(--fw-medium) !important;
+}
+#pane-invoices .mf-tabs .seg-btn.active, #pane-payroll .mf-tabs .seg-btn.active, #pane-invoices .jm-mod-tab.active, #pane-payroll .jm-mod-tab.active {
+  background: transparent !important; box-shadow: none !important; color: var(--text-primary) !important; font-weight: var(--fw-semibold) !important;
+}
+#pane-invoices .mf-tabs .seg-btn.active::after, #pane-payroll .mf-tabs .seg-btn.active::after, #pane-invoices .jm-mod-tab.active::after, #pane-payroll .jm-mod-tab.active::after {
+  display: block !important; content: "" !important; position: absolute; left: var(--space-6); right: var(--space-6); bottom: -1px; height: var(--space-1); border-radius: var(--radius-full); background: var(--brand-teal);
+}
+
+/* ── AI 同事回报卡（docs/UI-POLISH.md 第十节）：前后对比、引用、清单、账本名、额度 / 暂不支持 ── */
+.ui-aicard-feed { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-3); }
+.ui-aicard-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-aicard-book { flex: 0 1 auto; min-width: 0; max-width: 34%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: var(--space-1) var(--space-2); border: 1px solid var(--border-subtle); border-radius: var(--radius-full); color: var(--text-secondary); font-size: var(--fs-xs); }
+.ui-aicard.is-quota .ui-aicard-ic, .ui-aicard.is-unsupported .ui-aicard-ic { background: var(--locked-bg); color: var(--locked-text); }
+.ui-aicard-quote { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--bg-subtle); color: var(--text-secondary); font-size: var(--fs-sm); line-height: var(--lh-body); overflow-wrap: anywhere; }
+.ui-aicard-cmp { display: flex; flex-direction: column; gap: var(--space-2); }
+.ui-aicard-cmp-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr); gap: var(--space-3); align-items: baseline; font-size: var(--fs-md); }
+.ui-aicard-cmp-row.is-head { font-size: var(--fs-xs); color: var(--text-tertiary); }
+.ui-aicard-cmp-row .k { color: var(--text-secondary); }
+.ui-aicard-cmp-row .b { color: var(--text-tertiary); }
+.ui-aicard-cmp-row .a { color: var(--text-primary); font-weight: var(--fw-semibold); }
+.ui-aicard-listbox { display: flex; flex-direction: column; gap: var(--space-2); }
+.ui-aicard-listtitle { font-size: var(--fs-xs); color: var(--text-tertiary); }
+.ui-aicard-list { margin: 0; padding-left: var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--fs-sm); color: var(--text-primary); }
+.ui-aicard-listmore { font-size: var(--fs-xs); color: var(--text-secondary); }
+.ui-aicard.is-result .ui-aicard-actions .btn-secondary, .ui-aicard-actions .btn-primary { min-height: var(--tap-min); }
+.ui-aicard-actions .btn svg { margin-right: var(--space-1); vertical-align: -2px; }
+@media (max-width: 420px) { .ui-aicard-cmp-row { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); } .ui-aicard-actions .btn { flex: 1 1 auto; } }

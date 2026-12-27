@@ -1,0 +1,13 @@
+{
+  "cards": {
+    "mileage_claim": {
+      "schema": "ViewCardSchema/v1",
+      "title": "{{payload.distance}} {{payload.unit}} · {{payload.purpose}}",
+      "amounts": [
+        { "label": "抵扣", "field": "totalCents", "role": "expense_red", "emphasis": true }
+      ],
+      "editable": ["payload.distance", "payload.purpose", "docDate"],
+      "actionsFrom": "allowedActions"
+    }
+  }
+}

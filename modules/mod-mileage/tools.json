@@ -1,0 +1,23 @@
+[
+  {
+    "name": "propose_mileage_trip",
+    "handler": "mileage.propose_trip",
+    "tier": 1,
+    "description": "Log a business trip. The kernel picks the book's country/region mileage schedule from the active TaxPack, applies year-to-date tier boundaries and computes the deduction in cents; never compute the rate yourself. On owner approval the claim is posted (Dr 9281 Motor Vehicle / Cr 3000 Owner Equity).",
+    "inputSchema": {
+      "type": "object",
+      "required": ["idempotency_key", "distance", "purpose"],
+      "properties": {
+        "idempotency_key": { "type": "string" },
+        "dry_run": { "type": "boolean", "default": false },
+        "date": { "type": "string", "format": "date", "description": "Trip date YYYY-MM-DD (default today)." },
+        "distance": { "type": ["number", "string"], "description": "Distance in the book's unit (km for CA, miles for US)." },
+        "purpose": { "type": "string", "description": "Business purpose, e.g. client visit." },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "reasoning": { "type": "string" },
+        "source_ref": { "type": "string" }
+      }
+    }
+  }
+]

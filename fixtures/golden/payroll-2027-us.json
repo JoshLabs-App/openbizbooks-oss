@@ -1,0 +1,2146 @@
+{
+ "_about": "2027 美国联邦工资预扣与 FICA 黄金样例。联邦预扣期望值 = 按 IRS Pub 15-T (2027) 第 1 节 Worksheet 1A 与 2027 百分比法年表（STANDARD / Step 2 Checkbox）独立计算（Python，非引擎）；带 officialWageBracketTable 的样例还对照同一出版物第 2 节官方工资档表的整数美元值（引擎值与之相差不超过 1 美元，因为官方档表按档中点取整到美元）。FICA 按 Pub 15 (2027)：社保 6.2% / 基数 192,300，医保 1.45%，额外医保 0.9% 起点 200,000。州设为 TX（无州所得税），所以 incomeTax = 联邦预扣。",
+ "source": {
+  "publisher": "Internal Revenue Service",
+  "withholding": "https://www.irs.gov/publications/p15t",
+  "withholdingTitle": "Publication 15-T (2027), Federal Income Tax Withholding Methods",
+  "withholdingPageUpdated": "2026-12-11",
+  "fica": "https://www.irs.gov/publications/p15",
+  "ficaTitle": "Publication 15 (2027), (Circular E), Employer's Tax Guide",
+  "ficaPageUpdated": "2026-12-17",
+  "retrieved": "2026-12-23"
+ },
+ "cases": [
+  {
+   "name": "US-weekly-1005-single-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1005.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 77.37,
+    "stateTax": 0,
+    "medicareEmployee": 14.57,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 77.37,
+    "netPay": 850.75,
+    "socialSecurityEmployee": 62.31
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     1000.0,
+     1010.0
+    ],
+    "tentativeAmount": 77.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-1005-single-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1005.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 133.5,
+    "stateTax": 0,
+    "medicareEmployee": 14.57,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 133.5,
+    "netPay": 794.62,
+    "socialSecurityEmployee": 62.31
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     1000.0,
+     1010.0
+    ],
+    "tentativeAmount": 133.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-1005-married_joint-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1005.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 36.65,
+    "stateTax": 0,
+    "medicareEmployee": 14.57,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 36.65,
+    "netPay": 891.47,
+    "socialSecurityEmployee": 62.31
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     1000.0,
+     1010.0
+    ],
+    "tentativeAmount": 37.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-1005-married_joint-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1005.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 77.37,
+    "stateTax": 0,
+    "medicareEmployee": 14.57,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 77.37,
+    "netPay": 850.75,
+    "socialSecurityEmployee": 62.31
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     1000.0,
+     1010.0
+    ],
+    "tentativeAmount": 77.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-1005-head_of_household-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1005.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "head_of_household",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 56.06,
+    "stateTax": 0,
+    "medicareEmployee": 14.57,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 56.06,
+    "netPay": 872.06,
+    "socialSecurityEmployee": 62.31
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     1000.0,
+     1010.0
+    ],
+    "tentativeAmount": 56.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-1005-head_of_household-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1005.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "head_of_household",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 97.89,
+    "stateTax": 0,
+    "medicareEmployee": 14.57,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 97.89,
+    "netPay": 830.23,
+    "socialSecurityEmployee": 62.31
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     1000.0,
+     1010.0
+    ],
+    "tentativeAmount": 98.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-1505-single-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1505.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 155.9,
+    "stateTax": 0,
+    "medicareEmployee": 21.82,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 155.9,
+    "netPay": 1233.97,
+    "socialSecurityEmployee": 93.31
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     1500.0,
+     1510.0
+    ],
+    "tentativeAmount": 156.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-1505-single-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1505.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 249.42,
+    "stateTax": 0,
+    "medicareEmployee": 21.82,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 249.42,
+    "netPay": 1140.45,
+    "socialSecurityEmployee": 93.31
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     1500.0,
+     1510.0
+    ],
+    "tentativeAmount": 249.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-1505-married_joint-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1505.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 94.14,
+    "stateTax": 0,
+    "medicareEmployee": 21.82,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 94.14,
+    "netPay": 1295.73,
+    "socialSecurityEmployee": 93.31
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     1500.0,
+     1510.0
+    ],
+    "tentativeAmount": 94.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-1505-married_joint-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1505.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 155.9,
+    "stateTax": 0,
+    "medicareEmployee": 21.82,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 155.9,
+    "netPay": 1233.97,
+    "socialSecurityEmployee": 93.31
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     1500.0,
+     1510.0
+    ],
+    "tentativeAmount": 156.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-1505-head_of_household-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1505.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "head_of_household",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 116.06,
+    "stateTax": 0,
+    "medicareEmployee": 21.82,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 116.06,
+    "netPay": 1273.81,
+    "socialSecurityEmployee": 93.31
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     1500.0,
+     1510.0
+    ],
+    "tentativeAmount": 116.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-1505-head_of_household-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1505.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "head_of_household",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 212.22,
+    "stateTax": 0,
+    "medicareEmployee": 21.82,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 212.22,
+    "netPay": 1177.65,
+    "socialSecurityEmployee": 93.31
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     1500.0,
+     1510.0
+    ],
+    "tentativeAmount": 212.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-405-single-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 405.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 8.58,
+    "stateTax": 0,
+    "medicareEmployee": 5.87,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 8.58,
+    "netPay": 365.44,
+    "socialSecurityEmployee": 25.11
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     400.0,
+     410.0
+    ],
+    "tentativeAmount": 9.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-405-single-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 405.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 26.98,
+    "stateTax": 0,
+    "medicareEmployee": 5.87,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 26.98,
+    "netPay": 347.04,
+    "socialSecurityEmployee": 25.11
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     400.0,
+     410.0
+    ],
+    "tentativeAmount": 27.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-405-married_joint-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 405.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 0.0,
+    "stateTax": 0,
+    "medicareEmployee": 5.87,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 0.0,
+    "netPay": 374.02,
+    "socialSecurityEmployee": 25.11
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     400.0,
+     410.0
+    ],
+    "tentativeAmount": 0.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-405-married_joint-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 405.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 8.58,
+    "stateTax": 0,
+    "medicareEmployee": 5.87,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 8.58,
+    "netPay": 365.44,
+    "socialSecurityEmployee": 25.11
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     400.0,
+     410.0
+    ],
+    "tentativeAmount": 9.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-405-head_of_household-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 405.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "head_of_household",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 0.0,
+    "stateTax": 0,
+    "medicareEmployee": 5.87,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 0.0,
+    "netPay": 374.02,
+    "socialSecurityEmployee": 25.11
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     400.0,
+     410.0
+    ],
+    "tentativeAmount": 0.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-405-head_of_household-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 405.0,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "head_of_household",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 16.53,
+    "stateTax": 0,
+    "medicareEmployee": 5.87,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 16.53,
+    "netPay": 357.49,
+    "socialSecurityEmployee": 25.11
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "WEEKLY",
+    "row": [
+     400.0,
+     410.0
+    ],
+    "tentativeAmount": 17.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-biweekly-2495-single-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "biweekly",
+     "payDate": "2027-03-12",
+     "grossPay": 2495.0,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 212.94,
+    "stateTax": 0,
+    "medicareEmployee": 36.18,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 212.94,
+    "netPay": 2091.19,
+    "socialSecurityEmployee": 154.69
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "BIWEEKLY",
+    "row": [
+     2480.0,
+     2510.0
+    ],
+    "tentativeAmount": 213.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-biweekly-2495-single-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "biweekly",
+     "payDate": "2027-03-12",
+     "grossPay": 2495.0,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 375.24,
+    "stateTax": 0,
+    "medicareEmployee": 36.18,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 375.24,
+    "netPay": 1928.89,
+    "socialSecurityEmployee": 154.69
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "BIWEEKLY",
+    "row": [
+     2480.0,
+     2510.0
+    ],
+    "tentativeAmount": 375.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-biweekly-2495-married_joint-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "biweekly",
+     "payDate": "2027-03-12",
+     "grossPay": 2495.0,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 126.48,
+    "stateTax": 0,
+    "medicareEmployee": 36.18,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 126.48,
+    "netPay": 2177.65,
+    "socialSecurityEmployee": 154.69
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "BIWEEKLY",
+    "row": [
+     2480.0,
+     2510.0
+    ],
+    "tentativeAmount": 126.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-biweekly-2495-married_joint-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "biweekly",
+     "payDate": "2027-03-12",
+     "grossPay": 2495.0,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 212.94,
+    "stateTax": 0,
+    "medicareEmployee": 36.18,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 212.94,
+    "netPay": 2091.19,
+    "socialSecurityEmployee": 154.69
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "BIWEEKLY",
+    "row": [
+     2480.0,
+     2510.0
+    ],
+    "tentativeAmount": 213.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-biweekly-2495-head_of_household-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "biweekly",
+     "payDate": "2027-03-12",
+     "grossPay": 2495.0,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "head_of_household",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 170.32,
+    "stateTax": 0,
+    "medicareEmployee": 36.18,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 170.32,
+    "netPay": 2133.81,
+    "socialSecurityEmployee": 154.69
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "BIWEEKLY",
+    "row": [
+     2480.0,
+     2510.0
+    ],
+    "tentativeAmount": 170.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-biweekly-2495-head_of_household-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "biweekly",
+     "payDate": "2027-03-12",
+     "grossPay": 2495.0,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "head_of_household",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 302.48,
+    "stateTax": 0,
+    "medicareEmployee": 36.18,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 302.48,
+    "netPay": 2001.65,
+    "socialSecurityEmployee": 154.69
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "BIWEEKLY",
+    "row": [
+     2480.0,
+     2510.0
+    ],
+    "tentativeAmount": 302.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-semimonthly-3002-single-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "semimonthly",
+     "payDate": "2027-03-12",
+     "grossPay": 3002.5,
+     "periodsInYear": 24,
+     "remainingPeriods": 24,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 280.95,
+    "stateTax": 0,
+    "medicareEmployee": 43.54,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 280.95,
+    "netPay": 2491.85,
+    "socialSecurityEmployee": 186.16
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "SEMIMONTHLY",
+    "row": [
+     2985.0,
+     3020.0
+    ],
+    "tentativeAmount": 281.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-semimonthly-3002-single-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "semimonthly",
+     "payDate": "2027-03-12",
+     "grossPay": 3002.5,
+     "periodsInYear": 24,
+     "remainingPeriods": 24,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 478.41,
+    "stateTax": 0,
+    "medicareEmployee": 43.54,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 478.41,
+    "netPay": 2294.39,
+    "socialSecurityEmployee": 186.16
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "SEMIMONTHLY",
+    "row": [
+     2985.0,
+     3020.0
+    ],
+    "tentativeAmount": 478.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-semimonthly-3002-married_joint-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "semimonthly",
+     "payDate": "2027-03-12",
+     "grossPay": 3002.5,
+     "periodsInYear": 24,
+     "remainingPeriods": 24,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 172.97,
+    "stateTax": 0,
+    "medicareEmployee": 43.54,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 172.97,
+    "netPay": 2599.83,
+    "socialSecurityEmployee": 186.16
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "SEMIMONTHLY",
+    "row": [
+     2985.0,
+     3020.0
+    ],
+    "tentativeAmount": 173.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-semimonthly-3002-married_joint-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "semimonthly",
+     "payDate": "2027-03-12",
+     "grossPay": 3002.5,
+     "periodsInYear": 24,
+     "remainingPeriods": 24,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 280.95,
+    "stateTax": 0,
+    "medicareEmployee": 43.54,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 280.95,
+    "netPay": 2491.85,
+    "socialSecurityEmployee": 186.16
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "SEMIMONTHLY",
+    "row": [
+     2985.0,
+     3020.0
+    ],
+    "tentativeAmount": 281.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-semimonthly-3002-head_of_household-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "semimonthly",
+     "payDate": "2027-03-12",
+     "grossPay": 3002.5,
+     "periodsInYear": 24,
+     "remainingPeriods": 24,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "head_of_household",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 220.47,
+    "stateTax": 0,
+    "medicareEmployee": 43.54,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 220.47,
+    "netPay": 2552.33,
+    "socialSecurityEmployee": 186.16
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "SEMIMONTHLY",
+    "row": [
+     2985.0,
+     3020.0
+    ],
+    "tentativeAmount": 220.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-semimonthly-3002-head_of_household-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "semimonthly",
+     "payDate": "2027-03-12",
+     "grossPay": 3002.5,
+     "periodsInYear": 24,
+     "remainingPeriods": 24,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "head_of_household",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 397.8,
+    "stateTax": 0,
+    "medicareEmployee": 43.54,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 397.8,
+    "netPay": 2375.0,
+    "socialSecurityEmployee": 186.16
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "SEMIMONTHLY",
+    "row": [
+     2985.0,
+     3020.0
+    ],
+    "tentativeAmount": 398.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-monthly-5980-single-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "monthly",
+     "payDate": "2027-03-12",
+     "grossPay": 5980.0,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 556.39,
+    "stateTax": 0,
+    "medicareEmployee": 86.71,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 556.39,
+    "netPay": 4966.14,
+    "socialSecurityEmployee": 370.76
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "MONTHLY",
+    "row": [
+     5945.0,
+     6015.0
+    ],
+    "tentativeAmount": 556.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-monthly-5980-single-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "monthly",
+     "payDate": "2027-03-12",
+     "grossPay": 5980.0,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 950.82,
+    "stateTax": 0,
+    "medicareEmployee": 86.71,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 950.82,
+    "netPay": 4571.71,
+    "socialSecurityEmployee": 370.76
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "MONTHLY",
+    "row": [
+     5945.0,
+     6015.0
+    ],
+    "tentativeAmount": 951.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-monthly-5980-married_joint-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "monthly",
+     "payDate": "2027-03-12",
+     "grossPay": 5980.0,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 342.93,
+    "stateTax": 0,
+    "medicareEmployee": 86.71,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 342.93,
+    "netPay": 5179.6,
+    "socialSecurityEmployee": 370.76
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "MONTHLY",
+    "row": [
+     5945.0,
+     6015.0
+    ],
+    "tentativeAmount": 343.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-monthly-5980-married_joint-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "monthly",
+     "payDate": "2027-03-12",
+     "grossPay": 5980.0,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 556.39,
+    "stateTax": 0,
+    "medicareEmployee": 86.71,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 556.39,
+    "netPay": 4966.14,
+    "socialSecurityEmployee": 370.76
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "MONTHLY",
+    "row": [
+     5945.0,
+     6015.0
+    ],
+    "tentativeAmount": 556.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-monthly-5980-head_of_household-std-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "monthly",
+     "payDate": "2027-03-12",
+     "grossPay": 5980.0,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "head_of_household",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 437.93,
+    "stateTax": 0,
+    "medicareEmployee": 86.71,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 437.93,
+    "netPay": 5084.6,
+    "socialSecurityEmployee": 370.76
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "MONTHLY",
+    "row": [
+     5945.0,
+     6015.0
+    ],
+    "tentativeAmount": 438.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-monthly-5980-head_of_household-chk-2027-03-12",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "monthly",
+     "payDate": "2027-03-12",
+     "grossPay": 5980.0,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "head_of_household",
+      "multipleJobs": true
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 789.61,
+    "stateTax": 0,
+    "medicareEmployee": 86.71,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 789.61,
+    "netPay": 4732.92,
+    "socialSecurityEmployee": 370.76
+   },
+   "officialWageBracketTable": {
+    "doc": "Pub 15-T (2027) section 2 Wage Bracket Method",
+    "period": "MONTHLY",
+    "row": [
+     5945.0,
+     6015.0
+    ],
+    "tentativeAmount": 790.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-1200-single-credits-2027-04-09",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-04-09",
+     "grossPay": 1200,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": false,
+      "dependentsCredit": 2000,
+      "otherIncome": 5000,
+      "deductions": 3000
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 66.92,
+    "stateTax": 0,
+    "medicareEmployee": 17.4,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 66.92,
+    "netPay": 1041.28,
+    "socialSecurityEmployee": 74.4
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-biweekly-3500-mfj-credits-2027-04-09",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "biweekly",
+     "payDate": "2027-04-09",
+     "grossPay": 3500,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": false,
+      "dependentsCredit": 4000
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 93.23,
+    "stateTax": 0,
+    "medicareEmployee": 50.75,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 93.23,
+    "netPay": 3139.02,
+    "socialSecurityEmployee": 217.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-monthly-30000-single-2027-06-30",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "monthly",
+     "payDate": "2027-06-30",
+     "grossPay": 30000,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 7328.88,
+    "stateTax": 0,
+    "medicareEmployee": 435.0,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 7328.88,
+    "netPay": 20376.12,
+    "socialSecurityEmployee": 1860.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-monthly-80000-mfj-top-bracket-2027-06-30",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "monthly",
+     "payDate": "2027-06-30",
+     "grossPay": 80000,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "married_joint",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 21879.67,
+    "stateTax": 0,
+    "medicareEmployee": 1160.0,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 21879.67,
+    "netPay": 52000.33,
+    "socialSecurityEmployee": 4960.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-weekly-1000-single-2026-12-31",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2026-12-31",
+     "grossPay": 1000,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 78.08,
+    "stateTax": 0,
+    "medicareEmployee": 14.5,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 78.08,
+    "netPay": 845.42,
+    "socialSecurityEmployee": 62.0
+   },
+   "note": "2026 税表（沿用既有数据，不是 2027 官方样例）",
+   "expectedEdition": "2026"
+  },
+  {
+   "name": "US-weekly-1000-single-2027-01-01",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "weekly",
+     "payDate": "2027-01-01",
+     "grossPay": 1000,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 76.77,
+    "stateTax": 0,
+    "medicareEmployee": 14.5,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 76.77,
+    "netPay": 846.73,
+    "socialSecurityEmployee": 62.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-fica-ss-cap-2027-pub15-example",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "biweekly",
+     "payDate": "2027-12-17",
+     "grossPay": 5000,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 190000,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 752.88,
+    "stateTax": 0,
+    "medicareEmployee": 72.5,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 752.88,
+    "netPay": 4032.02,
+    "socialSecurityEmployee": 142.6
+   },
+   "note": "Pub 15 (2027) 例子：社保基数 192,300，已累计 190,000，本期只有 2,300 缴社保",
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-fica-ss-cap-reached",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "biweekly",
+     "payDate": "2027-12-17",
+     "grossPay": 5000,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 192300,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 752.88,
+    "stateTax": 0,
+    "medicareEmployee": 72.5,
+    "additionalMedicareEmployee": 0.0,
+    "incomeTax": 752.88,
+    "netPay": 4174.62,
+    "socialSecurityEmployee": 0.0
+   },
+   "expectedEdition": "2027"
+  },
+  {
+   "name": "US-additional-medicare-200k",
+   "input": {
+    "req": {
+     "country": "US",
+     "state": "TX",
+     "frequency": "biweekly",
+     "payDate": "2027-12-17",
+     "grossPay": 5000,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 199000,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "w4": {
+      "filingStatus": "single",
+      "multipleJobs": false
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 752.88,
+    "stateTax": 0,
+    "medicareEmployee": 72.5,
+    "additionalMedicareEmployee": 36.0,
+    "incomeTax": 752.88,
+    "netPay": 4138.62,
+    "socialSecurityEmployee": 0.0
+   },
+   "note": "Pub 15 (2027)：超过 200,000 的工资加扣 0.9% 额外医保",
+   "expectedEdition": "2027"
+  }
+ ]
+}

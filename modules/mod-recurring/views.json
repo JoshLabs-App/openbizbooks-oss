@@ -1,0 +1,35 @@
+{
+  "cards": {
+    "recurring_entry": {
+      "schema": "ViewCardSchema/v1",
+      "title": "{{docNumber}} · {{payload.name}} ({{payload.frequency}})",
+      "amounts": [
+        { "label": "小计", "field": "subtotalCents", "role": "expense_red" },
+        { "label": "税额", "field": "taxCents", "role": "tax_blue" },
+        { "label": "合计", "field": "totalCents", "role": "expense_red", "emphasis": true }
+      ],
+      "editable": ["payload.name", "payload.frequency", "dueDate", "payload.memo"],
+      "actionsFrom": "allowedActions"
+    },
+    "bill": {
+      "schema": "ViewCardSchema/v1",
+      "title": "{{docNumber}} · {{payload.vendorName}}",
+      "amounts": [
+        { "label": "小计", "field": "subtotalCents", "role": "expense_red" },
+        { "label": "税额", "field": "taxCents", "role": "tax_blue" },
+        { "label": "应付", "field": "totalCents", "role": "expense_red", "emphasis": true }
+      ],
+      "editable": ["dueDate", "payload.expenseAccount", "payload.memo"],
+      "actionsFrom": "allowedActions"
+    },
+    "reminder": {
+      "schema": "ViewCardSchema/v1",
+      "title": "{{docNumber}} · {{payload.title}}",
+      "amounts": [
+        { "label": "预估金额", "field": "totalCents", "role": "neutral" }
+      ],
+      "editable": ["payload.title", "dueDate", "payload.priority", "payload.memo"],
+      "actionsFrom": "allowedActions"
+    }
+  }
+}

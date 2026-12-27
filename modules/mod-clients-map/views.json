@@ -1,0 +1,19 @@
+{
+  "cards": {
+    "client_pin": {
+      "schema": "ViewCardSchema/v1",
+      "title": "{{name}} · {{address}}",
+      "amounts": [],
+      "fields": ["address", "status", "lat", "lng"],
+      "editable": ["address"],
+      "actions": ["open_in_maps", "refresh_geocode"]
+    },
+    "site_visit": {
+      "schema": "ViewCardSchema/v1",
+      "title": "{{docNumber}} · {{payload.contactName}}",
+      "amounts": [],
+      "editable": ["docDate", "payload.purpose", "payload.notes"],
+      "actionsFrom": "allowedActions"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mod-mileage",
+  "name": "里程抵扣",
+  "summary": "记录业务行车里程，按税包分档费率由内核计算抵扣额并入账",
+  "kind": "feature",
+  "version": "0.1.0",
+  "countries": ["CA", "US"],
+  "dependencies": [],
+  "entry": "tools.json",
+  "parts": ["schema.json", "tools.json", "probes.json", "views.json"],
+  "docTypes": ["mileage_claim"],
+  "permissions": []
+}

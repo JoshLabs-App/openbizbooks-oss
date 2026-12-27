@@ -1,0 +1,5 @@
+# WASM: sqlite-wasm-rs compiles SQLite with cc. macOS /usr/bin/ar writes archives without a
+# wasm symbol index, so rust-lld cannot resolve sqlite3_* — use Homebrew LLVM's clang + llvm-ar.
+[env]
+CC_wasm32_unknown_unknown = "/opt/homebrew/opt/llvm/bin/clang"
+AR_wasm32_unknown_unknown = "/opt/homebrew/opt/llvm/bin/llvm-ar"

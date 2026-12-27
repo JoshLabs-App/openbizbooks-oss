@@ -1,0 +1,47 @@
+{
+  "docTypes": {
+    "progress_claim": {
+      "docPrefix": "PRG",
+      "taxable": true,
+      "colorRole": "income_green",
+      "defaultTermsDays": 30,
+      "issueOnApprove": false,
+      "fields": {
+        "customerName": { "type": "string", "required": true, "label": "客户 / 甲方" },
+        "projectName": { "type": "string", "required": true, "label": "工地 / 项目名称" },
+        "progressAmount": { "type": "money", "required": true, "label": "本期施工金额（不含税）" },
+        "holdbackBps": { "type": "bps", "default": 1000, "label": "质保金比例（基点，1000=10%）" },
+        "memo": { "type": "string", "label": "备注" }
+      },
+      "formulas": {
+        "subtotal_cents": "progressAmount_cents",
+        "tax_cents": "tax(subtotal_cents)",
+        "holdback_cents": "bps(subtotal_cents, holdbackBps)",
+        "payable_now_cents": "sub(add(subtotal_cents, tax_cents), holdback_cents)",
+        "total_cents": "add(subtotal_cents, tax_cents)"
+      },
+      "stateMachine": {
+        "draft": ["issued", "sent", "void"],
+        "issued": ["sent", "partial", "paid", "void", "draft"],
+        "sent": ["partial", "paid", "void", "draft"],
+        "partial": ["paid", "void", "draft"],
+        "paid": ["archived", "draft"],
+        "void": ["archived", "draft"]
+      },
+      "lockedStatuses": ["issued", "sent", "partial", "paid", "void", "archived"]
+    }
+  },
+  "posting": {
+    "progress_claim.issue": {
+      "entryKind": "progress_claim",
+      "debit": [
+        { "account": "1100", "amount": "payable_now_cents", "description": "应收本期工程进度款" },
+        { "account": "1100", "amount": "holdback_cents", "description": "应收工程质保金 (Holdback)" }
+      ],
+      "credit": [
+        { "account": "4000", "amount": "subtotal_cents", "description": "工程施工收入" },
+        { "account": "2200", "amount": "tax_cents", "description": "工程销项税" }
+      ]
+    }
+  }
+}

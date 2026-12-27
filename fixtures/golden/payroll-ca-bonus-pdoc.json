@@ -1,0 +1,701 @@
+{
+  "_about": "奖金 / 佣金类一次性收入的预扣样例：CRA 官方在线计算器 PDOC（T4127 奖金公式，TB = 含奖金全年税 - 不含奖金全年税）逐字段取数，联邦、省分别取整再相加。",
+  "source": {
+    "calculator": "CRA Payroll Deductions Online Calculator (PDOC)",
+    "url": "https://apps.cra-arc.gc.ca/ebci/rhpd/startLanguage.do",
+    "pdocVersion": "2026-12-03",
+    "fetched": "2026-12-23",
+    "formulas": "T4127 (2027-01, 124th Edition) 「Tax calculation formulas for bonuses, retroactive pay increases, and other non-periodic payments」及官方例子（周薪 1000 + 奖金 2500，TB 联邦 324.21）"
+  },
+  "roundingNote": "其中 4 条（魁北克双周 2000+3000、BC 月 5000+20000、NS 半月 3100+12000、SK 周 1500+8000）引擎与 PDOC 在奖金口径里仍有 1 到 2 分的差，标了 roundingToleranceCents:2；其余 9 条逐分一致。差的来源是 PDOC 内部在 F5 拆分和 K2 上的取整顺序，CRA 没公开，没有为凑数调参。",
+  "quebecNote": "魁北克样例只比联邦预扣（PDOC 不算魁北克省税）。",
+  "cases": [
+    {
+      "name": "ON-wk1000-bonus2500",
+      "source": "PDOC",
+      "pdocClaimAmounts": {
+        "fed": 16879,
+        "prov": 13261
+      },
+      "pdocBonusBreakdown": {
+        "federalTaxDeductionOnIncome": 80.54,
+        "provincialTaxDeductionOnIncome": 45.6,
+        "federalTaxDeductionOnBonus": 324.21,
+        "provincialTaxDeductionOnBonus": 134.42
+      },
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "ON",
+          "frequency": "weekly",
+          "payDate": "2027-07-23",
+          "grossPay": 1000,
+          "periodsInYear": 52,
+          "remainingPeriods": 23,
+          "ytd": {
+            "cppContributions": 1641.52,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 500.2,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 30500,
+            "insurableEarnings": 30500,
+            "nonPeriodicGross": 1500,
+            "incomeTax": 0,
+            "nonPeriodicF5b": 14.6
+          },
+          "oneTime": {
+            "bonusPay": 2500
+          },
+          "td1": {
+            "federalTotalClaim": 16879,
+            "provincialTotalClaim": 13261
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 404.75,
+        "cpp": 197.38,
+        "cpp2": 0,
+        "eiEmployee": 57.4,
+        "provincialTax": 180.02,
+        "incomeTax": 584.77,
+        "netPay": 2660.45
+      }
+    },
+    {
+      "name": "ON-wk1000-bonus2500-noytd",
+      "source": "PDOC",
+      "pdocClaimAmounts": {
+        "fed": 16879,
+        "prov": 13261
+      },
+      "pdocBonusBreakdown": {
+        "federalTaxDeductionOnIncome": 80.54,
+        "provincialTaxDeductionOnIncome": 45.6,
+        "federalTaxDeductionOnBonus": 324.2,
+        "provincialTaxDeductionOnBonus": 116.94
+      },
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "ON",
+          "frequency": "weekly",
+          "payDate": "2027-01-15",
+          "grossPay": 1000,
+          "periodsInYear": 52,
+          "remainingPeriods": 52,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "oneTime": {
+            "bonusPay": 2500
+          },
+          "td1": {
+            "federalTotalClaim": 16879,
+            "provincialTotalClaim": 13261
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 404.74,
+        "cpp": 197.38,
+        "cpp2": 0,
+        "eiEmployee": 57.4,
+        "provincialTax": 162.54,
+        "incomeTax": 567.28,
+        "netPay": 2677.94
+      }
+    },
+    {
+      "name": "B26-ON-biwk-2334+vac200-bonus1000",
+      "source": "PDOC",
+      "pdocClaimAmounts": {
+        "fed": 16452,
+        "prov": 12989
+      },
+      "pdocBonusBreakdown": {
+        "federalTaxDeductionOnIncome": 249.09,
+        "provincialTaxDeductionOnIncome": 134.4,
+        "federalTaxDeductionOnBonus": 193.82,
+        "provincialTaxDeductionOnBonus": 87.3
+      },
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "ON",
+          "frequency": "biweekly",
+          "payDate": "2026-03-13",
+          "grossPay": 2334,
+          "periodsInYear": 26,
+          "remainingPeriods": 26,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "oneTime": {
+            "bonusPay": 1000,
+            "vacationPay": 200
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 12989
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 442.91,
+        "cpp": 202.26,
+        "cpp2": 0,
+        "eiEmployee": 57.6,
+        "provincialTax": 221.7,
+        "incomeTax": 664.61,
+        "netPay": 2609.53
+      }
+    },
+    {
+      "name": "B26-BC-mo-5000-comm500",
+      "source": "PDOC",
+      "pdocClaimAmounts": {
+        "fed": 16452,
+        "prov": 13216
+      },
+      "pdocBonusBreakdown": {
+        "federalTaxDeductionOnIncome": 444.8,
+        "provincialTaxDeductionOnIncome": 198.88,
+        "federalTaxDeductionOnBonus": 96.93,
+        "provincialTaxDeductionOnBonus": 36.47
+      },
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "BC",
+          "frequency": "monthly",
+          "payDate": "2026-03-13",
+          "grossPay": 5000,
+          "periodsInYear": 12,
+          "remainingPeriods": 12,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "oneTime": {
+            "bonusPay": 500
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 13216
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 541.73,
+        "cpp": 309.9,
+        "cpp2": 0,
+        "eiEmployee": 89.65,
+        "provincialTax": 235.35,
+        "incomeTax": 777.08,
+        "netPay": 4323.37
+      }
+    },
+    {
+      "name": "B27-QC-biwk2000-bonus3000",
+      "roundingToleranceCents": 2,
+      "source": "PDOC",
+      "pdocClaimAmounts": {
+        "fed": 16879,
+        "prov": 0
+      },
+      "pdocBonusBreakdown": {
+        "federalTaxDeductionOnIncome": 133.13,
+        "provincialTaxDeductionOnIncome": 0,
+        "federalTaxDeductionOnBonus": 322.66,
+        "provincialTaxDeductionOnBonus": 0
+      },
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "QC",
+          "frequency": "biweekly",
+          "payDate": "2027-03-12",
+          "grossPay": 2000,
+          "periodsInYear": 26,
+          "remainingPeriods": 26,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "oneTime": {
+            "bonusPay": 3000
+          },
+          "td1": {
+            "federalTotalClaim": 16879
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 455.79,
+        "cpp": 306.52,
+        "cpp2": 0,
+        "eiEmployee": 64.5
+      }
+    },
+    {
+      "name": "B27-AB-biwk2800-bonus5000",
+      "source": "PDOC",
+      "pdocClaimAmounts": {
+        "fed": 16879,
+        "prov": 23225
+      },
+      "pdocBonusBreakdown": {
+        "federalTaxDeductionOnIncome": 295.09,
+        "provincialTaxDeductionOnIncome": 144.09,
+        "federalTaxDeductionOnBonus": 989.01,
+        "provincialTaxDeductionOnBonus": 480.27
+      },
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "AB",
+          "frequency": "biweekly",
+          "payDate": "2027-03-12",
+          "grossPay": 2800,
+          "periodsInYear": 26,
+          "remainingPeriods": 26,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "oneTime": {
+            "bonusPay": 5000
+          },
+          "td1": {
+            "federalTotalClaim": 16879,
+            "provincialTotalClaim": 23225
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 1284.1,
+        "cpp": 440.76,
+        "cpp2": 0,
+        "eiEmployee": 127.92,
+        "provincialTax": 624.36,
+        "incomeTax": 1908.46,
+        "netPay": 5322.86
+      }
+    },
+    {
+      "name": "B27-BC-mo5000-bonus20000",
+      "roundingToleranceCents": 2,
+      "source": "PDOC",
+      "pdocClaimAmounts": {
+        "fed": 16879,
+        "prov": 13216
+      },
+      "pdocBonusBreakdown": {
+        "federalTaxDeductionOnIncome": 435.4,
+        "provincialTaxDeductionOnIncome": 214.24,
+        "federalTaxDeductionOnBonus": 3882.09,
+        "provincialTaxDeductionOnBonus": 1470.44
+      },
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "BC",
+          "frequency": "monthly",
+          "payDate": "2027-03-12",
+          "grossPay": 5000,
+          "periodsInYear": 12,
+          "remainingPeriods": 12,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "oneTime": {
+            "bonusPay": 20000
+          },
+          "td1": {
+            "federalTotalClaim": 16879,
+            "provincialTotalClaim": 13216
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 4317.49,
+        "cpp": 1420.73,
+        "cpp2": 0,
+        "eiEmployee": 410,
+        "provincialTax": 1684.68,
+        "incomeTax": 6002.17,
+        "netPay": 17167.1
+      }
+    },
+    {
+      "name": "B27-NS-semi3100-bonus12000",
+      "roundingToleranceCents": 2,
+      "source": "PDOC",
+      "pdocClaimAmounts": {
+        "fed": 16879,
+        "prov": 12350
+      },
+      "pdocBonusBreakdown": {
+        "federalTaxDeductionOnIncome": 332.72,
+        "provincialTaxDeductionOnIncome": 321.5,
+        "federalTaxDeductionOnBonus": 2420.33,
+        "provincialTaxDeductionOnBonus": 1970.97
+      },
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "NS",
+          "frequency": "semimonthly",
+          "payDate": "2027-05-14",
+          "grossPay": 3100,
+          "periodsInYear": 24,
+          "remainingPeriods": 24,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "oneTime": {
+            "bonusPay": 12000
+          },
+          "td1": {
+            "federalTotalClaim": 16879,
+            "provincialTotalClaim": 12350
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 2753.05,
+        "cpp": 859.86,
+        "cpp2": 0,
+        "eiEmployee": 247.64,
+        "provincialTax": 2292.47,
+        "incomeTax": 5045.52,
+        "netPay": 8946.98
+      }
+    },
+    {
+      "name": "B27-SK-wk1500-bonus8000",
+      "roundingToleranceCents": 2,
+      "source": "PDOC",
+      "pdocClaimAmounts": {
+        "fed": 16879,
+        "prov": 21411
+      },
+      "pdocBonusBreakdown": {
+        "federalTaxDeductionOnIncome": 167.31,
+        "provincialTaxDeductionOnIncome": 111.52,
+        "federalTaxDeductionOnBonus": 1623.72,
+        "provincialTaxDeductionOnBonus": 990.07
+      },
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "SK",
+          "frequency": "weekly",
+          "payDate": "2027-02-12",
+          "grossPay": 1500,
+          "periodsInYear": 52,
+          "remainingPeriods": 52,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "oneTime": {
+            "bonusPay": 8000
+          },
+          "td1": {
+            "federalTotalClaim": 16879,
+            "provincialTotalClaim": 21411
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 1791.03,
+        "cpp": 542.38,
+        "cpp2": 0,
+        "eiEmployee": 155.8,
+        "provincialTax": 1101.59,
+        "incomeTax": 2892.62,
+        "netPay": 5909.2
+      }
+    },
+    {
+      "name": "B27-ON-wk70-bonus1000-flat",
+      "source": "PDOC",
+      "pdocClaimAmounts": {
+        "fed": 16879,
+        "prov": 13261
+      },
+      "pdocBonusBreakdown": {
+        "federalTaxDeductionOnIncome": 0,
+        "provincialTaxDeductionOnIncome": 0,
+        "federalTaxDeductionOnBonus": 100,
+        "provincialTaxDeductionOnBonus": 50
+      },
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "ON",
+          "frequency": "weekly",
+          "payDate": "2027-03-12",
+          "grossPay": 70,
+          "periodsInYear": 52,
+          "remainingPeriods": 52,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "oneTime": {
+            "bonusPay": 1000
+          },
+          "td1": {
+            "federalTotalClaim": 16879,
+            "provincialTotalClaim": 13261
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 100,
+        "cpp": 57.66,
+        "cpp2": 0,
+        "eiEmployee": 17.55,
+        "provincialTax": 50,
+        "incomeTax": 150,
+        "netPay": 844.79
+      }
+    },
+    {
+      "name": "B27-BC-biwk140-bonus1200-flat",
+      "source": "PDOC",
+      "pdocClaimAmounts": {
+        "fed": 16879,
+        "prov": 13216
+      },
+      "pdocBonusBreakdown": {
+        "federalTaxDeductionOnIncome": 0,
+        "provincialTaxDeductionOnIncome": 0,
+        "federalTaxDeductionOnBonus": 120,
+        "provincialTaxDeductionOnBonus": 60
+      },
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "BC",
+          "frequency": "biweekly",
+          "payDate": "2027-03-12",
+          "grossPay": 140,
+          "periodsInYear": 26,
+          "remainingPeriods": 26,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "oneTime": {
+            "bonusPay": 1200
+          },
+          "td1": {
+            "federalTotalClaim": 16879,
+            "provincialTotalClaim": 13216
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 120,
+        "cpp": 69.31,
+        "cpp2": 0,
+        "eiEmployee": 21.98,
+        "provincialTax": 60,
+        "incomeTax": 180,
+        "netPay": 1068.71
+      }
+    },
+    {
+      "name": "B27-QC-mo300-bonus1000-flat",
+      "source": "PDOC",
+      "pdocClaimAmounts": {
+        "fed": 16879,
+        "prov": 0
+      },
+      "pdocBonusBreakdown": {
+        "federalTaxDeductionOnIncome": 0,
+        "provincialTaxDeductionOnIncome": 0,
+        "federalTaxDeductionOnBonus": 100,
+        "provincialTaxDeductionOnBonus": 0
+      },
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "QC",
+          "frequency": "monthly",
+          "payDate": "2027-03-12",
+          "grossPay": 300,
+          "periodsInYear": 12,
+          "remainingPeriods": 12,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "oneTime": {
+            "bonusPay": 1000
+          },
+          "td1": {
+            "federalTotalClaim": 16879
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 100,
+        "cpp": 63.53,
+        "cpp2": 0,
+        "eiEmployee": 16.77
+      }
+    },
+    {
+      "name": "B27-BC-biwk2500-bonus10000-ytd",
+      "source": "PDOC",
+      "pdocClaimAmounts": {
+        "fed": 16879,
+        "prov": 13216
+      },
+      "pdocBonusBreakdown": {
+        "federalTaxDeductionOnIncome": 236.67,
+        "provincialTaxDeductionOnIncome": 112.85,
+        "federalTaxDeductionOnBonus": 1965.45,
+        "provincialTaxDeductionOnBonus": 736.69
+      },
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "BC",
+          "frequency": "biweekly",
+          "payDate": "2027-09-10",
+          "grossPay": 2500,
+          "periodsInYear": 26,
+          "remainingPeriods": 8,
+          "ytd": {
+            "cppContributions": 2900.0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 896.5,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 55000,
+            "insurableEarnings": 55000,
+            "nonPeriodicGross": 3000,
+            "incomeTax": 0
+          },
+          "oneTime": {
+            "bonusPay": 10000
+          },
+          "td1": {
+            "federalTotalClaim": 16879,
+            "provincialTotalClaim": 13216
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 2202.12,
+        "cpp": 711.01,
+        "cpp2": 0,
+        "eiEmployee": 205,
+        "provincialTax": 849.54,
+        "incomeTax": 3051.66,
+        "netPay": 8532.33
+      }
+    }
+  ]
+}

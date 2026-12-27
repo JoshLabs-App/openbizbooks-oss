@@ -1,0 +1,29 @@
+{
+  "docTypes": {
+    "mileage_claim": {
+      "fields": {
+        "distance": { "type": "decimal", "required": true },
+        "unit": { "type": "string", "enum": ["km", "mile"] },
+        "purpose": { "type": "string", "required": true },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "priorYtd": { "type": "decimal" },
+        "segments": { "type": "array" },
+        "schedule": { "type": "object" }
+      },
+      "stateMachine": {
+        "draft": ["issued", "void"],
+        "issued": ["void", "draft"],
+        "void": ["archived", "draft"],
+        "archived": ["draft"]
+      },
+      "lockedStatuses": ["issued", "void", "archived"]
+    }
+  },
+  "posting": {
+    "mileage_claim.issue": {
+      "debit": [{ "account": "9281", "amount": "total_cents" }],
+      "credit": [{ "account": "3000", "amount": "total_cents" }]
+    }
+  }
+}

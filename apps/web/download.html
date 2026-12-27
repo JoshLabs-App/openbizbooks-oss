@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download OpenBizBooks for Mac &amp; Windows</title>
+  <meta name="description" content="OpenBizBooks desktop app for Mac and Windows: same books, same sign-in, offline ledger, automatic updates. Free to start.">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="stylesheet" href="./src/tokens.css">
+  <link rel="stylesheet" href="./src/site.css">
+  <style>
+    .dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0}
+    .dl-card{border:1px solid var(--border);border-radius:16px;padding:24px}
+    .dl-note{font-size:14px;line-height:1.7;opacity:.85}
+  </style>
+</head>
+<body>
+  <main class="wrap" style="max-width:880px;margin:0 auto;padding:48px 20px">
+    <p><a href="./index.html">← OpenBizBooks</a></p>
+    <h1>OpenBizBooks for Mac &amp; Windows</h1>
+    <p class="dl-note">The desktop app is the same OpenBizBooks you use on the web: same sign-in
+      (email number-matching), same books and cloud sync, and your ledger keeps working offline.
+      Updates are fully automatic — install once, never hunt for an installer again. Free to start.</p>
+    <p class="dl-note">桌面版和网页版是同一个 OpenBizBooks：同样的登录（邮箱数字点选）、同样的账本与云同步，
+      断网也能用本地账本。更新全自动——装一次，以后不用再找安装包。免费开始。</p>
+    <div class="dl-grid">
+      <div class="dl-card">
+        <h2>Mac</h2>
+        <p class="dl-note">Apple Silicon &amp; Intel (macOS 11+)</p>
+        <p><a class="btn btn-primary" href="https://downloads.openbizbooks.com/desktop/OpenBizBooks-mac-arm64.dmg">Download for Apple Silicon</a></p>
+        <p><a class="btn btn-secondary" href="https://downloads.openbizbooks.com/desktop/OpenBizBooks-mac-x64.dmg">Download for Intel</a></p>
+        <p class="dl-note">First launch: if macOS says the app is from an unidentified developer,
+          right-click the app → Open → Open. This build is not signed or notarized yet; only download from openbizbooks.com.</p>
+        <p class="dl-note">首次打开：如提示「无法验证开发者」，右键点 App → 打开 → 打开。此版本尚未签名公证；只从 openbizbooks.com 下载。</p>
+      </div>
+      <div class="dl-card">
+        <h2>Windows</h2>
+        <p class="dl-note">Windows 10/11 (64-bit)</p>
+        <p><a class="btn btn-primary" href="https://downloads.openbizbooks.com/desktop/OpenBizBooks-win-x64.exe">Download for Windows</a></p>
+        <p class="dl-note">This build is not code-signed yet, so SmartScreen may show
+          "Windows protected your PC" on first run: click <strong>More info → Run anyway</strong>.
+          Only download from openbizbooks.com — never from other sites.</p>
+        <p class="dl-note">此版本尚未做代码签名，首次运行 SmartScreen 可能提示「Windows 已保护你的电脑」：
+          点<strong>更多信息 → 仍要运行</strong>。只从 openbizbooks.com 下载，不要从其它网站下。</p>
+      </div>
+    </div>
+    <h2>Prefer no install?</h2>
+    <p class="dl-note">Open <a href="./app.html">the web app</a> — same books, works offline after the first load.
+      <br>不想安装？直接打开<a href="./app.html">网页版</a>，同一本账，首次加载后断网可用。</p>
+  </main>
+</body>
+</html>

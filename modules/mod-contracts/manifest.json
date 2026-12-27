@@ -1,0 +1,13 @@
+{
+  "id": "mod-contracts",
+  "name": "合同与报价",
+  "summary": "服务/工程合同与报价、签字打印及一键转发票",
+  "kind": "feature",
+  "version": "0.1.0",
+  "countries": [],
+  "dependencies": [],
+  "entry": "tools.json",
+  "parts": ["schema.json", "tools.json", "probes.json", "views.json"],
+  "docTypes": ["contract"],
+  "permissions": []
+}

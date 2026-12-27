@@ -1,0 +1,8 @@
+[
+  {
+    "id": "draft_payroll_runs",
+    "severity": "info",
+    "summary": "Draft pay runs pending review and issue.",
+    "suggestedTool": "propose_document_transition"
+  }
+]

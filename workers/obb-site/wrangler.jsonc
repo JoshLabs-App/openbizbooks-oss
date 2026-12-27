@@ -1,0 +1,21 @@
+// openbizbooks.com website + web workbench: static assets plus a tiny routing shim.
+// Deploy with: zsh scripts/deploy-site.sh   (stages apps/web into dist/site first)
+// html_handling is "none" on purpose: Workers would otherwise 307 /app.html -> /app, and the
+// Android PackStore hot-update fetches ./app.html byte-for-byte, so a redirect aborts the whole
+// pack update. src/worker.mjs restores the clean URLs (/, /app, /privacy, ...).
+{
+  "name": "obb-site",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "../../dist/site",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "openbizbooks.com", "custom_domain": true },
+    { "pattern": "www.openbizbooks.com", "custom_domain": true }
+  ],
+  "workers_dev": false
+}

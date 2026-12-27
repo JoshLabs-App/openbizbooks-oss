@@ -1,0 +1,31 @@
+{
+  "projectLinkage": {
+    "transactionsColumn": "provenance_json.projectId",
+    "moduleDocsColumn": "payload_json.projectId",
+    "zeroSchemaChanges": true
+  },
+  "docTypes": {
+    "project": {
+      "fields": {
+        "name": { "type": "string", "required": true },
+        "customerName": { "type": "string" },
+        "budgetCents": { "type": "integer" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "projectStatus": {
+          "type": "string",
+          "enum": ["active", "on_hold", "completed", "cancelled"]
+        },
+        "memo": { "type": "string" }
+      },
+      "stateMachine": {
+        "draft": ["issued", "void"],
+        "issued": ["void", "draft"],
+        "void": ["archived", "draft"],
+        "archived": ["draft"]
+      },
+      "lockedStatuses": ["issued", "void", "archived"]
+    }
+  },
+  "posting": {}
+}

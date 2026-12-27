@@ -1,0 +1,10 @@
+{
+  "schema": "obb.view-card/v1",
+  "cards": {
+    "contract": {
+      "colorRole": "income_green",
+      "titleTemplate": "合同/报价 {{docNumber}} · {{customerName}}",
+      "primaryAmount": "totalCents"
+    }
+  }
+}

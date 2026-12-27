@@ -1,0 +1,33 @@
+{
+  "docTypes": {
+    "contract": {
+      "fields": {
+        "customerName": { "type": "string", "required": true },
+        "title": { "type": "string" },
+        "lines": { "type": "array" },
+        "pricesIncludeTax": { "type": "boolean" },
+        "taxRateBps": { "type": "integer" },
+        "depositBps": { "type": "integer" },
+        "depositCents": { "type": "integer" },
+        "holdbackBps": { "type": "integer" },
+        "holdbackCents": { "type": "integer" },
+        "scopeOfWork": { "type": "string" },
+        "terms": { "type": "string" },
+        "merchantNote": { "type": "string" },
+        "documentLocale": { "type": "string" },
+        "convertedInvoiceIds": { "type": "array" }
+      },
+      "stateMachine": {
+        "draft": ["issued", "sent", "void"],
+        "sent": ["issued", "void", "draft"],
+        "issued": ["partial", "paid", "void", "archived", "draft"],
+        "partial": ["paid", "void", "draft"],
+        "paid": ["archived", "draft"],
+        "void": ["archived", "draft"],
+        "archived": ["draft"]
+      },
+      "lockedStatuses": ["issued", "sent", "partial", "paid", "void", "archived"]
+    }
+  },
+  "posting": {}
+}

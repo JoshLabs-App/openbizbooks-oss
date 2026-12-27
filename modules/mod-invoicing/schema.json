@@ -1,0 +1,72 @@
+{
+  "docTypes": {
+    "invoice": {
+      "fields": {
+        "customerName": { "type": "string", "required": true },
+        "customerEmail": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerAddress": { "type": "string" },
+        "lines": {
+          "type": "array",
+          "items": {
+            "description": "string",
+            "lineNote": "string",
+            "linePrivateNote": "string",
+            "quantity": "decimal",
+            "unitPriceCents": "integer",
+            "taxRateBps": "integer",
+            "taxCents": "integer",
+            "amountCents": "integer"
+          }
+        },
+        "pricesIncludeTax": { "type": "boolean" },
+        "taxRateBps": { "type": "integer" },
+        "taxSummaries": { "type": "array" },
+        "termsDays": { "type": "integer" },
+        "memo": { "type": "string" },
+        "notes": { "type": "string" },
+        "merchantNote": { "type": "string" },
+        "documentLocale": { "type": "string" },
+        "etransferEmail": { "type": "string" },
+        "contractId": { "type": "string" }
+      },
+      "stateMachine": {
+        "draft": ["issued", "sent", "void"],
+        "issued": ["sent", "partial", "paid", "void", "draft"],
+        "sent": ["partial", "paid", "void", "draft"],
+        "partial": ["paid", "void", "draft"],
+        "paid": ["archived", "draft"],
+        "void": ["archived", "draft"],
+        "archived": ["draft"]
+      },
+      "lockedStatuses": ["issued", "sent", "partial", "paid", "void", "archived"]
+    },
+    "service_item": {
+      "fields": {
+        "name": { "type": "string", "required": true },
+        "unitPriceCents": { "type": "integer" },
+        "defaultNote": { "type": "string" },
+        "pickCount": { "type": "integer" }
+      },
+      "stateMachine": {
+        "draft": ["archived"],
+        "archived": ["draft"]
+      },
+      "lockedStatuses": []
+    }
+  },
+  "posting": {
+    "invoice.issue": {
+      "debit": [{ "account": "1100", "amount": "total_cents" }],
+      "credit": [
+        { "account": "4000", "amount": "subtotal_cents" },
+        { "account": "2200", "amount": "tax_cents" }
+      ]
+    },
+    "invoice.payment": {
+      "debit": [{ "account": "1000", "amount": "payment_cents" }],
+      "credit": [{ "account": "1100", "amount": "payment_cents" }]
+    },
+    "invoice.revert_to_draft": { "reverse": "all_postings" }
+  }
+}

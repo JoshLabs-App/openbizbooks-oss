@@ -1,0 +1,13 @@
+{
+  "id": "mod-payroll",
+  "name": "加美发薪",
+  "summary": "加美法定发薪（T4127/Pub 15-T/CPP/EI/FICA）与员工档案管理；发薪单发出后由 ISSUED_DOCUMENT_LOCKED 硬锁",
+  "kind": "feature",
+  "version": "0.1.0",
+  "countries": ["CA", "US"],
+  "dependencies": ["taxpack-2026"],
+  "entry": "tools.json",
+  "parts": ["schema.json", "tools.json", "probes.json", "views.json"],
+  "docTypes": ["employee", "pay_run"],
+  "permissions": []
+}

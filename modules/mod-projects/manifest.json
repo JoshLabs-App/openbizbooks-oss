@@ -1,0 +1,13 @@
+{
+  "id": "mod-projects",
+  "name": "项目毛利",
+  "summary": "单项目/工单真实毛利、成本拆分、预算消耗预警与最赚钱排行",
+  "kind": "feature",
+  "version": "0.1.0",
+  "countries": [],
+  "dependencies": [],
+  "entry": "tools.json",
+  "parts": ["schema.json", "tools.json", "probes.json", "views.json"],
+  "docTypes": ["project"],
+  "permissions": []
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title data-i18n="title.dev">OpenBizBooks Developers — MCP for Your AI Finance Teammate</title>
+  <meta name="description" content="Connect Muse, ChatGPT or Claude to your OpenBizBooks AI finance teammate over MCP. Query the ledger, preview entries with dry-run math, and route every change through the owner's approval inbox.">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/obb-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/brand/obb-apple-touch-icon.png">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('obb_theme'); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="./src/tokens.css">
+  <link rel="stylesheet" href="./src/site.css">
+  <script defer src="./src/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="./index.html" class="logo" aria-label="OpenBizBooks home">
+        <img class="logo-mark" src="./assets/brand/obb-app-icon.svg" alt="" width="28" height="28">
+        <span class="logo-word">open<b>bizbooks</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="./index.html#different" data-i18n="nav.diff">Why 3.0 is different</a>
+        <a href="./index.html#showcase" data-i18n="nav.together">How we co-work</a>
+        <a href="./index.html#try" data-i18n="nav.try">Try a prompt</a>
+        <a href="./index.html#grows" data-i18n="nav.grows">Capabilities</a>
+        <a href="./developers.html" aria-current="page" data-i18n="nav.dev">Developers</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="ghost-btn" id="btn-lang" type="button" aria-label="切换为简体中文">中文</button>
+        <button class="ghost-btn icon-only" id="btn-theme" type="button" aria-label="Switch theme">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="./app.html" data-i18n="cta.open">Open the app</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="doc">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="devdoc.eyebrow">Developers · MCP</p>
+      <h1 data-i18n="devdoc.title">Let external AI tools collaborate with your finance teammate—safely.</h1>
+      <p class="lede" data-i18n="devdoc.lede">OpenBizBooks ships both a local and remote MCP server. Muse, ChatGPT and Claude can inspect the ledger and hand over draft entries, while the deterministic kernel checks every cent and holds every write in the owner's approval inbox.</p>
+
+      <div class="doc-grid">
+        <div class="doc-card"><h3 data-i18n="devdoc.c1t">Introspect first</h3><p data-i18n="devdoc.c1p">Call get_system_manifest on connect: ledger profile, active module tools, permission tiers, and today's teammate alerts in one response.</p></div>
+        <div class="doc-card"><h3 data-i18n="devdoc.c2t">AI never does arithmetic</h3><p data-i18n="devdoc.c2p">Pass raw amounts only. Tax splits, totals, mileage tiers and double-entry lines are calculated by the obb-core kernel in integer cents.</p></div>
+        <div class="doc-card"><h3 data-i18n="devdoc.c3t">Writes stage in an approval inbox</h3><p data-i18n="devdoc.c3p">Write tools never mutate ledger balances or OpLog directly. Proposals wait in ai_proposals until the business owner approves in the app.</p></div>
+        <div class="doc-card"><h3 data-i18n="devdoc.c4t">Dry runs &amp; self-healing hints</h3><p data-i18n="devdoc.c4p">Every write supports dry_run to preview balanced journal lines. Validation errors return recoveryHint and suggestedTool so external AI can self-correct.</p></div>
+      </div>
+
+
+      <h2 style="margin-top:72px" data-i18n="devdoc.remote">Connect Muse / ChatGPT / Claude (remote MCP)</h2>
+      <p class="section-lede" data-i18n="devdoc.remotep">Add a custom connector in your AI app with this MCP URL, sign in by tapping the matching number in your email, and approve read-only or read + propose access. The same URL works for all three; revoke anytime under Settings → External AI connections.</p>
+      <pre class="code" style="margin-top:20px"><code>https://cloud.openbizbooks.com/mcp</code></pre>
+      <p class="section-lede" data-i18n="devdoc.remotep2">First prompts to try: "What does my ledger look like this month?", "Record this receipt", "List proposals waiting for my confirmation". Proposals land in the owner's approval inbox — or post directly if the owner turned on direct posting; payroll, tax filing, deletes, external sends and settings always need the owner.</p>
+
+      <h2 style="margin-top:72px" data-i18n="devdoc.tools">MCP Tools</h2>
+      <div class="table-wrap">
+        <table class="tool-table">
+          <thead><tr><th data-i18n="devdoc.th1">Tool</th><th data-i18n="devdoc.th2">What it does</th><th data-i18n="devdoc.th3">Tier</th></tr></thead>
+          <tbody>
+            <tr><td><code>get_system_manifest</code></td><td data-i18n="devdoc.r1">Ledger profile, tools for enabled modules, and active teammate alerts</td><td><span class="tier tier-0" data-i18n="devdoc.t0">Read</span></td></tr>
+            <tr><td><code>query_ledger</code></td><td data-i18n="devdoc.r2">Search or group entries by merchant, client, category, month or amount</td><td><span class="tier tier-0" data-i18n="devdoc.t0">Read</span></td></tr>
+            <tr><td><code>get_document_detail</code></td><td data-i18n="devdoc.r3">Document lines, allowed state transitions, and hard-lock status</td><td><span class="tier tier-0" data-i18n="devdoc.t0">Read</span></td></tr>
+            <tr><td><code>get_tax_and_cashflow_status</code></td><td data-i18n="devdoc.r4">Cash flow forecast, receivable aging, P&amp;L comparison and tax set-aside</td><td><span class="tier tier-0" data-i18n="devdoc.t0">Read</span></td></tr>
+            <tr><td><code>list_pending_proposals</code></td><td data-i18n="devdoc.r10">Proposals currently waiting in the owner's approval inbox</td><td><span class="tier tier-0" data-i18n="devdoc.t0">Read</span></td></tr>
+            <tr><td><code>propose_expense</code></td><td data-i18n="devdoc.r5">Draft an expense card (kernel splits tax &amp; applies learned merchant rules)</td><td><span class="tier tier-1" data-i18n="devdoc.t1">Draft</span></td></tr>
+            <tr><td><code>propose_income_or_payment</code></td><td data-i18n="devdoc.r6">Draft income or match an incoming payment against open invoices</td><td><span class="tier tier-1" data-i18n="devdoc.t1">Draft</span></td></tr>
+            <tr><td><code>manage_merchant_rule</code></td><td data-i18n="devdoc.r9">Propose remembering how a recurring merchant is categorized</td><td><span class="tier tier-1" data-i18n="devdoc.t1">Draft</span></td></tr>
+            <tr><td><code>propose_module_toggle</code></td><td data-i18n="devdoc.r8">Propose enabling or hiding a capability module (invoicing, mileage, etc.)</td><td><span class="tier tier-1" data-i18n="devdoc.t1">Draft</span></td></tr>
+            <tr><td><code>propose_document_transition</code></td><td data-i18n="devdoc.r7">Issue, void or reopen a formal document (strictly owner-confirmed)</td><td><span class="tier tier-2" data-i18n="devdoc.t2">Owner confirms</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="margin-top:72px" data-i18n="devdoc.connect">Connect locally</h2>
+      <p class="section-lede" data-i18n="devdoc.connectp">Run the local MCP server from the repository (stdio, JSON-RPC):</p>
+      <pre class="code" style="margin-top:20px"><code>npm run mcp
+
+<span class="c-c">// .mcp.json</span>
+{ <span class="c-s">"mcpServers"</span>: { <span class="c-s">"openbizbooks"</span>: {
+  <span class="c-s">"command"</span>: <span class="c-s">"cargo"</span>,
+  <span class="c-s">"args"</span>: [<span class="c-s">"run"</span>, <span class="c-s">"--quiet"</span>, <span class="c-s">"--bin"</span>, <span class="c-s">"obb"</span>, <span class="c-s">"--"</span>, <span class="c-s">"mcp"</span>]
+} } }</code></pre>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a href="./index.html" class="logo logo-sm" aria-label="OpenBizBooks home">
+        <img class="logo-mark" src="./assets/brand/obb-app-icon.svg" alt="" width="28" height="28">
+        <span class="logo-word">open<b>bizbooks</b></span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./app.html" data-i18n="cta.open">Open the app</a>
+        <a href="./index.html"><span class="only-en">Home</span><span class="only-zh">首页</span></a>
+        <a href="./privacy.html"><span class="only-en">Privacy</span><span class="only-zh">隐私政策</span></a>
+        <a href="./terms.html"><span class="only-en">Terms</span><span class="only-zh">服务条款</span></a>
+      </nav>
+      <p class="fine" data-i18n="foot.note">OpenBizBooks helps you keep records. It isn't tax or legal advice.</p>
+    </div>
+  </footer>
+</body>
+</html>

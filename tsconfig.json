@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "checkJs": false,
+    "allowJs": true,
+    "noEmit": true
+  },
+  "include": [
+    "types/**/*.d.ts",
+    "apps/web/src/**/*.mjs",
+    "apps/web/src/**/*.js",
+    "apps/web/test/**/*.mjs",
+    "workers/obb-cloud/src/**/*.js",
+    "workers/obb-cloud/test/**/*.mjs",
+    "crates/obb-core/js/**/*.mjs",
+    "scripts/**/*.mjs"
+  ],
+  "exclude": [
+    "crates/obb-core/vendor",
+    "crates/obb-core/target",
+    "target",
+    "dist",
+    "node_modules",
+    "workers/obb-cloud/node_modules",
+    "workers/obb-cloud/.wrangler",
+    "apps/ios",
+    "apps/android"
+  ]
+}

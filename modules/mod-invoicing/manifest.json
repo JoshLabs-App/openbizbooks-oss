@@ -1,0 +1,13 @@
+{
+  "id": "mod-invoicing",
+  "name": "发票",
+  "summary": "服务项目库、多税率开票、中英法正式发票打印、收款台账、关联成本毛利与逾期提醒",
+  "kind": "feature",
+  "version": "0.2.0",
+  "countries": [],
+  "dependencies": [],
+  "entry": "tools.json",
+  "parts": ["schema.json", "tools.json", "probes.json", "views.json"],
+  "docTypes": ["invoice", "service_item"],
+  "permissions": []
+}

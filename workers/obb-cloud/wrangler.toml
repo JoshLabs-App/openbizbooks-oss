@@ -1,0 +1,56 @@
+# OpenBizBooks cloud: sync + R2 ledger backup + Remote MCP + AI intent gateway.
+# Deployed 2026-11-21 (JOSHUA: "Deploy cloud now"). D1 obb-cloud, private R2 openbizbooks-ledgers.
+# Redeploy: zsh scripts/build-cloud.sh && npx wrangler deploy -c workers/obb-cloud/wrangler.toml
+name = "obb-cloud"
+main = "src/worker.js"
+compatibility_date = "2026-11-20"
+workers_dev = false
+routes = [
+  { pattern = "cloud.openbizbooks.com", custom_domain = true }
+]
+
+[[rules]]
+type = "CompiledWasm"
+globs = ["**/*.wasm"]
+fallthrough = true
+
+[assets]
+directory = "../../dist/modules"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "obb-cloud"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# JoshMoney 2.x sync database — READ-ONLY use (account linking + data export, src/joshmoney.js).
+[[d1_databases]]
+binding = "JM_DB"
+database_name = "joshmoney-sync"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "BOOKS"
+bucket_name = "openbizbooks-ledgers"
+
+[[services]]
+binding = "BIBI_API"
+service = "joshlabs-feedback"
+
+[ai]
+binding = "AI"
+
+[[send_email]]
+name = "EMAIL"
+
+[vars]
+FROM_EMAIL_ADDRESS = "noreply@auth.joshlabs.app"
+FROM_EMAIL = "OpenBizBooks <noreply@auth.joshlabs.app>"
+DEV_MODE = "0"
+APPLE_AUDIENCE = "com.openbizbooks.app"
+AI_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct"
+STT_MODEL = "@cf/openai/whisper-large-v3-turbo"
+
+[triggers]
+crons = ["0 13 * * *", "*/5 * * * *"]

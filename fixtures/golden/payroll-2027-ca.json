@@ -1,0 +1,1302 @@
+{
+ "_about": "2027 加拿大工资扣缴黄金样例：期望值全部来自 CRA 官方在线计算器 PDOC（Payroll Deductions Online Calculator，2027 年 1 月 1 日版，画面版本 2026-12-03），逐分对照；2026-12-31 一条用 PDOC 的 2026 税表。QC 只对 QPP / EI（PDOC 不算魁省省税与 QPIP）。",
+ "source": {
+  "publisher": "Canada Revenue Agency",
+  "tool": "Payroll Deductions Online Calculator (PDOC)",
+  "url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/payroll-deductions-online-calculator.html",
+  "app": "https://apps.cra-arc.gc.ca/ebci/rhpd/",
+  "screenVersion": "2026-12-03",
+  "retrieved": "2026-12-23",
+  "claimAmounts": "PDOC 自动带出的基本个人免税额（联邦 / 省），与 T4127 Table 8.2 一致；引擎不传 TD1 时用同一组默认值"
+ },
+ "roundingNote": "取整口径：联邦、省各自四舍五入后相加得总额（与 PDOC 一致，O-28/O-29 分支改过）。29 条全部逐字段逐分一致。",
+ "cases": [
+  {
+   "name": "ON-wk600-2026-12-31",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16452,
+    "prov": 12989
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "ON",
+     "frequency": "weekly",
+     "payDate": "2026-12-31",
+     "grossPay": 600,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16452,
+      "provincialTotalClaim": 12989
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 29.86,
+    "provincialTax": 21.36,
+    "incomeTax": 51.22,
+    "cpp": 31.7,
+    "cpp2": 0,
+    "eiEmployee": 9.78,
+    "netPay": 507.3
+   },
+   "expectedEdition": "2026-jul"
+  },
+  {
+   "name": "ON-wk600-2027-01-01",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 13261
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "ON",
+     "frequency": "weekly",
+     "payDate": "2027-01-01",
+     "grossPay": 600,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 13261
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 28.74,
+    "provincialTax": 21.15,
+    "incomeTax": 49.89,
+    "cpp": 30.63,
+    "cpp2": 0,
+    "eiEmployee": 9.84,
+    "netPay": 509.64
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "AB-biweekly-2800-2027-03-12",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 23225
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "AB",
+     "frequency": "biweekly",
+     "payDate": "2027-03-12",
+     "grossPay": 2800,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 23225
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 295.27,
+    "provincialTax": 144.17,
+    "incomeTax": 439.44,
+    "cpp": 153.26,
+    "cpp2": 0,
+    "eiEmployee": 45.92,
+    "netPay": 2161.38
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "BC-biweekly-2300-2027-03-12",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 13216
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "BC",
+     "frequency": "biweekly",
+     "payDate": "2027-03-12",
+     "grossPay": 2300,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 13216
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 200.11,
+    "provincialTax": 98.4,
+    "incomeTax": 298.51,
+    "cpp": 124.51,
+    "cpp2": 0,
+    "eiEmployee": 37.72,
+    "netPay": 1839.26
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "MB-weekly-1200-2027-03-12",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 15780
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "MB",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1200,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 15780
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 108.74,
+    "provincialTax": 93.21,
+    "incomeTax": 201.95,
+    "cpp": 65.13,
+    "cpp2": 0,
+    "eiEmployee": 19.68,
+    "netPay": 913.24
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "NB-semimonthly-3100-2027-03-12",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 14019
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "NB",
+     "frequency": "semimonthly",
+     "payDate": "2027-03-12",
+     "grossPay": 3100,
+     "periodsInYear": 24,
+     "remainingPeriods": 24,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 14019
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 332.96,
+    "provincialTax": 254.3,
+    "incomeTax": 587.26,
+    "cpp": 169.86,
+    "cpp2": 0,
+    "eiEmployee": 50.84,
+    "netPay": 2292.04
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "NL-monthly-5200-2027-03-12",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 15495
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "NL",
+     "frequency": "monthly",
+     "payDate": "2027-03-12",
+     "grossPay": 5200,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 15495
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 471.22,
+    "provincialTax": 383.76,
+    "incomeTax": 854.98,
+    "cpp": 282.23,
+    "cpp2": 0,
+    "eiEmployee": 85.28,
+    "netPay": 3977.51
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "NS-biweekly-2600-2027-03-12",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 12350
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "NS",
+     "frequency": "biweekly",
+     "payDate": "2027-03-12",
+     "grossPay": 2600,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 12350
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 256.29,
+    "provincialTax": 255.06,
+    "incomeTax": 511.35,
+    "cpp": 141.76,
+    "cpp2": 0,
+    "eiEmployee": 42.64,
+    "netPay": 1904.25
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "NT-weekly-1500-2027-03-12",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 18672
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "NT",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1500,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 18672
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 167.43,
+    "provincialTax": 73.09,
+    "incomeTax": 240.52,
+    "cpp": 82.38,
+    "cpp2": 0,
+    "eiEmployee": 24.6,
+    "netPay": 1152.5
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "NU-monthly-6000-2027-03-12",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 20170
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "NU",
+     "frequency": "monthly",
+     "payDate": "2027-03-12",
+     "grossPay": 6000,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 20170
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 626.65,
+    "provincialTax": 190.89,
+    "incomeTax": 817.54,
+    "cpp": 328.23,
+    "cpp2": 0,
+    "eiEmployee": 98.4,
+    "netPay": 4755.83
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "ON-biweekly-2400-2027-03-12",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 13261
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "ON",
+     "frequency": "biweekly",
+     "payDate": "2027-03-12",
+     "grossPay": 2400,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 13261
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 217.49,
+    "provincialTax": 120.66,
+    "incomeTax": 338.15,
+    "cpp": 130.26,
+    "cpp2": 0,
+    "eiEmployee": 39.36,
+    "netPay": 1892.23
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "PE-semimonthly-2900-2027-03-12",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 15000
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "PE",
+     "frequency": "semimonthly",
+     "payDate": "2027-03-12",
+     "grossPay": 2900,
+     "periodsInYear": 24,
+     "remainingPeriods": 24,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 15000
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 293.81,
+    "provincialTax": 258.55,
+    "incomeTax": 552.36,
+    "cpp": 158.36,
+    "cpp2": 0,
+    "eiEmployee": 47.56,
+    "netPay": 2141.72
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "SK-weekly-1100-2027-03-12",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 21411
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "SK",
+     "frequency": "weekly",
+     "payDate": "2027-03-12",
+     "grossPay": 1100,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 21411
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 93.57,
+    "provincialTax": 64.41,
+    "incomeTax": 157.98,
+    "cpp": 59.38,
+    "cpp2": 0,
+    "eiEmployee": 18.04,
+    "netPay": 864.6
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "YT-biweekly-3000-2027-03-12",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 16879
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "YT",
+     "frequency": "biweekly",
+     "payDate": "2027-03-12",
+     "grossPay": 3000,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 16879
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 334.86,
+    "provincialTax": 150.63,
+    "incomeTax": 485.49,
+    "cpp": 164.76,
+    "cpp2": 0,
+    "eiEmployee": 49.2,
+    "netPay": 2300.55
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "BC-wk500-2027-02-05",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 13216
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "BC",
+     "frequency": "weekly",
+     "payDate": "2027-02-05",
+     "grossPay": 500,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 13216
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 15.78,
+    "provincialTax": 0,
+    "incomeTax": 15.78,
+    "cpp": 24.88,
+    "cpp2": 0,
+    "eiEmployee": 8.2,
+    "netPay": 451.14
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "BC-wk700-2027-02-05",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 13216
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "BC",
+     "frequency": "weekly",
+     "payDate": "2027-02-05",
+     "grossPay": 700,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 13216
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 41.71,
+    "provincialTax": 16.21,
+    "incomeTax": 57.92,
+    "cpp": 36.38,
+    "cpp2": 0,
+    "eiEmployee": 11.48,
+    "netPay": 594.22
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "ON-wk250-2027-02-05",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 13261
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "ON",
+     "frequency": "weekly",
+     "payDate": "2027-02-05",
+     "grossPay": 250,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 13261
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 0,
+    "provincialTax": 0,
+    "incomeTax": 0,
+    "cpp": 10.51,
+    "cpp2": 0,
+    "eiEmployee": 4.1,
+    "netPay": 235.39
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "ON-bw5000-2027-05-14",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 13261
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "ON",
+     "frequency": "biweekly",
+     "payDate": "2027-05-14",
+     "grossPay": 5000,
+     "periodsInYear": 26,
+     "remainingPeriods": 26,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 13261
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 759.04,
+    "provincialTax": 417.58,
+    "incomeTax": 1176.62,
+    "cpp": 279.76,
+    "cpp2": 0,
+    "eiEmployee": 82,
+    "netPay": 3461.62
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "ON-mo15000-2027-08-31",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 13261
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "ON",
+     "frequency": "monthly",
+     "payDate": "2027-08-31",
+     "grossPay": 15000,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 13261
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 2717.09,
+    "provincialTax": 1659.6,
+    "incomeTax": 4376.69,
+    "cpp": 845.73,
+    "cpp2": 0,
+    "eiEmployee": 246,
+    "netPay": 9531.58
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "AB-mo30000-2027-09-30",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 23225
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "AB",
+     "frequency": "monthly",
+     "payDate": "2027-09-30",
+     "grossPay": 30000,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 23225
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 7307.88,
+    "provincialTax": 3239.24,
+    "incomeTax": 10547.12,
+    "cpp": 1708.23,
+    "cpp2": 0,
+    "eiEmployee": 492,
+    "netPay": 17252.65
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "MB-mo20000-2027-10-29",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 15780
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "MB",
+     "frequency": "monthly",
+     "payDate": "2027-10-29",
+     "grossPay": 20000,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 15780
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 4132.85,
+    "provincialTax": 2798.03,
+    "incomeTax": 6930.88,
+    "cpp": 1133.23,
+    "cpp2": 0,
+    "eiEmployee": 328,
+    "netPay": 11607.89
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "BC-wk3000-2027-11-12",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 13216
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "BC",
+     "frequency": "weekly",
+     "payDate": "2027-11-12",
+     "grossPay": 3000,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 13216
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 508.22,
+    "provincialTax": 238,
+    "incomeTax": 746.22,
+    "cpp": 168.63,
+    "cpp2": 0,
+    "eiEmployee": 49.2,
+    "netPay": 2035.95
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "ON-sm3000-2027-07-15",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 13261
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "ON",
+     "frequency": "semimonthly",
+     "payDate": "2027-07-15",
+     "grossPay": 3000,
+     "periodsInYear": 24,
+     "remainingPeriods": 24,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 13261
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 313.33,
+    "provincialTax": 165.7,
+    "incomeTax": 479.03,
+    "cpp": 164.11,
+    "cpp2": 0,
+    "eiEmployee": 49.2,
+    "netPay": 2307.66
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "SK-wk1100-2027-12-31",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 21411
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "SK",
+     "frequency": "weekly",
+     "payDate": "2027-12-31",
+     "grossPay": 1100,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 21411
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 93.57,
+    "provincialTax": 64.41,
+    "incomeTax": 157.98,
+    "cpp": 59.38,
+    "cpp2": 0,
+    "eiEmployee": 18.04,
+    "netPay": 864.6
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "ON-wk2000-cppcap",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 13261
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "ON",
+     "frequency": "weekly",
+     "payDate": "2027-11-05",
+     "grossPay": 2000,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 4053.75,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 1148.0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 74000,
+      "insurableEarnings": 70000,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 13261
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 268.9,
+    "provincialTax": 136.13,
+    "incomeTax": 405.03,
+    "cpp": 111.13,
+    "cpp2": 0,
+    "eiEmployee": 13.12,
+    "netPay": 1470.72
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "ON-wk2000-cpp2",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 13261
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "ON",
+     "frequency": "weekly",
+     "payDate": "2027-11-19",
+     "grossPay": 2000,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 4209.0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 1161.12,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 76000,
+      "insurableEarnings": 70800,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 13261
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 262.21,
+    "provincialTax": 132.55,
+    "incomeTax": 394.76,
+    "cpp": 0,
+    "cpp2": 52,
+    "eiEmployee": 0,
+    "netPay": 1553.24
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "ON-wk2000-cpp2-partial",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 13261
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "ON",
+     "frequency": "weekly",
+     "payDate": "2027-11-19",
+     "grossPay": 2000,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 4209.0,
+      "cpp2Contributions": 100.0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 984.0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 76000,
+      "insurableEarnings": 60000,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     },
+     "td1": {
+      "federalTotalClaim": 16879,
+      "provincialTotalClaim": 13261
+     }
+    }
+   },
+   "expected": {
+    "federalTax": 262.21,
+    "provincialTax": 132.55,
+    "incomeTax": 394.76,
+    "cpp": 0,
+    "cpp2": 52,
+    "eiEmployee": 32.8,
+    "netPay": 1520.44
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "QC-wk1000-2027-04-09",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 0
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "QC",
+     "frequency": "weekly",
+     "payDate": "2027-04-09",
+     "grossPay": 1000,
+     "periodsInYear": 52,
+     "remainingPeriods": 52,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     }
+    }
+   },
+   "expected": {
+    "cpp": 58.76,
+    "eiEmployee": 12.9
+   },
+   "expectedEdition": "2027-jan"
+  },
+  {
+   "name": "QC-mo5000-2027-06-30",
+   "source": "PDOC",
+   "pdocClaimAmounts": {
+    "fed": 16879,
+    "prov": 0
+   },
+   "input": {
+    "req": {
+     "country": "CA",
+     "province": "QC",
+     "frequency": "monthly",
+     "payDate": "2027-06-30",
+     "grossPay": 5000,
+     "periodsInYear": 12,
+     "remainingPeriods": 12,
+     "ytd": {
+      "cppContributions": 0,
+      "cpp2Contributions": 0,
+      "qppContributions": 0,
+      "qpp2Contributions": 0,
+      "eiPremiums": 0,
+      "qpipPremiums": 0,
+      "pensionableEarnings": 0,
+      "insurableEarnings": 0,
+      "nonPeriodicGross": 0,
+      "incomeTax": 0
+     }
+    }
+   },
+   "expected": {
+    "cpp": 296.63,
+    "eiEmployee": 64.5
+   },
+   "expectedEdition": "2027-jan"
+  }
+ ]
+}

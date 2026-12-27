@@ -1,0 +1,21 @@
+{
+  "cards": {
+    "fixed_asset": {
+      "schema": "ViewCardSchema/v1",
+      "title": "{{docNumber}} · {{payload.name}}",
+      "amounts": [
+        { "label": "资产原值", "field": "totalCents", "role": "expense_red", "emphasis": true }
+      ],
+      "fields": [
+        "payload.purchaseDate",
+        "payload.depreciationMethod",
+        "payload.ccaClass",
+        "payload.salvageValueCents",
+        "payload.disposalDate",
+        "payload.disposalAmountCents"
+      ],
+      "editable": ["payload.name", "payload.ccaClass", "payload.salvageValueCents", "payload.memo"],
+      "actionsFrom": "allowedActions"
+    }
+  }
+}

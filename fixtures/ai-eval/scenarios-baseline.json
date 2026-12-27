@@ -1,0 +1,8 @@
+{
+ "_about": "场景评测棘轮基线，只升不降；npm run ai:eval:scenarios -- --update-baseline 在变好后写回",
+ "total": 118,
+ "l0Wrong": 0,
+ "l0Pass": 41,
+ "covFull": 98,
+ "good": 118
+}

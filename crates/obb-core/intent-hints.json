@@ -1,0 +1,1306 @@
+{
+  "_doc": "云端「一句话 -> 工具」意图路由的人工语义层：每个工具一条中英关键词（zh/en，用于候选工具打分）和一句用法示范（use）。工具名、参数、必填项、只读与否一律从 defs.rs / modules/*/tools.json 自动生成（npm run intent:gen），这里只写语义。skip=true 的工具不给云端模型选（求解器/内部/仅老板可调）。新增工具没在这里写条目，npm run contracts:check 会失败。",
+  "tools": {
+    "get_system_manifest": {
+      "zh": [
+        "哪个账本",
+        "当前账本",
+        "你刚才写到哪",
+        "写进哪个",
+        "有哪些功能",
+        "你能做什么",
+        "能做什么"
+      ],
+      "en": [
+        "which book",
+        "what can you do",
+        "capabilities",
+        "current book",
+        "manifest"
+      ],
+      "use": "answers 'which book am I in / which book did you write to / what can you do'. Read-only."
+    },
+    "query_ledger": {
+      "zh": [
+        "查",
+        "明细",
+        "流水",
+        "多少笔",
+        "谁欠",
+        "欠我",
+        "花哪",
+        "花了多少",
+        "按月",
+        "按客户",
+        "未付",
+        "没付",
+        "没有小票",
+        "缺小票",
+        "搜",
+        "找一下",
+        "列出",
+        "列一下",
+        "没小票",
+        "没有小票的",
+        "超过"
+      ],
+      "en": [
+        "search",
+        "list",
+        "show",
+        "find",
+        "unpaid",
+        "transactions",
+        "invoices",
+        "how much did i spend",
+        "spent on",
+        "missing receipts",
+        "list all",
+        "over $"
+      ],
+      "use": "search/total posted entries or documents: unpaid AR ('谁欠我钱' -> {scope:'documents',doc_type:'invoice',open_only:true}), spending by store/category ('在 X 花了多少' -> {text:'X'}; '钱花哪了' -> {group_by:'category',entry_kind:'expense'}), monthly ('按月' -> {group_by:'month'}), revenue by customer ('按客户' -> {group_by:'counterparty'}). Read-only."
+    },
+    "get_document_detail": {
+      "zh": [
+        "详情",
+        "明细单",
+        "看看这张",
+        "这张发票的"
+      ],
+      "en": [
+        "detail",
+        "details of"
+      ],
+      "use": "full detail of ONE entry/document/proposal by id. Read-only."
+    },
+    "get_tax_and_cashflow_status": {
+      "zh": [
+        "税",
+        "/税",
+        "现金",
+        "可支配",
+        "/可支配",
+        "放心花",
+        "手上",
+        "余额",
+        "赚",
+        "利润",
+        "盈利",
+        "跑道",
+        "重复记账",
+        "抵扣",
+        "账上有多少",
+        "多少钱"
+      ],
+      "en": [
+        "tax",
+        "cash",
+        "profit",
+        "profitable",
+        "hst",
+        "gst",
+        "balance",
+        "owe",
+        "safe to spend",
+        "runway"
+      ],
+      "use": "tax owed ('交多少税','HST'), cash/safe-to-spend/balances ('能放心花多少','账上有多少现金'), profit ('赚了多少','Am I profitable'), duplicate check ('有没有重复记账'), mileage deduction. period='month'|'quarter'|'year'; for 'last quarter' pass period_start/period_end. Read-only. NOT for 'are the books balanced / can I close the month' (that is get_period_checklist)."
+    },
+    "propose_expense": {
+      "zh": [
+        "买",
+        "花",
+        "付",
+        "加油",
+        "餐",
+        "咖啡",
+        "材料",
+        "订阅",
+        "支出",
+        "手续费",
+        "保险",
+        "会计费",
+        "刷了",
+        "缴了",
+        "第二个账本里记",
+        "另一个账本里记",
+        "个人账本里记",
+        "公司账本里记"
+      ],
+      "en": [
+        "spent",
+        "paid",
+        "bought",
+        "gas",
+        "expense",
+        "lunch",
+        "parking",
+        "fee",
+        "premium",
+        "purchase",
+        "in the other book",
+        "in my personal book",
+        "in the company book"
+      ],
+      "use": "record money spent / a business expense with a concrete amount (incl. coffee/lunch for a client). '含税' -> amount_is_gross:true; '不含税'/'plus tax' -> amount_is_gross:false; '免税' -> tax_rate:0. merchant = clean vendor name only. amount is a plain numeric string. If the owner names ANOTHER book ('在第二个账本里记一笔 Esso 加油 60', 'put it in the company book') pass book:'<that book name, or the word the owner used>' as well - the card then says which book it writes to."
+    },
+    "propose_income_or_payment": {
+      "zh": [
+        "收到",
+        "收款",
+        "进账",
+        "回款",
+        "打款",
+        "付了",
+        "退款",
+        "借了",
+        "投了",
+        "投资",
+        "核销",
+        "预收款",
+        "预收",
+        "冲销",
+        "的一半",
+        "一半",
+        "三成",
+        "百分之",
+        "付了发票"
+      ],
+      "en": [
+        "received",
+        "paid me",
+        "got paid",
+        "income",
+        "payment",
+        "deposit",
+        "refund",
+        "refunded",
+        "loan",
+        "invested",
+        "half of",
+        "of the invoice",
+        "% of"
+      ],
+      "use": "money received: customer payment, vendor refund: {amount, customer: the payer's NAME (never contact_id), memo?, date?}. Loan from the bank -> book_kind:'loan'; owner putting own money in -> book_kind:'equity'. amount is a plain numeric string copied from the note. If the owner says they paid a SHARE of an invoice ('Smith 付了发票 INV-2031 的一半', 'paid 30% of INV-12'): do NOT compute the amount - pass {invoice_id:'INV-2031', fraction:'1/2'} (or '30%') and NO amount; the kernel computes it from the open balance. If a payment must be spread over SEVERAL invoices / the owner says 'oldest invoice first, rest as prepayment' use settle_customer_payment."
+    },
+    "propose_document_transition": {
+      "zh": [
+        "标记为已发送",
+        "已发送",
+        "发出",
+        "作废发票",
+        "作废",
+        "开具",
+        "撤回发票",
+        "归档发票"
+      ],
+      "en": [
+        "mark as sent",
+        "mark sent",
+        "void invoice",
+        "issue invoice",
+        "archive invoice"
+      ],
+      "use": "change state of ONE module document (invoice/contract...): action = issue|send|void|revert_to_draft|archive, doc_id as written (e.g. INV-2031)."
+    },
+    "manage_merchant_rule": {
+      "zh": [
+        "以后",
+        "都记成",
+        "都算",
+        "总是记",
+        "每次都",
+        "记住"
+      ],
+      "en": [
+        "always",
+        "remember that",
+        "from now on",
+        "is always",
+        "categorize as"
+      ],
+      "use": "remember how a merchant is categorised from now on: {merchant, expense_account}. Preference only."
+    },
+    "manage_probe_alert": {
+      "zh": [
+        "提醒",
+        "不再提醒",
+        "不要提醒",
+        "别提醒",
+        "归档",
+        "忽略",
+        "屏蔽",
+        "关掉",
+        "去掉",
+        "小票照片",
+        "缺小票",
+        "预警"
+      ],
+      "en": [
+        "remind",
+        "alert",
+        "mute",
+        "dismiss",
+        "snooze",
+        "stop reminding"
+      ],
+      "use": "mute/snooze/ignore_existing/set_threshold/restore the app's built-in reminder CARDS (probe_id: missing_receipt_audit, duplicate_expense_suspect, mileage_no_recent_trips, overdue_invoices, sales_tax_filing_due, or 'auto'). NOT for 'remind me on a date' (that is create_reminder)."
+    },
+    "manage_workspace_preference": {
+      "zh": [
+        "默认",
+        "信用卡",
+        "付款方式",
+        "按月",
+        "按季",
+        "按年",
+        "申报频率",
+        "简易法",
+        "驳回",
+        "拿回来",
+        "找回",
+        "称呼",
+        "叫我",
+        "名字",
+        "深色",
+        "夜间",
+        "设置",
+        "导出",
+        "登记了",
+        "已登记",
+        "改成"
+      ],
+      "en": [
+        "default",
+        "credit card",
+        "monthly",
+        "quarterly",
+        "annual",
+        "reopen",
+        "rejected",
+        "theme",
+        "registered",
+        "switch me to",
+        "filing",
+        "my name"
+      ],
+      "use": "change a setting: default_payment_account (value 1000 bank/1010 cash/2000 credit card), tax_reporting_period (monthly|quarterly|annual), tax_method (regular|quick), tax_registered (true/false), owner_name, colleague_name, reopen_rejected_proposal, ui_theme, open_settings, export_sqlite."
+    },
+    "propose_module_toggle": {
+      "zh": [
+        "开启",
+        "启用",
+        "打开模块",
+        "关闭模块",
+        "安装",
+        "模块",
+        "停用"
+      ],
+      "en": [
+        "install",
+        "enable",
+        "disable",
+        "module",
+        "turn on",
+        "uninstall"
+      ],
+      "use": "install/enable/disable a capsule module: module_id like mod-mileage, mod-invoicing, mod-payroll, mod-projects, mod-assets, mod-recurring, mod-contracts, mod-clients-map, mod-holdback; operation install|enable|disable|uninstall."
+    },
+    "list_pending_proposals": {
+      "zh": [
+        "待确认",
+        "待批准",
+        "待办卡",
+        "还有什么没确认",
+        "有哪些待"
+      ],
+      "en": [
+        "pending",
+        "waiting for approval",
+        "awaiting confirmation",
+        "unconfirmed"
+      ],
+      "use": "list the confirmation cards waiting for the owner. Read-only."
+    },
+    "run_wheel_sandbox": {
+      "skip": true,
+      "zh": [],
+      "en": [],
+      "use": "solver-only sandbox"
+    },
+    "propose_custom_journal": {
+      "zh": [
+        "自己拿了",
+        "拿了",
+        "生活费",
+        "提款",
+        "分录",
+        "股东",
+        "老板拿",
+        "私用",
+        "转到个人"
+      ],
+      "en": [
+        "owner draw",
+        "drew",
+        "took out",
+        "journal entry",
+        "personal use",
+        "withdrew",
+        "draw"
+      ],
+      "use": "any balanced multi-line double-entry event not covered by expense/income, e.g. owner draw ('我自己从公司拿了 1000 当生活费' -> owner draw, equity). lines are debit/credit pairs."
+    },
+    "resolve_proposal": {
+      "skip": true,
+      "zh": [],
+      "en": [],
+      "use": "owner-only approve/reject"
+    },
+    "void_entry": {
+      "zh": [
+        "删掉",
+        "删除",
+        "作废这笔",
+        "撤销",
+        "取消这笔",
+        "上一笔",
+        "刚才的记账",
+        "记重了",
+        "记错了不要"
+      ],
+      "en": [
+        "void",
+        "delete the",
+        "cancel the entry",
+        "undo the",
+        "remove the entry",
+        "last entry"
+      ],
+      "use": "void ONE posted entry the owner says is wrong. tx_id of the entry; if the owner only says 'the last one', omit tx_id (the app resolves it and asks)."
+    },
+    "restore_entry": {
+      "zh": [
+        "恢复",
+        "找回那笔",
+        "拿回来那笔",
+        "撤销删除"
+      ],
+      "en": [
+        "restore",
+        "bring back",
+        "undo the delete",
+        "undelete",
+        "restore the entry"
+      ],
+      "use": "bring a voided entry back to posted. tx_id optional if the owner describes it ('the one I deleted yesterday')."
+    },
+    "amend_entry": {
+      "zh": [
+        "记错了",
+        "改成",
+        "应该是",
+        "改一下",
+        "金额错",
+        "改分类",
+        "改日期",
+        "改备注",
+        "更正"
+      ],
+      "en": [
+        "change the",
+        "should be",
+        "wrong amount",
+        "correct the",
+        "fix the",
+        "amend",
+        "change it to"
+      ],
+      "use": "correct ONE posted entry: amount / date / memo / expense_account / revenue_account. amount in major units as a plain numeric string (e.g. '刚才那笔加油应该是 82 不是 28' -> {amount:'82'}). Never use propose_expense for corrections."
+    },
+    "bulk_recategorize": {
+      "zh": [
+        "所有",
+        "全部改",
+        "批量",
+        "统一改",
+        "都改成",
+        "都归到",
+        "全改"
+      ],
+      "en": [
+        "all of",
+        "every",
+        "recategorize",
+        "bulk",
+        "reclassify",
+        "move all"
+      ],
+      "use": "move MANY posted entries to another account in one card: filter {text?, from_account?, date_from?}, to_account (account name or code)."
+    },
+    "manage_contact": {
+      "zh": [
+        "新客户",
+        "新供应商",
+        "联系人",
+        "电话",
+        "地址",
+        "客户资料",
+        "建档客户"
+      ],
+      "en": [
+        "new customer",
+        "new vendor",
+        "contact",
+        "phone",
+        "address",
+        "add customer"
+      ],
+      "use": "create/update a customer, vendor or contractor contact: {name, role?, email?, phone?, address?}. Not an invoice."
+    },
+    "propose_plan": {
+      "zh": [
+        "并且",
+        "然后",
+        "再",
+        "同时",
+        "并发出",
+        "之后",
+        "接着",
+        "顺便"
+      ],
+      "en": [
+        "and then",
+        "then",
+        "also",
+        "and send",
+        "after that",
+        "at the same time"
+      ],
+      "use": "ONLY when the owner asks for 2+ different actions in one sentence: {title, steps:[{tool,args}...]} with 2-6 write/read steps from the other tools; owner approves the whole plan once. Never for a single action."
+    },
+    "get_period_checklist": {
+      "zh": [
+        "账平了吗",
+        "关账前",
+        "月结",
+        "对账清单",
+        "检查清单",
+        "账平",
+        "账平不平",
+        "平了吗",
+        "能不能关账",
+        "可以关账吗",
+        "月底检查",
+        "账对得上吗",
+        "账有没有问题"
+      ],
+      "en": [
+        "checklist",
+        "ready to close",
+        "books balanced",
+        "month-end"
+      ],
+      "use": "month-end readiness check ('这个月账平了吗', '能不能关账', 'is the month ready to close'): pending cards, unbalanced books, missing receipts, uncategorised items. Read-only. This - NOT get_tax_and_cashflow_status - answers 'are the books balanced / ready to close'."
+    },
+    "create_reminder": {
+      "zh": [
+        "提醒我",
+        "到时候提醒",
+        "下周提醒",
+        "记得提醒",
+        "催款提醒",
+        "待办"
+      ],
+      "en": [
+        "remind me",
+        "set a reminder",
+        "reminder to",
+        "remind me on"
+      ],
+      "use": "remind the OWNER on a date: {title, due_date YYYY-MM-DD, note?}. ('下周五提醒我给 Smith 催款'). Not the built-in reminder cards (manage_probe_alert)."
+    },
+    "list_reminders": {
+      "zh": [
+        "我的提醒",
+        "有哪些提醒",
+        "提醒列表",
+        "待办提醒"
+      ],
+      "en": [
+        "my reminders",
+        "list reminders",
+        "upcoming reminders"
+      ],
+      "use": "list the owner's reminders. Read-only."
+    },
+    "manage_book": {
+      "zh": [
+        "新建账本",
+        "新账本",
+        "切换账本",
+        "换到账本",
+        "第二家公司",
+        "账本列表",
+        "另一个账本",
+        "建个账本",
+        "第二个账本",
+        "账本里",
+        "个人账本",
+        "公司账本",
+        "另一个账本里"
+      ],
+      "en": [
+        "new book",
+        "switch to",
+        "another book",
+        "second company",
+        "create a book",
+        "my books",
+        "second book",
+        "other book",
+        "personal book",
+        "company book"
+      ],
+      "use": "list/create/switch books: action list|create|switch; create needs name; e.g. '新建一个账本给我的第二家公司' -> {action:'create', name}, 'Switch to my rental property book' -> {action:'switch', name}. Use switch ONLY when the owner says to switch/open/go to a book. Moving money or an entry to another book is transfer_between_books (ask for the missing amount/direction) - never switch just because a book is mentioned."
+    },
+    "close_period": {
+      "zh": [
+        "关账",
+        "锁账",
+        "结账",
+        "封账"
+      ],
+      "en": [
+        "close the books",
+        "close november",
+        "lock the period",
+        "close period",
+        "close the month",
+        "close out"
+      ],
+      "use": "lock the books through a finished period end: lock_date YYYY-MM-DD (e.g. '关账 11 月' -> 2026-11-30). High impact: always a confirmation card."
+    },
+    "merge_duplicates": {
+      "zh": [
+        "重复了",
+        "重复记",
+        "重复的",
+        "合并重复",
+        "删掉一条",
+        "记了两次",
+        "记了两遍"
+      ],
+      "en": [
+        "duplicate",
+        "recorded twice",
+        "double entry",
+        "merge duplicates",
+        "entered twice"
+      ],
+      "use": "find/merge duplicate entries ('这笔重复了，删掉一条'). Call without ids to list suspected groups."
+    },
+    "attach_receipt": {
+      "zh": [
+        "附到",
+        "附上小票",
+        "小票附",
+        "挂到那笔",
+        "关联小票",
+        "把这张小票",
+        "收据附"
+      ],
+      "en": [
+        "attach the receipt",
+        "attach this receipt",
+        "link the receipt",
+        "receipt to the"
+      ],
+      "use": "link a stored receipt photo to an existing entry (drive_file_id comes from the app; tx_id of the entry, or describe it)."
+    },
+    "set_goal": {
+      "zh": [
+        "目标",
+        "做到",
+        "盯着",
+        "今年利润",
+        "月收入目标",
+        "控制在"
+      ],
+      "en": [
+        "goal",
+        "target",
+        "aim for",
+        "keep an eye",
+        "i want profit"
+      ],
+      "use": "set an owner goal: kind annual_profit|monthly_revenue|monthly_expense_cap, target_amount plain number ('我想今年利润做到 10 万' -> {kind:'annual_profit',target_amount:'100000'})."
+    },
+    "get_proposal_status": {
+      "zh": [
+        "老板点了没有",
+        "批准了没有",
+        "点了没有",
+        "那笔入账了吗",
+        "刚才让你记的",
+        "有没有记进去",
+        "确认了吗",
+        "入账了没"
+      ],
+      "en": [
+        "did the owner approve",
+        "was it approved",
+        "status of my request",
+        "did it go through",
+        "has it been approved"
+      ],
+      "use": "status of a write I (the assistant) submitted earlier: approved/rejected/pending. Read-only."
+    },
+    "get_year_end_forms": {
+      "zh": [
+        "T4",
+        "W-2",
+        "W2",
+        "年终表",
+        "年度工资表",
+        "汇总今年的"
+      ],
+      "en": [
+        "t4",
+        "w-2",
+        "w2",
+        "year-end forms",
+        "year end forms"
+      ],
+      "use": "year-end payroll slips totals (T4 Canada, W-2 US): {year}. Read-only."
+    },
+    "calculate_payroll": {
+      "zh": [
+        "工资单",
+        "实发",
+        "扣完税",
+        "算一下工资",
+        "算工资",
+        "发多少工资"
+      ],
+      "en": [
+        "payroll for",
+        "pay stub",
+        "net pay",
+        "calculate payroll",
+        "paycheque",
+        "paycheck"
+      ],
+      "use": "preview wages/net pay for employees without writing: {employee_ids?, items?, pay_date?}. Read-only. (Actually paying is propose_pay_run.)"
+    },
+    "prepare_tax_return": {
+      "zh": [
+        "申报表",
+        "报税表",
+        "GST/HST 申报",
+        "税表准备",
+        "准备申报"
+      ],
+      "en": [
+        "tax return",
+        "file my gst",
+        "gst return",
+        "hst return",
+        "prepare my return",
+        "sales tax return"
+      ],
+      "use": "sales-tax (GST/HST) return worksheet for a filing period. Read-only."
+    },
+    "run_what_if": {
+      "zh": [
+        "能省多少税",
+        "如果我买",
+        "假设",
+        "划算吗",
+        "如果",
+        "买得起吗",
+        "多少税"
+      ],
+      "en": [
+        "what if",
+        "how much tax would i save",
+        "if i buy",
+        "can i afford",
+        "would it save"
+      ],
+      "use": "what-if projection without writing: kind purchase|revenue|expense_cut, amount plain number. Read-only."
+    },
+    "reconcile_bank": {
+      "zh": [
+        "对账",
+        "银行对账",
+        "核对银行",
+        "银行余额对不上",
+        "匹配银行"
+      ],
+      "en": [
+        "reconcile",
+        "bank balance",
+        "match my bank",
+        "match bank deposits"
+      ],
+      "use": "compare ledger bank balance with the statement / match bank deposits to open invoices. Read-only."
+    },
+    "export_ledger": {
+      "zh": [
+        "导出",
+        "导出所有",
+        "导出流水",
+        "csv",
+        "导出成"
+      ],
+      "en": [
+        "export",
+        "csv",
+        "download my data",
+        "export everything"
+      ],
+      "use": "ledger entries as CSV for a date range. Read-only; does not send anything."
+    },
+    "draft_collection_message": {
+      "zh": [
+        "催款信",
+        "催款",
+        "写催款",
+        "催一下",
+        "逾期的客户"
+      ],
+      "en": [
+        "collection message",
+        "payment reminder",
+        "chase overdue",
+        "dunning",
+        "past due customers"
+      ],
+      "use": "draft (not send) a payment-reminder text for overdue invoices. Read-only."
+    },
+    "cross_book_report": {
+      "zh": [
+        "两个账本",
+        "两家公司",
+        "跨账本",
+        "所有账本",
+        "各个账本",
+        "对比两个"
+      ],
+      "en": [
+        "two companies",
+        "both books",
+        "across my books",
+        "compare my two",
+        "all my books"
+      ],
+      "use": "revenue/expense/profit side by side for every book. Read-only."
+    },
+    "deliver_document": {
+      "zh": [
+        "发给",
+        "发送发票",
+        "邮件发票",
+        "把发票发",
+        "发票发送",
+        "发到邮箱",
+        "邮箱"
+      ],
+      "en": [
+        "email the invoice",
+        "send the invoice",
+        "email invoice",
+        "send invoice to",
+        "mail the invoice"
+      ],
+      "use": "send an ISSUED invoice to the customer by email: {doc_id e.g. INV-001, to_email?}. ALWAYS a confirmation card; the owner taps send in the share sheet."
+    },
+    "create_cpa_link": {
+      "zh": [
+        "邀请会计",
+        "会计看账",
+        "给会计链接",
+        "会计进账本",
+        "邀请我的会计",
+        "会计只读"
+      ],
+      "en": [
+        "invite my accountant",
+        "accountant access",
+        "share with my accountant",
+        "give my cpa access",
+        "accountant link"
+      ],
+      "use": "read-only link so the accountant can view the books: {accountant_name?, email?, expires_days?}. ALWAYS a confirmation card."
+    },
+    "export_cpa_pack": {
+      "zh": [
+        "会计包",
+        "年终包",
+        "年底资料",
+        "发给会计",
+        "给会计年度",
+        "交给会计"
+      ],
+      "en": [
+        "accountant package",
+        "year-end package",
+        "send my accountant",
+        "accountant pack",
+        "cpa pack"
+      ],
+      "use": "prepare the year's accountant pack and optionally email it: {year, to_email?}. ALWAYS a confirmation card."
+    },
+    "list_deliveries": {
+      "zh": [
+        "发出去了没有",
+        "发出了吗",
+        "发送状态",
+        "批准的邮件",
+        "邮件到底发",
+        "投递"
+      ],
+      "en": [
+        "did it get sent",
+        "was it sent",
+        "delivery status",
+        "has the email gone"
+      ],
+      "use": "status of approved sends (invoice emails, accountant links/packs): queued / handed_off / cancelled. Read-only."
+    },
+    "mark_delivery": {
+      "skip": true,
+      "zh": [],
+      "en": [],
+      "use": "owner-only app bookkeeping"
+    },
+    "amend_document": {
+      "zh": [
+        "发票改成",
+        "发票应该是",
+        "改发票",
+        "发票金额",
+        "发票写错",
+        "更正发票"
+      ],
+      "en": [
+        "invoice should be",
+        "change the invoice",
+        "fix the invoice",
+        "amend the invoice",
+        "that invoice to"
+      ],
+      "use": "change an already issued/sent invoice (price, quantity, customer, terms) in ONE card: {doc_id, lines?, customer?, terms_days?, notes?}."
+    },
+    "import_bank_statement": {
+      "zh": [
+        "银行csv",
+        "导入银行",
+        "导入进来",
+        "银行流水导入",
+        "导入csv",
+        "导入账单"
+      ],
+      "en": [
+        "import bank",
+        "bank csv",
+        "import this csv",
+        "import statement",
+        "import the statement"
+      ],
+      "use": "import many bank-statement lines as ONE card. If the owner has not provided rows, return a question asking for the file instead."
+    },
+    "propose_invoice": {
+      "zh": [
+        "发票",
+        "开票",
+        "开张",
+        "账单",
+        "请款",
+        "开一张",
+        "给他开"
+      ],
+      "en": [
+        "invoice",
+        "bill ",
+        "bill the",
+        "billing"
+      ],
+      "use": "create/draft an invoice to bill a customer: {customer, lines:[{description, quantity?, unit_price}], date?, terms_days?}. Needs a named customer; 'invoice him/给他开' without a name -> ask."
+    },
+    "propose_mileage_trip": {
+      "zh": [
+        "开车",
+        "跑了",
+        "公里",
+        "来回",
+        "里程"
+      ],
+      "en": [
+        "km",
+        "mile",
+        "miles",
+        "drove",
+        "driving",
+        "trip"
+      ],
+      "use": "record a business driving trip with a concrete distance: {distance plain numeric string, purpose?, date?}."
+    },
+    "propose_progress_claim": {
+      "zh": [
+        "进度款",
+        "质保金",
+        "工程款",
+        "进度"
+      ],
+      "en": [
+        "holdback",
+        "retainage",
+        "progress claim",
+        "progress billing"
+      ],
+      "use": "construction progress claim with holdback."
+    },
+    "query_progress_claims": {
+      "zh": [
+        "进度款查询",
+        "质保金余额",
+        "工程款查询"
+      ],
+      "en": [
+        "progress claims",
+        "holdback balance"
+      ],
+      "use": "read progress claims. Read-only."
+    },
+    "propose_fixed_asset": {
+      "zh": [
+        "固定资产",
+        "设备",
+        "买了一台",
+        "折旧",
+        "资产"
+      ],
+      "en": [
+        "fixed asset",
+        "equipment",
+        "depreciation",
+        "compressor",
+        "asset"
+      ],
+      "use": "record a capital asset purchase (depreciated over years): {name?, amount (cost), date?, useful_life_years?}. Use instead of propose_expense when the owner says asset/equipment."
+    },
+    "calculate_asset_depreciation": {
+      "zh": [
+        "折旧多少",
+        "算折旧",
+        "折旧表"
+      ],
+      "en": [
+        "depreciation schedule",
+        "calculate depreciation"
+      ],
+      "use": "depreciation schedule for an asset. Read-only."
+    },
+    "propose_recurring_or_bill": {
+      "zh": [
+        "每个月",
+        "每月",
+        "每周",
+        "每年",
+        "定期",
+        "固定付",
+        "订阅",
+        "月租",
+        "房租"
+      ],
+      "en": [
+        "every month",
+        "monthly rent",
+        "recurring",
+        "each month",
+        "every week",
+        "standing"
+      ],
+      "use": "recurring payment / repeating bill (rent, subscription): {amount, frequency monthly|weekly|yearly, start date, payee}."
+    },
+    "propose_pay_bill": {
+      "zh": [
+        "付账单",
+        "付掉",
+        "还账单",
+        "付电费",
+        "付水电",
+        "付款给供应商"
+      ],
+      "en": [
+        "pay the bill",
+        "pay bill",
+        "pay the hydro",
+        "pay the vendor",
+        "pay this bill"
+      ],
+      "use": "pay an open vendor bill (accounts payable): {bill id or vendor, amount?}."
+    },
+    "propose_project": {
+      "zh": [
+        "建项目",
+        "新项目",
+        "创建项目",
+        "项目叫"
+      ],
+      "en": [
+        "create a project",
+        "new project",
+        "start a project",
+        "project called"
+      ],
+      "use": "create a project/job to track profitability: {name, customer?}."
+    },
+    "get_project_profitability": {
+      "zh": [
+        "项目赚钱",
+        "哪个项目",
+        "项目利润",
+        "项目盈利"
+      ],
+      "en": [
+        "projects making money",
+        "project profit",
+        "which projects",
+        "profitability"
+      ],
+      "use": "profit per project. Read-only."
+    },
+    "propose_contract": {
+      "zh": [
+        "报价",
+        "合同",
+        "报价单",
+        "估价",
+        "报价："
+      ],
+      "en": [
+        "quote",
+        "estimate",
+        "contract",
+        "proposal for"
+      ],
+      "use": "create a quote/contract/estimate for a customer: {customer, lines, ...}. Not an invoice."
+    },
+    "convert_contract_to_invoice": {
+      "zh": [
+        "合同转",
+        "转成发票",
+        "转发票",
+        "报价转"
+      ],
+      "en": [
+        "convert the contract",
+        "convert contract",
+        "turn the quote into",
+        "quote into an invoice"
+      ],
+      "use": "turn an accepted contract/quote into an invoice: {contract_id e.g. C-0012}."
+    },
+    "propose_employee": {
+      "zh": [
+        "新员工",
+        "员工建档",
+        "建档",
+        "雇了",
+        "入职",
+        "时薪"
+      ],
+      "en": [
+        "new employee",
+        "add employee",
+        "hired",
+        "hourly rate",
+        "new hire"
+      ],
+      "use": "add an employee record: {name, pay_type?, hourly_rate?/salary?}."
+    },
+    "propose_pay_run": {
+      "zh": [
+        "发工资",
+        "给员工发",
+        "发薪",
+        "工资发放",
+        "发这个月工资",
+        "付工资"
+      ],
+      "en": [
+        "run payroll",
+        "pay my employees",
+        "pay tom",
+        "pay staff",
+        "pay the crew",
+        "payroll run"
+      ],
+      "use": "actually pay employees for a period (payroll run, owner confirms the card). Preview only -> calculate_payroll."
+    },
+    "list_client_map_pins": {
+      "zh": [
+        "客户地图",
+        "客户在哪",
+        "地图上"
+      ],
+      "en": [
+        "client map",
+        "customers on the map"
+      ],
+      "use": "map pins for clients. Read-only."
+    },
+    "save_client_geocode": {
+      "zh": [
+        "保存客户位置",
+        "客户定位"
+      ],
+      "en": [
+        "save client location",
+        "geocode"
+      ],
+      "use": "store a client map location."
+    },
+    "settle_customer_payment": {
+      "zh": [
+        "核销最老",
+        "最老的发票",
+        "最早的发票",
+        "最老的一张",
+        "最早的一张",
+        "冲最老",
+        "余额记预收",
+        "剩余记预收",
+        "剩余记预收款",
+        "余额进预收款",
+        "预收款",
+        "核销他",
+        "核销她",
+        "按最老"
+      ],
+      "en": [
+        "oldest invoice",
+        "oldest open invoice",
+        "apply to the oldest",
+        "settle the oldest",
+        "rest as prepayment",
+        "remainder as prepayment",
+        "customer prepayment"
+      ],
+      "use": "ONE call (never a plan, never two steps): a customer paid an amount that may cover MORE than one invoice, or the owner says 'apply to the oldest invoice(s) / rest as prepayment' ('Smith 付了 2000，核销他最老的一张发票，剩余记预收款', 'Smith paid 2000, apply it to his oldest invoices and put the rest as a prepayment'): {customer: NAME, amount: plain numeric string, date?}. The kernel allocates oldest-first and puts the remainder in prepayments; never compute the split yourself and never add a separate income step. If ONE named invoice (INV-2031) is paid use propose_income_or_payment instead."
+    },
+    "transfer_between_books": {
+      "zh": [
+        "挪到公司账本",
+        "挪到个人账本",
+        "从个人账本挪",
+        "从公司账本挪",
+        "个人账本挪到公司",
+        "公司账本挪到个人",
+        "挪账",
+        "垫钱",
+        "老板垫",
+        "公司借给我",
+        "公司借给老板",
+        "股东往来",
+        "往公司账上垫",
+        "借给公司"
+      ],
+      "en": [
+        "move to the company book",
+        "move to the personal book",
+        "from the personal book to the company",
+        "from the company book to personal",
+        "transfer between books",
+        "shareholder loan",
+        "lend to the company",
+        "company lends me"
+      ],
+      "use": "ONE call: owner moves money / an entry between his OWN books. '把这笔从个人账本挪到公司账本' -> {from_book:'个人账本', to_book:'公司账本', kind:'owner_advance', source_tx_id:'last'} ('这笔 / this one' = source_tx_id:'last'); '我垫了 300 给公司，从个人账本挪到公司账本' -> {from_book:'个人账本', to_book:'公司账本', kind:'owner_advance', amount:'300'}; '公司借给我 500，从公司账本挪到个人账本' -> {from_book:'公司账本', to_book:'个人账本', kind:'company_loan', amount:'500'}. to_book / from_book = the book names exactly as the owner said them. kind: personal -> company = owner_advance; company -> personal = company_loan. Never leave a field as an empty string. Do NOT also record an expense and do NOT use a plan: this one tool books both sides as shareholder current account. If the amount / which entry / direction is really not stated, ask (tool null). Not for switching books (that is manage_book)."
+    },
+    "undo_book_transfer": {
+      "zh": [
+        "撤销挪账",
+        "撤回挪账",
+        "把挪的账撤回",
+        "挪错了"
+      ],
+      "en": [
+        "undo the transfer",
+        "undo the book transfer",
+        "reverse the transfer"
+      ],
+      "use": "undo a completed transfer between books: {transfer_key} from the earlier receipt; if the owner has not said which transfer, ask. Owner in the app only."
+    },
+    "propose_loan": {
+      "zh": [
+        "贷款台账",
+        "车贷",
+        "房贷",
+        "借款记录",
+        "摊销"
+      ],
+      "en": [
+        "loan ledger",
+        "amortization",
+        "mortgage",
+        "car loan"
+      ],
+      "use": "create a loan ledger: {name, principal, annual_rate_percent, term_months}. Schedule computed by kernel."
+    },
+    "get_loan_status": {
+      "zh": [
+        "贷款余额",
+        "还剩多少贷款",
+        "贷款进度"
+      ],
+      "en": [
+        "loan balance",
+        "loan status"
+      ],
+      "use": "read loan balances and next principal/interest split."
+    },
+    "propose_loan_payment": {
+      "zh": [
+        "还贷款",
+        "月供",
+        "还月供"
+      ],
+      "en": [
+        "loan payment",
+        "monthly payment"
+      ],
+      "use": "stage a loan payment split principal/interest: {loan_id, amount?}."
+    },
+    "propose_credit_note": {
+      "zh": [
+        "credit note",
+        "贷项通知",
+        "冲减发票",
+        "退货冲账"
+      ],
+      "en": [
+        "credit note",
+        "credit memo"
+      ],
+      "use": "credit against an invoice: {invoice_id, amount gross}."
+    },
+    "propose_fx_journal": {
+      "zh": [
+        "外币分录",
+        "美元记账",
+        "汇率折算",
+        "汇兑"
+      ],
+      "en": [
+        "foreign currency",
+        "fx journal",
+        "exchange rate"
+      ],
+      "use": "foreign-currency journal lines converted at fx_rate."
+    }
+  }
+}

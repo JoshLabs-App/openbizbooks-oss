@@ -1,0 +1,9 @@
+# Ripgrep 搜索降噪（仅影响 rg / Grep 搜索，不影响 git、cargo 与测试）
+crates/obb-core/vendor/
+fixtures/golden/
+fixtures/ai-eval/*.json
+modules/taxpacks/*/taxpack.json
+apps/ios/build/
+apps/android/.gradle/
+apps/android/build/
+apps/android/app/build/

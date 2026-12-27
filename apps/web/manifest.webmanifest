@@ -1,0 +1,29 @@
+{
+  "name": "OpenBizBooks — Bibi AI 财务同事",
+  "short_name": "OpenBizBooks",
+  "description": "离线优先的 AI 财务同事 Bibi 与确定性复式账本",
+  "start_url": "./app.html",
+  "display": "standalone",
+  "background_color": "#FCFCFC",
+  "theme_color": "#FCFCFC",
+  "icons": [
+    {
+      "src": "./assets/brand/obb-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/brand/obb-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/brand/obb-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

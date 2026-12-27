@@ -1,0 +1,8 @@
+[
+  {
+    "id": "upcoming_bills_and_reminders",
+    "severity": "action_required",
+    "summary": "Unpaid bills and active reminders due within 7 days or already overdue.",
+    "suggestedTool": "propose_pay_bill"
+  }
+]

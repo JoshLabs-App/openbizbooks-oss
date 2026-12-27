@@ -1,0 +1,8 @@
+[
+  {
+    "id": "ungeocoded_client_addresses",
+    "severity": "info",
+    "summary": "Contacts with street addresses have no cached map coordinates yet.",
+    "suggestedTool": "list_client_map_pins"
+  }
+]

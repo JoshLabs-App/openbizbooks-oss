@@ -1,0 +1,15 @@
+{
+  "cards": {
+    "invoice": {
+      "schema": "ViewCardSchema/v1",
+      "title": "{{docNumber}} · {{payload.customerName}}",
+      "amounts": [
+        { "label": "小计", "field": "subtotalCents", "role": "income_green" },
+        { "label": "税额", "field": "taxCents", "role": "tax_blue" },
+        { "label": "合计", "field": "totalCents", "role": "income_green", "emphasis": true }
+      ],
+      "editable": ["payload.lines", "dueDate", "payload.memo"],
+      "actionsFrom": "allowedActions"
+    }
+  }
+}

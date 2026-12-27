@@ -1,0 +1,763 @@
+/* 用途：悬浮顶栏、同伴头像名牌、3 标签底栏、圆角气泡、药丸输入栏、桌面端宽屏适配与侧滑抽屉样式。 */
+
+/* Hide legacy boxy header & aurora smear; use Muse floating chrome */
+.app-shell::before,
+.app-header {
+  display: none !important;
+}
+
+body.app-shell {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   1. Floating Top Chrome (Exact Samsung S23 Ultra Muse dp coordinates)
+   ========================================================================== */
+.muse-top-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(env(safe-area-inset-top, 0px) + 126px);
+  z-index: 42;
+  pointer-events: none;
+}
+
+.muse-top-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--bg-canvas) 0%,
+    color-mix(in srgb, var(--bg-canvas) 94%, transparent) 46%,
+    color-mix(in srgb, var(--bg-canvas) 68%, transparent) 76%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.muse-top-inner {
+  position: relative;
+  max-width: 720px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.muse-circle-btn {
+  pointer-events: auto;
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.muse-circle-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.muse-top-left-btn {
+  position: absolute;
+  left: 16px;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+}
+
+/* Center 82dp Plush Companion Avatar + Overlapping Name Pill */
+.muse-companion-anchor {
+  position: absolute;
+  left: 50%;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.muse-avatar-btn {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  min-height: 82px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--paper-white);
+  border: 1.5px solid var(--bg-surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="dark"] .muse-avatar-btn {
+  border-color: var(--border-default);
+}
+
+.muse-avatar-btn .bibi-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.muse-companion-anchor[data-bibi-state="idle"] .bibi-idle,
+.muse-companion-anchor:not([data-bibi-state]) .bibi-idle {
+  opacity: 1;
+}
+
+.muse-companion-anchor[data-bibi-state="working"] .bibi-working {
+  opacity: 1;
+}
+
+.muse-companion-anchor[data-bibi-state="waving"] .bibi-waving {
+  opacity: 1;
+}
+
+.muse-name-pill {
+  margin-top: -12px;
+  min-height: 31px;
+  padding: var(--space-1) 15px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  position: relative;
+  z-index: 2;
+  transition: padding 180ms ease, border-radius 180ms ease;
+}
+
+.muse-name-pill.has-status {
+  padding: 5px var(--space-4) 6px;
+}
+
+.muse-pill-name-row {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.muse-pill-status-row {
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.muse-pill-status-row[hidden] {
+  display: none !important;
+}
+
+/* Top-Right Contextual Pill / Circle */
+.muse-top-right {
+  position: absolute;
+  right: 16px;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.muse-right-duo {
+  height: 48px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.muse-duo-icon-btn {
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+}
+
+.muse-duo-icon-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.muse-duo-icon-btn.is-calling {
+  background: var(--income-solid);
+  color: var(--paper-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.batch-approve-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 10px 14px;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.batch-approve-bar strong {
+  color: var(--text-primary);
+}
+
+#wb-proposals-list {
+  scroll-margin-top: 128px;
+}
+
+body:not([data-active-tab="home"]) .muse-right-duo { display: none; }
+body[data-active-tab="home"] .muse-right-single { display: none; }
+body[data-active-tab="ledger"] .muse-right-dots { display: none; }
+body[data-active-tab="toolbox"] .muse-right-sliders { display: none; }
+
+/* Sync warning dot on menu if cloud needs attention */
+.muse-sync-chip {
+  pointer-events: auto;
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: var(--fs-xs);
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+.muse-sync-chip[hidden] { display: none !important; }
+.muse-sync-chip.is-warn {
+  background: var(--locked-bg);
+  color: var(--locked-text);
+  border-color: var(--locked-border);
+}
+
+/* ==========================================================================
+   2. Main Stage Layout & Muse Page Headers
+   ========================================================================== */
+.workbench-main {
+  max-width: 720px !important;
+  width: 100%;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 128px) var(--space-4) calc(56px + env(safe-area-inset-bottom, 0px) + 28px) !important;
+}
+
+body[data-active-tab="home"] .workbench-main {
+  padding-bottom: calc(var(--cmdbar-h, 136px) + var(--space-6)) !important;
+}
+
+#pane-home {
+  padding-bottom: 0 !important;
+}
+
+.muse-page-title {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: var(--space-1) 0 14px;
+  line-height: 1.25;
+}
+
+.muse-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: var(--radius-full);
+  background: var(--muse-search);
+  border: none;
+  margin-bottom: 18px;
+}
+
+.muse-search-pill input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-md);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.muse-search-pill input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* ==========================================================================
+   3. Tab 1: Chat / AI Colleague Bubbles (01_chat.png & 10_chat_user_msg.png)
+   ========================================================================== */
+.colleague-layout {
+  max-width: 100% !important;
+  gap: 14px !important;
+}
+
+#wb-today-section > .probes-section-title {
+  justify-content: center;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-tertiary);
+  margin-bottom: 10px;
+}
+
+#wb-today-section > .probes-section-title > span:first-child {
+  display: none;
+}
+
+/* Exact #E9EAEB Rounded-24dp Muse Assistant Message Bubble */
+.colleague-say,
+.answer-card,
+.answer-card.colleague-reply,
+.proposal-full-card,
+.probe-card,
+.wheel-card {
+  background: var(--muse-bubble) !important;
+  border: none !important;
+  border-left: none !important;
+  border-radius: var(--radius-xl) !important;
+  padding: 18px var(--space-5) !important;
+  box-shadow: none !important;
+}
+
+.say-who {
+  margin-bottom: 6px !important;
+  color: var(--text-secondary) !important;
+  gap: var(--space-2) !important;
+}
+
+.say-name {
+  min-height: 26px !important;
+  height: 26px !important;
+  padding: 0 var(--space-1) !important;
+  font-size: var(--fs-sm) !important;
+  font-weight: 600 !important;
+}
+
+.say-brand-pill {
+  display: none !important;
+}
+
+.say-trade-pill {
+  min-height: 26px !important;
+  height: 26px !important;
+  padding: 0 10px !important;
+  font-size: var(--fs-xs) !important;
+  border-radius: var(--radius-full) !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-default) !important;
+  color: var(--text-secondary) !important;
+}
+
+.say-text {
+  font-size: var(--fs-lg) !important;
+  line-height: 1.62 !important;
+  color: var(--text-primary) !important;
+}
+
+.say-safe-box,
+.ans-hero,
+.ans-formula,
+.hero-formula,
+.proposal-reasoning-box,
+.dry-run-collapsible {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--muse-inner-border) !important;
+  border-left: none !important;
+  border-radius: var(--radius-lg) !important;
+  padding: 14px var(--space-4) !important;
+}
+
+[data-theme="dark"] .say-safe-box,
+[data-theme="dark"] .ans-hero,
+[data-theme="dark"] .ans-formula,
+[data-theme="dark"] .proposal-reasoning-box {
+  border-color: var(--border-default) !important;
+}
+
+/* Muse Dashed Choice Rows inside Assistant Cards (10_chat_user_msg.png) */
+.quick-cat-row {
+  background: transparent !important;
+  padding: 0 !important;
+  gap: var(--space-2) !important;
+  flex-direction: column;
+  align-items: stretch !important;
+}
+
+.quick-cat-chip,
+.meet-opt {
+  width: 100%;
+  justify-content: flex-start !important;
+  text-align: left;
+  min-height: 46px !important;
+  padding: 10px var(--space-4) !important;
+  border-radius: var(--radius-lg) !important;
+  background: var(--bg-surface) !important;
+  border: 1px dashed var(--border-strong) !important;
+  font-size: var(--fs-md) !important;
+  font-weight: 500 !important;
+  color: var(--text-primary) !important;
+}
+
+.quick-cat-chip.is-current,
+.meet-opt.on {
+  border-style: solid !important;
+  border-color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.pending-empty {
+  display: none;
+}
+
+#wb-pending-section:has(.pending-empty) {
+  display: none;
+}
+
+.probes-deck {
+  gap: 10px !important;
+  margin-bottom: var(--space-2) !important;
+}
+
+/* Quietly hide "nothing urgent today" placeholder in Chat so Chat stays clean like Muse */
+.probe-card.is-quiet-empty {
+  display: none;
+}
+
+/* Bibi 3-Dot Typing Indicator Bubble (Exact muse_reply_full_frames.png) */
+.bibi-typing-bubble {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 13px 18px;
+  border-radius: var(--radius-xl);
+  background: var(--muse-bubble);
+}
+
+.bibi-typing-bubble[hidden] {
+  display: none !important;
+}
+
+.bibi-typing-bubble span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  animation: bibiDotPulse 1.2s infinite ease-in-out;
+}
+.bibi-typing-bubble span:nth-child(2) { animation-delay: 0.18s; }
+.bibi-typing-bubble span:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes bibiDotPulse {
+  0%, 80%, 100% { opacity: 0.35; transform: scale(0.88); }
+  40% { opacity: 1; transform: scale(1.08); }
+}
+
+/* ==========================================================================
+   4. Muse Bottom Pill Composer (#wb-bottom-bar, Exact [34,1291][690,1384])
+   ========================================================================== */
+.bottom-command-bar {
+  position: fixed !important;
+  bottom: var(--nav-h, calc(62px + env(safe-area-inset-bottom, 0px))) !important;
+  left: 0 !important;
+  right: 0 !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  z-index: 40 !important;
+  background: var(--muse-bottom-scrim) !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 14px max(var(--space-4), calc(50vw - 344px)) var(--space-2) !important;
+  gap: var(--space-2) !important;
+}
+
+body.keyboard-open .bottom-command-bar {
+  bottom: var(--kb-h, 0px) !important;
+  padding-bottom: var(--space-2) !important;
+}
+
+body.keyboard-open .mobile-bottom-nav {
+  display: none !important;
+}
+
+.muse-composer-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 50px;
+  padding: 3px 6px;
+  border-radius: var(--radius-xl);
+  background: var(--muse-composer);
+  width: 100%;
+  transition: box-shadow 140ms ease;
+}
+
+.muse-composer-pill:focus-within {
+  box-shadow: var(--focus-ring);
+}
+
+.muse-composer-btn {
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  flex: 0 0 42px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+}
+
+.muse-composer-btn:hover {
+  background: var(--muse-hover-tint);
+}
+
+.muse-send-circle,
+.muse-stop-circle {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  flex: 0 0 36px;
+  margin-right: 3px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--muse-send-bg);
+  color: var(--muse-send-fg);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.muse-stop-square {
+  width: 12px;
+  height: 12px;
+  border-radius: 2.5px;
+  background: currentColor;
+  display: block;
+}
+
+.muse-composer-pill:not(.has-text) .muse-send-circle,
+.muse-composer-pill.is-working .muse-send-circle {
+  display: none;
+}
+
+.muse-composer-pill:not(.is-working) .muse-stop-circle {
+  display: none;
+}
+
+.muse-composer-pill.has-text:not(.is-working) .muse-mic-btn {
+  display: none;
+}
+
+.muse-composer-pill .command-input-field {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: var(--fs-lg);
+  line-height: 1.4;
+  padding: 10px 6px;
+  color: var(--text-primary);
+  resize: none;
+  max-height: 112px;
+}
+
+.muse-composer-pill .command-input-field:focus,
+.muse-composer-pill .command-input-field:focus-visible {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+.muse-composer-pill .command-input-field::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Expandable + Attachment & Prompt Tray above composer pill */
+.muse-plus-tray {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.muse-plus-tray[hidden] {
+  display: none !important;
+}
+
+.muse-plus-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.muse-plus-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 64px;
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  border: none;
+  color: var(--text-primary);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   5. 3-Tab Fixed Bottom Navigation (助手 / 账本 / 工具)
+   ========================================================================== */
+.mobile-bottom-nav {
+  display: flex !important;
+  position: fixed !important;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 0 max(28px, calc(50vw - 320px)) env(safe-area-inset-bottom, 0px) !important;
+  background: var(--bg-canvas) !important;
+  border-top: none !important;
+  z-index: 39 !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.mobile-nav-item {
+  flex: 1;
+  min-height: 48px !important;
+  min-width: 48px !important;
+  padding: var(--space-1) 0 !important;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  border: none;
+  color: var(--muse-tab-inactive) !important;
+  display: inline-flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  position: relative;
+}
+
+.mobile-nav-item .nav-label {
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.mobile-nav-item::before {
+  display: none !important;
+}
+
+.mobile-nav-item .nav-icon-filled { display: none; }
+.mobile-nav-item .nav-icon-outline { display: inline-flex; }
+
+.mobile-nav-item.active {
+  color: var(--text-primary) !important;
+}
+
+.mobile-nav-item.active .nav-icon-filled { display: inline-flex; }
+.mobile-nav-item.active .nav-icon-outline { display: none; }
+
+.muse-nav-dot {
+  position: absolute;
+  top: 4px;
+  right: calc(50% - 18px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--expense-solid);
+  color: var(--paper-white);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.muse-nav-dot.is-zero {
+  display: none;
+}
+
+/* 6. Desktop Responsive Polish (>= 769px): Compact 56px Top Chrome & Wide Views */
+@media (min-width: 769px) {
+  html:not([data-obb-phone-model="1"]) .muse-top-chrome { height: 56px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-canvas); }
+  html:not([data-obb-phone-model="1"]) .muse-top-scrim { display: none; }
+  html:not([data-obb-phone-model="1"]) .muse-top-inner { max-width: 1080px; }
+  html:not([data-obb-phone-model="1"]) .muse-top-left-btn { left: 20px; top: 10px; }
+  html:not([data-obb-phone-model="1"]) .muse-top-right { right: 20px; top: 10px; }
+  html:not([data-obb-phone-model="1"]) .muse-circle-btn { width: 36px; height: 36px; min-height: 36px; }
+  html:not([data-obb-phone-model="1"]) .muse-right-duo { height: 36px; padding: 0 3px; }
+  html:not([data-obb-phone-model="1"]) .muse-duo-icon-btn { width: 32px; height: 32px; min-height: 32px; }
+  html:not([data-obb-phone-model="1"]) .muse-companion-anchor { top: 10px; flex-direction: row; gap: var(--space-2); }
+  html:not([data-obb-phone-model="1"]) .muse-avatar-btn { width: 34px; height: 34px; min-height: 34px; box-shadow: var(--shadow-sm); }
+  html:not([data-obb-phone-model="1"]) .muse-name-pill, html:not([data-obb-phone-model="1"]) .muse-name-pill.has-status { margin-top: 0; min-height: 30px; padding: 3px var(--space-3); flex-direction: row; gap: 6px; box-shadow: var(--shadow-sm); }
+  html:not([data-obb-phone-model="1"]) .workbench-main { max-width: 760px !important; padding-top: 72px !important; }
+  html:not([data-obb-phone-model="1"]) body[data-active-tab="ledger"] .workbench-main, html:not([data-obb-phone-model="1"]) body[data-active-tab="toolbox"] .workbench-main { max-width: 1080px !important; }
+  html:not([data-obb-phone-model="1"]) #wb-proposals-list { scroll-margin-top: 72px; }
+  html:not([data-obb-phone-model="1"]) .bottom-command-bar { padding: var(--space-3) max(var(--space-5), calc(50vw - 364px)) var(--space-2) !important; }
+  html:not([data-obb-phone-model="1"]) .mobile-bottom-nav { padding: 0 max(28px, calc(50vw - 240px)) 0 !important; border-top: 1px solid var(--border-subtle) !important; }
+  html:not([data-obb-phone-model="1"]) .mobile-nav-item { flex-direction: row; gap: 6px; min-height: 40px !important; }
+  html:not([data-obb-phone-model="1"]) .mobile-nav-item .nav-label { font-size: var(--fs-sm); }
+  html:not([data-obb-phone-model="1"]) .muse-nav-dot { position: static; margin-left: 2px; }
+}
+
+/* 7. 6-Companion 1-Tap Skin Switcher inside Bibi Profile Sheet */
+.muse-skin-picker { padding: var(--space-3); border-radius: var(--radius-lg); background: var(--bg-subtle); border: 1px solid var(--border-subtle); }
+.muse-skin-picker-head { display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-sm); font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
+.muse-skin-picker-note { font-size: var(--fs-xs); font-weight: 500; color: var(--text-tertiary); }
+.muse-skin-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 420px) { .muse-skin-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); } }
+.muse-skin-item { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px var(--space-1); border-radius: var(--radius-md); background: var(--bg-surface); border: 1.5px solid var(--border-subtle); cursor: pointer; color: var(--text-secondary); }
+.muse-skin-item.active { border-color: var(--muse-blue); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+.muse-skin-circle { width: 48px; height: 48px; border-radius: var(--radius-full); overflow: hidden; background: var(--paper-white); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; }
+.muse-skin-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.muse-skin-name { font-size: var(--fs-2xs); font-weight: 600; line-height: 1.2; white-space: nowrap; }
+
+/* 底部导航与首页输入栏贴底定位。 */
+.mobile-bottom-nav { bottom: 0 !important; }
+body:not(.keyboard-open) .bottom-command-bar { bottom: var(--nav-h, calc(62px + env(safe-area-inset-bottom, 0px))) !important; }

@@ -1,0 +1,21 @@
+{
+  "cards": {
+    "project": {
+      "schema": "ViewCardSchema/v1",
+      "title": "{{docNumber}} · {{payload.name}}",
+      "amounts": [
+        { "label": "预算", "field": "totalCents", "role": "neutral" }
+      ],
+      "editable": [
+        "payload.name",
+        "payload.customerName",
+        "payload.budgetCents",
+        "docDate",
+        "dueDate",
+        "payload.projectStatus",
+        "payload.memo"
+      ],
+      "actionsFrom": "allowedActions"
+    }
+  }
+}

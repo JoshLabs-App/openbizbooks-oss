@@ -1,0 +1,49 @@
+# OpenBizBooks iOS — 10% thin native host (ARCHITECTURE 三.1). The UI and the Rust/WASM
+# kernel are the same bundle as apps/web (copied into OpenBizBooks/Web by scripts/build-ios.sh).
+# Native code only does what the web cannot: on-device STT, Vision OCR, Face ID lock, share sheet.
+# Generate: cd apps/ios && xcodegen
+name: OpenBizBooks
+options:
+  bundleIdPrefix: ca.joshmoney
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: AJ2998VZH6
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "3.0.0"
+    CURRENT_PROJECT_VERSION: "43"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+targets:
+  OpenBizBooks:
+    type: application
+    platform: iOS
+    sources:
+      - path: OpenBizBooks
+        excludes: ["Web/**"]
+      - path: OpenBizBooks/Web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ca.joshmoney.app
+        TARGETED_DEVICE_FAMILY: "1,2"
+    info:
+      path: OpenBizBooks/Info.plist
+      properties:
+        CFBundleDisplayName: OpenBizBooks
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [joshmoney, openbizbooks]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSSpeechRecognitionUsageDescription: OpenBizBooks transcribes your voice on-device so you can review entries before saving.
+        NSMicrophoneUsageDescription: OpenBizBooks uses the microphone to dictate accounting entries.
+        NSCameraUsageDescription: OpenBizBooks uses the camera to scan receipts on your device.
+        NSPhotoLibraryUsageDescription: OpenBizBooks accesses your photo library so you can attach receipt photos to entries.
+        NSPhotoLibraryAddUsageDescription: OpenBizBooks saves exported invoices and reports to your photo library when you choose to save them.
+        NSFaceIDUsageDescription: OpenBizBooks uses Face ID to lock and protect your financial records.

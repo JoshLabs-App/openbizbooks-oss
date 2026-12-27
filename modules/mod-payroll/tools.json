@@ -1,0 +1,121 @@
+[
+  {
+    "name": "propose_employee",
+    "handler": "payroll.propose_employee",
+    "tier": 1,
+    "description": "Create or update an employee profile (per-period gross salary, pay frequency, CA TD1 or US W-4 withholding claims) inside mod-payroll. Does not touch the general ledger. Stages a pending proposal card; the owner confirms in-app.",
+    "inputSchema": {
+      "type": "object",
+      "required": ["idempotency_key", "name", "gross_pay"],
+      "properties": {
+        "idempotency_key": { "type": "string", "description": "Stable unique key for this intent; retries with the same key never duplicate." },
+        "dry_run": { "type": "boolean", "default": false, "description": "Simulate only: validates and previews the employee card without writing." },
+        "employee_id": { "type": "string", "description": "Existing draft employee document id to update. Omit to create a new employee." },
+        "name": { "type": "string", "description": "Employee full name." },
+        "email": { "type": "string" },
+        "role": { "type": "string", "description": "Job title or role." },
+        "country": { "type": "string", "description": "Jurisdiction code (CA or US; defaults to the book country)." },
+        "province": { "type": "string", "description": "CA province/territory code (e.g. ON, QC, BC, AB)." },
+        "state": { "type": "string", "description": "US state code (e.g. NY, CA, TX)." },
+        "frequency": { "type": "string", "enum": ["weekly", "biweekly", "semimonthly", "monthly"], "default": "biweekly" },
+        "gross_pay": { "type": ["number", "string"], "description": "Regular gross pay per period in major currency units, e.g. \"3000.00\"." },
+        "local_tax_code": { "type": "string", "description": "Optional US local tax code (e.g. NYC, YONKERS, PHILADELPHIA, DETROIT)." },
+        "td1": {
+          "type": "object",
+          "description": "Canada TD1 federal/provincial claim overrides.",
+          "properties": {
+            "federal_total_claim": { "type": "number" },
+            "provincial_total_claim": { "type": "number" },
+            "extra_tax_per_period": { "type": "number" },
+            "ontario_dependant_credit": { "type": "number" },
+            "lcp_contributions": { "type": "number" }
+          }
+        },
+        "w4": {
+          "type": "object",
+          "description": "US Form W-4 withholding parameters.",
+          "properties": {
+            "filing_status": { "type": "string", "enum": ["single", "married_joint", "head_of_household"] },
+            "multiple_jobs": { "type": "boolean" },
+            "dependents_credit": { "type": "number" },
+            "other_income": { "type": "number" },
+            "deductions": { "type": "number" },
+            "extra_per_period": { "type": "number" }
+          }
+        },
+        "ytd": {
+          "type": "object",
+          "description": "Optional prior year-to-date payroll totals for mid-year employee onboarding."
+        },
+        "payment_method": { "type": "string", "enum": ["direct_deposit", "cheque", "cash", "other"], "description": "How net pay is delivered. Direct deposit itself happens in the owner's bank payroll service; OpenBizBooks only prepares the net-pay file." },
+        "bank_institution": { "type": "string", "description": "CA bank institution number (3 digits). Masked identification only." },
+        "bank_transit": { "type": "string", "description": "CA branch transit number (5 digits). Masked identification only." },
+        "bank_account_last4": { "type": "string", "description": "Last 4 digits of the employee bank account ONLY. Never send or store the full account number." },
+        "direct_deposit_authorized_date": { "type": "string", "description": "Date the employee authorized direct deposit (void cheque / form on file)." },
+        "reasoning": { "type": "string" },
+        "source_ref": { "type": "string" }
+      }
+    }
+  },
+  {
+    "name": "propose_pay_run",
+    "handler": "payroll.propose_pay_run",
+    "tier": 2,
+    "description": "Tier 2: compute payslips and stage a draft pay run. On CA/US books the kernel invokes payroll_engine::calculate_payroll (CRA T4127/CPP/EI/QPP/QPIP or IRS Pub 15-T/FICA/state/local) to compute withholdings, employer payroll taxes, and net pay; on non-CA/US books it produces a generic payroll template with a compliance notice. Issuing the draft via propose_document_transition locks the pay run (ISSUED_DOCUMENT_LOCKED) and posts Dr 9060 Wages & Salaries / Cr 2300 Payroll Liabilities / Cr 1000 Operating Bank.",
+    "inputSchema": {
+      "type": "object",
+      "required": ["idempotency_key"],
+      "properties": {
+        "idempotency_key": { "type": "string", "description": "Stable unique key for this intent; retries with the same key never duplicate." },
+        "dry_run": { "type": "boolean", "default": false, "description": "Simulate only: returns computed payslips and totals without staging a proposal." },
+        "pay_run_id": { "type": "string", "description": "Existing draft pay_run document id to recalculate and update." },
+        "pay_date": { "type": "string", "format": "date", "description": "Pay date YYYY-MM-DD (default today)." },
+        "period_start": { "type": "string", "format": "date" },
+        "period_end": { "type": "string", "format": "date" },
+        "frequency": { "type": "string", "enum": ["weekly", "biweekly", "semimonthly", "monthly"], "description": "Optional pay frequency override for all employees in this run." },
+        "employee_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Employee document ids, docNumbers, or names to include. Omit (and omit items) to include all active employees."
+        },
+        "items": {
+          "type": "array",
+          "description": "Per-employee overrides or one-time earnings for this pay run.",
+          "items": {
+            "type": "object",
+            "required": ["employee_id"],
+            "properties": {
+              "employee_id": { "type": "string", "description": "Employee document id, docNumber (EMP-0001), or name." },
+              "gross_pay": { "type": ["number", "string"] },
+              "bonus_pay": { "type": ["number", "string"] },
+              "overtime_pay": { "type": ["number", "string"] },
+              "vacation_pay": { "type": ["number", "string"] },
+              "commission_pay": { "type": ["number", "string"] },
+              "retro_pay": { "type": ["number", "string"] },
+              "allowance_pay": { "type": ["number", "string"] },
+              "other_taxable": { "type": ["number", "string"] },
+              "other_deduction": { "type": ["number", "string"] },
+              "pay_mode": { "type": "string", "enum": ["hourly", "monthly"], "description": "hourly = hours x hourly_rate; otherwise the fixed per-period gross_pay." },
+              "hours": { "type": "number", "description": "Hours worked this period (hourly pay_mode)." },
+              "hourly_rate": { "type": ["number", "string"], "description": "Hourly rate in dollars for this pay run (defaults to the employee's rate)." },
+              "auto_vacation": { "type": "boolean", "description": "CA hourly: add vacation pay at the employee's rate (4% / 6%) on top of regular pay. Ignored when vacation_pay is given." },
+              "override_federal_tax": { "type": ["number", "string"], "description": "CA/US: replace the computed federal tax with the amount actually withheld. Use these override_* fields (not the engine) to record a pay run whose deductions were already paid out; the payslip then shows the actual amounts." },
+              "override_provincial_tax": { "type": ["number", "string"], "description": "CA: replace the computed provincial tax with the amount actually withheld." },
+              "override_state_tax": { "type": ["number", "string"], "description": "US: replace the computed state tax with the amount actually withheld." },
+              "override_local_tax": { "type": ["number", "string"], "description": "US: replace the computed local tax with the amount actually withheld." },
+              "override_cpp_employee": { "type": ["number", "string"], "description": "CA: replace the computed employee CPP (QPP in Quebec) with the amount actually withheld." },
+              "override_ei_employee": { "type": ["number", "string"], "description": "CA: replace the computed employee EI with the amount actually withheld." },
+              "override_ss_employee": { "type": ["number", "string"], "description": "US: replace the computed employee Social Security with the amount actually withheld." },
+              "override_medicare_employee": { "type": ["number", "string"], "description": "US: replace the computed employee Medicare with the amount actually withheld." },
+              "manual_withholding": { "type": ["number", "string"], "description": "Generic non-CA/US template only." },
+              "manual_employer_contrib": { "type": ["number", "string"], "description": "Generic non-CA/US template only." }
+            }
+          }
+        },
+        "memo": { "type": "string" },
+        "reasoning": { "type": "string" },
+        "source_ref": { "type": "string" }
+      }
+    }
+  }
+]

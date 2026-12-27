@@ -1,0 +1,80 @@
+{
+  "docTypes": {
+    "recurring_entry": {
+      "fields": {
+        "name": { "type": "string", "required": true },
+        "direction": { "type": "string", "enum": ["expense", "income"], "required": true },
+        "frequency": { "type": "string", "enum": ["weekly", "biweekly", "monthly", "quarterly", "yearly"] },
+        "dayOfMonth": { "type": "integer" },
+        "month": { "type": "integer" },
+        "categoryAccount": { "type": "string" },
+        "paymentAccount": { "type": "string" },
+        "amountIsGross": { "type": "boolean" },
+        "taxRateBps": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "memo": { "type": "string" }
+      },
+      "stateMachine": {
+        "draft": ["issued", "void"],
+        "issued": ["void", "draft"],
+        "void": ["archived", "draft"],
+        "archived": ["draft"]
+      },
+      "lockedStatuses": ["issued", "void", "archived"]
+    },
+    "bill": {
+      "fields": {
+        "vendorName": { "type": "string", "required": true },
+        "billNumber": { "type": "string" },
+        "expenseAccount": { "type": "string" },
+        "payableAccount": { "type": "string" },
+        "taxRateBps": { "type": "integer" },
+        "termsDays": { "type": "integer" },
+        "memo": { "type": "string" }
+      },
+      "stateMachine": {
+        "draft": ["issued", "void"],
+        "issued": ["partial", "paid", "void", "draft"],
+        "partial": ["paid", "void", "draft"],
+        "paid": ["archived", "draft"],
+        "void": ["archived", "draft"],
+        "archived": ["draft"]
+      },
+      "lockedStatuses": ["issued", "partial", "paid", "void", "archived"]
+    },
+    "reminder": {
+      "fields": {
+        "title": { "type": "string", "required": true },
+        "frequency": { "type": "string", "enum": ["once", "weekly", "monthly", "quarterly", "yearly"] },
+        "priority": { "type": "string", "enum": ["urgent_important", "important_not_urgent", "urgent_not_important", "not_urgent_not_important"] },
+        "leadDays": { "type": "integer" },
+        "completedAt": { "type": "string" },
+        "linkedDocId": { "type": "string" },
+        "active": { "type": "boolean" },
+        "memo": { "type": "string" }
+      },
+      "stateMachine": {
+        "draft": ["issued", "void"],
+        "issued": ["paid", "void", "draft"],
+        "paid": ["archived", "draft"],
+        "void": ["archived", "draft"],
+        "archived": ["draft"]
+      },
+      "lockedStatuses": ["issued", "paid", "void", "archived"]
+    }
+  },
+  "posting": {
+    "bill.issue": {
+      "debit": [
+        { "account": "expenseAccount|9270", "amount": "subtotal_cents" },
+        { "account": "1200", "amount": "tax_cents_if_itc_eligible" }
+      ],
+      "credit": [{ "account": "payableAccount|2100", "amount": "total_cents" }]
+    },
+    "bill.payment": {
+      "debit": [{ "account": "payableAccount|2100_or_expenseAccount", "amount": "payment_cents" }],
+      "credit": [{ "account": "paymentAccount|1000", "amount": "payment_cents" }]
+    },
+    "bill.revert_to_draft": { "reverse": "all_postings" }
+  }
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "name": "list_client_map_pins",
+    "handler": "clients_map.list_pins",
+    "tier": 0,
+    "readOnlyHint": true,
+    "description": "Read-only: list all contacts with non-empty street addresses along with their cached geocode status ('ok', 'fail', or 'miss'), coordinates (lat, lng), and the count of pins needing geocoding. Call this before geocoding so addresses already cached across devices are reused at 0ms.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["all", "ok", "fail", "miss", "pending"],
+          "default": "all",
+          "description": "Filter pins by cache status ('pending' includes both 'miss' and 'fail')."
+        },
+        "role": {
+          "type": "string",
+          "description": "Optional contact role filter (e.g. customer, vendor, contractor)."
+        }
+      }
+    }
+  },
+  {
+    "name": "save_client_geocode",
+    "handler": "clients_map.save_geocode",
+    "tier": 1,
+    "readOnlyHint": false,
+    "description": "Save geocoded (lat, lng) coordinates—or a geocode failure marker when lat/lng are omitted—for one contact or a batch of contacts into contacts.geocode_json with an address fingerprint and record an OpLog mutation so all synced devices hit the cache without re-geocoding. Never touches the ledger.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "contact_id": {
+          "type": "string",
+          "description": "Target contact id when saving a single pin."
+        },
+        "address": {
+          "type": "string",
+          "description": "Address string that was geocoded (defaults to the contact's current address)."
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Latitude in decimal degrees; omit together with lng to cache status='fail'."
+        },
+        "lng": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Longitude in decimal degrees; omit together with lat to cache status='fail'."
+        },
+        "pins": {
+          "type": "array",
+          "description": "Batch mode: list of {contact_id, address?, lat?, lng?} entries to save atomically.",
+          "items": {
+            "type": "object",
+            "required": ["contact_id"],
+            "properties": {
+              "contact_id": { "type": "string" },
+              "address": { "type": "string" },
+              "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+              "lng": { "type": "number", "minimum": -180, "maximum": 180 }
+            }
+          }
+        },
+        "dry_run": {
+          "type": "boolean",
+          "default": false,
+          "description": "Validate contact existence and coordinates without writing to SQLite or OpLog."
+        }
+      }
+    }
+  }
+]

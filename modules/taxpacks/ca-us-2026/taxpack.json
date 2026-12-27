@@ -1,0 +1,4108 @@
+{
+  "schemaVersion": 1,
+  "packId": "taxpack-2026",
+  "version": "2026.4.0",
+  "salesTax": {
+    "gstRegistrationThreshold": 30000,
+    "gstReportingAnnualMax": 1500000,
+    "gstReportingQuarterlyMax": 6000000,
+    "caProvinces": {
+      "ON": [
+        {
+          "type": "HST",
+          "rate": 0.13
+        }
+      ],
+      "BC": [
+        {
+          "type": "GST",
+          "rate": 0.05
+        },
+        {
+          "type": "PST",
+          "rate": 0.07
+        }
+      ],
+      "AB": [
+        {
+          "type": "GST",
+          "rate": 0.05
+        }
+      ],
+      "SK": [
+        {
+          "type": "GST",
+          "rate": 0.05
+        },
+        {
+          "type": "PST",
+          "rate": 0.06
+        }
+      ],
+      "MB": [
+        {
+          "type": "GST",
+          "rate": 0.05
+        },
+        {
+          "type": "PST",
+          "rate": 0.07
+        }
+      ],
+      "QC": [
+        {
+          "type": "GST",
+          "rate": 0.05
+        },
+        {
+          "type": "QST",
+          "rate": 0.09975
+        }
+      ],
+      "NS": [
+        {
+          "type": "HST",
+          "rate": 0.14
+        }
+      ],
+      "NB": [
+        {
+          "type": "HST",
+          "rate": 0.15
+        }
+      ],
+      "NL": [
+        {
+          "type": "HST",
+          "rate": 0.15
+        }
+      ],
+      "PE": [
+        {
+          "type": "HST",
+          "rate": 0.15
+        }
+      ],
+      "YT": [
+        {
+          "type": "GST",
+          "rate": 0.05
+        }
+      ],
+      "NT": [
+        {
+          "type": "GST",
+          "rate": 0.05
+        }
+      ],
+      "NU": [
+        {
+          "type": "GST",
+          "rate": 0.05
+        }
+      ]
+    }
+  },
+  "mileage": {
+    "caFirstTierKm": 5000,
+    "caTerritoryBonus": 0.04,
+    "caTerritories": [
+      "YT",
+      "NT",
+      "NU"
+    ],
+    "caTierRates": {
+      "2022": [
+        0.61,
+        0.55
+      ],
+      "2023": [
+        0.68,
+        0.62
+      ],
+      "2024": [
+        0.7,
+        0.64
+      ],
+      "2025": [
+        0.72,
+        0.66
+      ],
+      "2026": [
+        0.73,
+        0.67
+      ]
+    },
+    "usFlatRates": {
+      "2022": 0.625,
+      "2023": 0.655,
+      "2024": 0.67,
+      "2025": 0.7,
+      "2026": 0.725
+    },
+    "usRateChanges": {
+      "2026": [
+        {
+          "from": "2026-07-01",
+          "rate": 0.76
+        }
+      ]
+    },
+    "sources": {
+      "us2026": "IRS Announcement 2026-11, Internal Revenue Bulletin 2026-29, p.49 (https://www.irs.gov/irb/2026-29_irb): business 76 cents per mile for expenses paid or incurred on or after July 1, 2026, modifying Notice 2026-10 (72.5 cents, Jan 1 to Jun 30, 2026). Table: https://www.irs.gov/tax-professionals/standard-mileage-rates (updated 2026-07-28; checked 2026-12-23)"
+    }
+  },
+  "reports": {
+    "t2125Labels": {
+      "8521": "Advertising",
+      "8523": "Meals and entertainment",
+      "8590": "Bad debts",
+      "8690": "Insurance",
+      "8710": "Interest and bank charges",
+      "8760": "Business taxes, licences, and memberships",
+      "8810": "Office expenses",
+      "8811": "Office stationery and supplies",
+      "8860": "Professional fees",
+      "8871": "Management and administration fees",
+      "8910": "Rent",
+      "8960": "Repairs and maintenance",
+      "9060": "Salaries, wages, and benefits",
+      "9180": "Property taxes",
+      "9200": "Travel expenses",
+      "9220": "Utilities",
+      "9224": "Fuel costs (except for motor vehicles)",
+      "9270": "Other expenses",
+      "9275": "Delivery, freight and express",
+      "9281": "Motor vehicle expenses (not including CCA)",
+      "9936": "Capital cost allowance (CCA)",
+      "9945": "Business-use-of-home expenses"
+    },
+    "gifiLabels": {
+      "8000": "Trade sales of goods and services",
+      "8020": "Sales of goods and services to related parties",
+      "8030": "Interdivisional sales",
+      "8040": "Sales from resource properties",
+      "8041": "Petroleum and natural gas sales",
+      "8042": "Petroleum and natural gas sales to related parties",
+      "8043": "Gas marketing",
+      "8044": "Processing revenue",
+      "8045": "Pipeline revenue",
+      "8046": "Seismic sales",
+      "8047": "Mining revenue",
+      "8048": "Coal revenue",
+      "8049": "Oil sands revenue",
+      "8050": "Royalty income",
+      "8051": "Oil and gas partnership/joint venture income/loss",
+      "8052": "Mining partnership/joint venture income/loss",
+      "8053": "Other production revenue",
+      "8090": "Investment revenue",
+      "8091": "Interest from foreign sources",
+      "8092": "Interest from Canadian bonds and debentures",
+      "8093": "Interest from Canadian mortgage loans",
+      "8094": "Interest from other Canadian sources",
+      "8095": "Dividend income",
+      "8096": "Dividends from Canadian sources",
+      "8097": "Dividends from foreign sources",
+      "8100": "Interest income (financial institutions)",
+      "8101": "Loan interest",
+      "8102": "Securities interest",
+      "8103": "Deposits with banks interest",
+      "8120": "Commission revenue",
+      "8121": "Commission income on real estate transactions",
+      "8140": "Rental revenue",
+      "8141": "Real estate rental revenue",
+      "8142": "Film rental revenue",
+      "8150": "Vehicle leasing",
+      "8160": "Fishing revenue",
+      "8161": "Fish products",
+      "8162": "Other marine products",
+      "8163": "Fishing grants, credits, and rebates",
+      "8164": "Fishing subsidies",
+      "8165": "Compensation for loss of fishing income or",
+      "8166": "Sharesman income",
+      "8210": "Realized gains/losses on disposal of assets",
+      "8211": "Realized gains/losses on sale of investments",
+      "8212": "Realized gains/losses on sale of resource",
+      "8220": "NPO amounts received",
+      "8221": "Membership fees",
+      "8222": "Assessments",
+      "8223": "Gifts",
+      "8224": "Gross sales and revenues from organizational",
+      "8230": "Other revenue gains on settlement of a debt and miscellaneous revenue 8231 Foreign...",
+      "8248": "Insurance recoveries",
+      "8249": "Expense recoveries",
+      "8250": "Bad debt recoveries",
+      "8300": "Opening inventory",
+      "8301": "Opening inventory – Finished goods",
+      "8302": "Opening inventory – Raw materials",
+      "8303": "Opening inventory – Goods in process",
+      "8320": "Purchases/cost of materials",
+      "8340": "Direct wages",
+      "8350": "Benefits on direct wages",
+      "8360": "Trades and sub-contracts",
+      "8370": "Production costs other than resource",
+      "8400": "Resource production costs",
+      "8401": "Pipeline operations",
+      "8402": "Drilling",
+      "8403": "Site restoration costs",
+      "8404": "Gross overriding royalty",
+      "8405": "Freehold royalties",
+      "8406": "Other producing properties rental",
+      "8407": "Prospect/geological",
+      "8408": "Well operating, fuel and equipment",
+      "8409": "Well abandonment and dry holes",
+      "8410": "Other lease rentals",
+      "8411": "Exploration expenses",
+      "8412": "Development expenses",
+      "8435": "Crown charges",
+      "8436": "Crown royalties",
+      "8437": "Crown lease rentals",
+      "8438": "Freehold mineral tax",
+      "8439": "Mining taxes",
+      "8440": "Oil sand leases",
+      "8441": "Saskatchewan resource surcharge",
+      "8450": "Other direct costs",
+      "8451": "Equipment hire and operation",
+      "8452": "Log yard",
+      "8453": "Forestry costs",
+      "8454": "Logging road costs",
+      "8455": "Stumpage costs",
+      "8456": "Royalty costs",
+      "8457": "Freight-in and duty",
+      "8458": "Inventory write-down",
+      "8459": "Direct cost amortization of tangible assets",
+      "8460": "Direct cost amortization of natural resource assets",
+      "8461": "Overhead expenses allocated to cost of sales",
+      "8500": "Closing inventory",
+      "8501": "Closing inventory – Finished goods",
+      "8502": "Closing inventory – Raw materials",
+      "8503": "Closing inventory – Goods in process",
+      "8520": "Advertising and promotion",
+      "8521": "Advertising",
+      "8522": "Donations",
+      "8523": "Meals and entertainment",
+      "8524": "Promotion",
+      "8570": "Amortization of intangible assets",
+      "8571": "Goodwill impairment loss",
+      "8590": "Bad debt expense allowance for bad debts, allowance/provision for doubtful account...",
+      "8620": "Employee benefits",
+      "8670": "Amortization of tangible assets",
+      "8690": "Insurance",
+      "8710": "Interest and bank charges",
+      "8760": "Business taxes, licences, and memberships",
+      "8763": "Franchise fees",
+      "8764": "Government fees",
+      "8790": "Nova Scotia tax on large corporations",
+      "8810": "Office expenses",
+      "8811": "Office stationery and supplies",
+      "8812": "Office utilities",
+      "8813": "Data processing",
+      "8860": "Professional fees",
+      "8861": "Legal fees",
+      "8862": "Accounting fees",
+      "8863": "Consulting fees",
+      "8864": "Architect fees",
+      "8865": "Appraisal fees",
+      "8866": "Laboratory fees",
+      "8867": "Medical fees",
+      "8868": "Veterinary fees",
+      "8869": "Brokerage fees",
+      "8870": "Transfer fees",
+      "8871": "Management and administration fees",
+      "8872": "Refining and assay",
+      "8873": "Registrar and transfer agent fees",
+      "8874": "Restructuring costs",
+      "8875": "Security commission fees",
+      "8876": "Training expense",
+      "8877": "Studio and recording",
+      "8910": "Rental",
+      "8911": "Real estate rental",
+      "8912": "Occupancy costs",
+      "8913": "Condominium fees",
+      "8914": "Equipment rental",
+      "8915": "Motor vehicle rentals",
+      "8916": "Moorage (boat)",
+      "8917": "Storage",
+      "8918": "Quota rental",
+      "8960": "Repairs and maintenance",
+      "8961": "Repairs and maintenance – Buildings",
+      "8962": "Repairs and maintenance – Vehicles",
+      "8963": "Repairs and maintenance – Boats",
+      "8964": "Repairs and maintenance – Machinery and",
+      "9010": "Other repairs and maintenance",
+      "9011": "Machine shop expense",
+      "9012": "Road costs",
+      "9013": "Security",
+      "9014": "Garbage removal",
+      "9060": "Salaries and wages",
+      "9061": "Commissions",
+      "9062": "Crew share",
+      "9063": "Bonuses",
+      "9064": "Directors fees",
+      "9065": "Management salaries",
+      "9066": "Employee salaries",
+      "9110": "Sub-contracts",
+      "9130": "Supplies",
+      "9131": "Small tools",
+      "9132": "Shop expense",
+      "9133": "Uniforms",
+      "9134": "Laundry",
+      "9135": "Food and catering",
+      "9136": "Fishing gear",
+      "9137": "Nets and traps",
+      "9138": "Salt, bait, and ice",
+      "9139": "Camp supplies",
+      "9150": "Computer-related expenses",
+      "9151": "Upgrade",
+      "9152": "Internet",
+      "9180": "Property taxes",
+      "9200": "Travel expenses",
+      "9201": "Meetings and conventions",
+      "9220": "Utilities",
+      "9221": "Electricity",
+      "9222": "Water",
+      "9223": "Heat",
+      "9224": "Fuel costs",
+      "9225": "Telephone and telecommunications",
+      "9270": "Other expenses",
+      "9271": "Cash over/short",
+      "9272": "Reimbursement of parent company expense",
+      "9273": "Selling expenses",
+      "9274": "Shipping and warehouse expense",
+      "9275": "Delivery, freight and express",
+      "9276": "Warranty expenses",
+      "9277": "Royalty expenses – Resident",
+      "9278": "Royalty expenses – Non-resident",
+      "9279": "Dumping charges",
+      "9280": "Land fill fees",
+      "9281": "Vehicle expenses",
+      "9282": "Research and development",
+      "9283": "Withholding taxes",
+      "9284": "General and administrative expenses",
+      "9285": "Interdivisional expenses",
+      "9286": "Interfund transfer",
+      "9370": "Grains and oilseeds",
+      "9371": "Wheat",
+      "9372": "Oats",
+      "9373": "Barley",
+      "9374": "Mixed grains",
+      "9375": "Corn",
+      "9376": "Canola",
+      "9377": "Flaxseed",
+      "9378": "Soya beans",
+      "9379": "Wheat Board payments",
+      "9420": "Other crop revenues",
+      "9421": "Fruit",
+      "9422": "Potatoes",
+      "9423": "Vegetables",
+      "9424": "Tobacco",
+      "9425": "Greenhouse and nursery products",
+      "9426": "Forage crops",
+      "9470": "Livestock and animal products revenue",
+      "9471": "Cattle",
+      "9472": "Swine",
+      "9473": "Poultry",
+      "9474": "Sheep and lambs",
+      "9475": "Pregnant mare urine (PMU)",
+      "9476": "Milk and cream (excluding dairy subsidies)",
+      "9477": "Eggs for consumption",
+      "9478": "Hatching eggs",
+      "9479": "Aquaculture (hatching and raising)",
+      "9480": "Horses (breeding and meat)",
+      "9520": "Other commodities",
+      "9521": "Maple products",
+      "9522": "Artificial insemination",
+      "9523": "Semen production",
+      "9524": "Embryo production",
+      "9540": "Program payment revenues",
+      "9541": "Dairy subsidies",
+      "9542": "Crop insurance",
+      "9544": "Disaster Assistance Program payments",
+      "9545": "AgriStability and AgriInvest benefit",
+      "9546": "Production insurance premium benefit",
+      "9570": "Rebates",
+      "9571": "Rebates – Fuel",
+      "9572": "Rebates – Interest",
+      "9573": "Rebates – Property taxes",
+      "9600": "Other farm revenues/losses",
+      "9601": "Custom or contract work",
+      "9602": "Wood sales",
+      "9603": "Horse racing",
+      "9604": "Insurance proceeds",
+      "9605": "Patronage dividends",
+      "9606": "Rental income",
+      "9607": "Interest income",
+      "9608": "Dividend income",
+      "9609": "Gains/losses on disposal of assets",
+      "9610": "Gravel",
+      "9611": "Trucking",
+      "9612": "Resale of commodities purchased",
+      "9613": "Leases (gas, oil, well, surface, etc.)",
+      "9614": "Machine rentals",
+      "9615": "Farming partnership income/loss",
+      "9616": "Farming joint venture income/loss",
+      "9617": "Custom feeding",
+      "9650": "Non-farming income",
+      "9660": "Crop expenses",
+      "9661": "Containers, twine, and baling wire",
+      "9662": "Fertilizers and lime",
+      "9663": "Pesticides",
+      "9664": "Seeds and plants",
+      "9710": "Livestock expenses",
+      "9711": "Feed, supplements, straw, and bedding",
+      "9712": "Livestock purchases",
+      "9713": "Veterinary fees, medicine, and breeding fees",
+      "9714": "Minerals and salts",
+      "9760": "Machinery expenses",
+      "9761": "Machinery insurance",
+      "9762": "Machinery licences",
+      "9763": "Machinery repairs",
+      "9764": "Machinery fuel",
+      "9765": "Machinery lease",
+      "9790": "General farm expenses milk testing, negative farm support payments, and silage pre...",
+      "9819": "Motor vehicle expenses",
+      "9820": "Small tools",
+      "9821": "Soil testing",
+      "9822": "Storage/drying",
+      "9823": "Licences/permits",
+      "9824": "Telephone",
+      "9825": "Quota rental (tobacco, dairy)",
+      "9826": "Gravel",
+      "9827": "Purchases of commodities resold",
+      "9828": "Salaries and wages paid to spouse",
+      "9829": "Motor vehicle interest and leasing costs",
+      "9830": "Prepared feed",
+      "9831": "Custom feed",
+      "9832": "Amortization of intangible assets",
+      "9833": "Amortization of milk quota",
+      "9834": "Travel expenses",
+      "9835": "Capital/business taxes",
+      "9836": "Commissions and levies",
+      "9850": "Non-farming expenses",
+      "9870": "Net inventory adjustment"
+    },
+    "scheduleCLabels": {
+      "1": "Gross receipts or sales",
+      "2": "Returns and allowances",
+      "4": "Cost of goods sold",
+      "6": "Other income",
+      "8": "Advertising",
+      "9": "Car and truck expenses",
+      "10": "Commissions and fees",
+      "11": "Contract labor",
+      "13": "Depreciation",
+      "15": "Insurance",
+      "17": "Legal and professional services",
+      "18": "Office expense",
+      "21": "Rent or lease",
+      "22": "Repairs and maintenance",
+      "24": "Supplies",
+      "25": "Taxes and licenses",
+      "27": "Travel",
+      "30": "Utilities",
+      "32": "Other expenses",
+      "24b": "Meals (50%)"
+    },
+    "quickMethodRates": {
+      "ON": 0.088,
+      "BC": 0.068,
+      "AB": 0.035,
+      "SK": 0.073,
+      "MB": 0.073,
+      "QC": 0.119,
+      "NS": 0.088,
+      "NB": 0.098,
+      "NL": 0.098,
+      "PE": 0.098,
+      "YT": 0.035,
+      "NT": 0.035,
+      "NU": 0.035
+    },
+    "necReportingThreshold": 600
+  },
+  "payroll": {
+    "caEditions": {
+      "2026-jan": {
+        "id": "2026-jan",
+        "federalLowestRate": 0.14,
+        "federal": {
+          "thresholds": [
+            58523,
+            117045,
+            181440,
+            258482
+          ],
+          "rates": [
+            0.14,
+            0.205,
+            0.26,
+            0.29,
+            0.33
+          ],
+          "constants": [
+            0,
+            3804,
+            10241,
+            15685,
+            26024
+          ]
+        },
+        "provincial": {
+          "AB": {
+            "thresholds": [
+              61200,
+              154259,
+              185111,
+              246813,
+              370220
+            ],
+            "rates": [
+              0.08,
+              0.1,
+              0.12,
+              0.13,
+              0.14,
+              0.15
+            ],
+            "constants": [
+              0,
+              1224,
+              4309,
+              6160,
+              8628,
+              12331
+            ]
+          },
+          "BC": {
+            "thresholds": [
+              50363,
+              100728,
+              115648,
+              140430,
+              190405,
+              265545
+            ],
+            "rates": [
+              0.0506,
+              0.077,
+              0.105,
+              0.1229,
+              0.147,
+              0.168,
+              0.205
+            ],
+            "constants": [
+              0,
+              1330,
+              4150,
+              6220,
+              9604,
+              13603,
+              23428
+            ]
+          },
+          "MB": {
+            "thresholds": [
+              47000,
+              100000
+            ],
+            "rates": [
+              0.108,
+              0.1275,
+              0.174
+            ],
+            "constants": [
+              0,
+              917,
+              5567
+            ]
+          },
+          "NB": {
+            "thresholds": [
+              52333,
+              104666,
+              193861
+            ],
+            "rates": [
+              0.094,
+              0.14,
+              0.16,
+              0.195
+            ],
+            "constants": [
+              0,
+              2407,
+              4501,
+              11286
+            ]
+          },
+          "NL": {
+            "thresholds": [
+              44678,
+              89354,
+              159528,
+              223340,
+              285319,
+              570638,
+              1141275
+            ],
+            "rates": [
+              0.087,
+              0.145,
+              0.158,
+              0.178,
+              0.198,
+              0.208,
+              0.213,
+              0.218
+            ],
+            "constants": [
+              0,
+              2591,
+              3753,
+              6943,
+              11410,
+              14263,
+              17117,
+              22823
+            ]
+          },
+          "NS": {
+            "thresholds": [
+              30995,
+              61991,
+              97417,
+              157124
+            ],
+            "rates": [
+              0.0879,
+              0.1495,
+              0.1667,
+              0.175,
+              0.21
+            ],
+            "constants": [
+              0,
+              1909,
+              2976,
+              3784,
+              9283
+            ]
+          },
+          "NT": {
+            "thresholds": [
+              53003,
+              106009,
+              172346
+            ],
+            "rates": [
+              0.059,
+              0.086,
+              0.122,
+              0.1405
+            ],
+            "constants": [
+              0,
+              1431,
+              5247,
+              8436
+            ]
+          },
+          "NU": {
+            "thresholds": [
+              55801,
+              111602,
+              181439
+            ],
+            "rates": [
+              0.04,
+              0.07,
+              0.09,
+              0.115
+            ],
+            "constants": [
+              0,
+              1674,
+              3906,
+              8442
+            ]
+          },
+          "ON": {
+            "thresholds": [
+              53891,
+              107785,
+              150000,
+              220000
+            ],
+            "rates": [
+              0.0505,
+              0.0915,
+              0.1116,
+              0.1216,
+              0.1316
+            ],
+            "constants": [
+              0,
+              2210,
+              4376,
+              5876,
+              8076
+            ]
+          },
+          "PE": {
+            "thresholds": [
+              33928,
+              65820,
+              106890,
+              142520
+            ],
+            "rates": [
+              0.095,
+              0.1347,
+              0.166,
+              0.1762,
+              0.19
+            ],
+            "constants": [
+              0,
+              1347,
+              3407,
+              4497,
+              6464
+            ]
+          },
+          "SK": {
+            "thresholds": [
+              54532,
+              155805
+            ],
+            "rates": [
+              0.105,
+              0.125,
+              0.145
+            ],
+            "constants": [
+              0,
+              1091,
+              4207
+            ]
+          },
+          "YT": {
+            "thresholds": [
+              58523,
+              117045,
+              181440,
+              500000
+            ],
+            "rates": [
+              0.064,
+              0.09,
+              0.109,
+              0.128,
+              0.15
+            ],
+            "constants": [
+              0,
+              1522,
+              3745,
+              7193,
+              18193
+            ]
+          }
+        },
+        "provincialMeta": {
+          "AB": {
+            "defaultTcp": 22769,
+            "k5pThreshold": 4896,
+            "k5pRate": 0.25
+          },
+          "BC": {
+            "defaultTcp": 13216,
+            "taxReductionBase": 575,
+            "taxReductionIncomeCutoff": 25570,
+            "taxReductionPhaseOutEnd": 41722
+          },
+          "MB": {
+            "defaultTcp": 15780,
+            "lcpMax": 1800,
+            "lcpRate": 0.15
+          },
+          "NB": {
+            "defaultTcp": 13664,
+            "lcpMax": 2000,
+            "lcpRate": 0.2
+          },
+          "NL": {
+            "defaultTcp": 11188
+          },
+          "NS": {
+            "defaultTcp": 11932,
+            "lcpMax": 2000,
+            "lcpRate": 0.2
+          },
+          "NT": {
+            "defaultTcp": 18198
+          },
+          "NU": {
+            "defaultTcp": 19659
+          },
+          "ON": {
+            "defaultTcp": 12989,
+            "taxReductionBase": 300
+          },
+          "PE": {
+            "defaultTcp": 15000
+          },
+          "SK": {
+            "defaultTcp": 20381,
+            "lcpMax": 875,
+            "lcpRate": 0.175
+          },
+          "YT": {
+            "defaultTcp": 16452,
+            "usesProvincialCea": true
+          }
+        },
+        "cea": 1501,
+        "ympe": 74600,
+        "yampe": 85000,
+        "cppBasicExemption": 3500,
+        "cppTotalRate": 0.0595,
+        "cppBaseRate": 0.0495,
+        "cpp2Rate": 0.04,
+        "cppMaxTotal": 4230.45,
+        "cppMaxBase": 3519.45,
+        "cppMax2": 416,
+        "qppTotalRate": 0.063,
+        "qppBaseRate": 0.053,
+        "qppMaxTotal": 4479.3,
+        "qppMaxBase": 3768.3,
+        "eiMaxInsurable": 68900,
+        "eiEmployeeRate": 0.0163,
+        "eiEmployerRate": 0.02282,
+        "eiMaxEmployee": 1123.07,
+        "eiMaxEmployer": 1572.3,
+        "eiQcEmployeeRate": 0.013,
+        "eiQcEmployerRate": 0.0182,
+        "eiQcMaxEmployee": 895.7,
+        "eiQcMaxEmployer": 1253.98,
+        "qpipMaxInsurable": 103000,
+        "qpipEmployeeRate": 0.0043,
+        "qpipEmployerRate": 0.00602,
+        "qpipMaxEmployee": 442.9,
+        "qpipMaxEmployer": 620.06,
+        "qcFederalAbatement": 0.165,
+        "defaultFederalTc": 16452
+      },
+      "2026-jul": {
+        "id": "2026-jul",
+        "federalLowestRate": 0.14,
+        "federal": {
+          "thresholds": [
+            58523,
+            117045,
+            181440,
+            258482
+          ],
+          "rates": [
+            0.14,
+            0.205,
+            0.26,
+            0.29,
+            0.33
+          ],
+          "constants": [
+            0,
+            3804,
+            10241,
+            15685,
+            26024
+          ]
+        },
+        "provincial": {
+          "AB": {
+            "thresholds": [
+              61200,
+              154259,
+              185111,
+              246813,
+              370220
+            ],
+            "rates": [
+              0.08,
+              0.1,
+              0.12,
+              0.13,
+              0.14,
+              0.15
+            ],
+            "constants": [
+              0,
+              1224,
+              4309,
+              6160,
+              8628,
+              12331
+            ]
+          },
+          "BC": {
+            "thresholds": [
+              50363,
+              100728,
+              115648,
+              140430,
+              190405,
+              265545
+            ],
+            "rates": [
+              0.0614,
+              0.077,
+              0.105,
+              0.1229,
+              0.147,
+              0.168,
+              0.205
+            ],
+            "constants": [
+              0,
+              786,
+              3606,
+              5676,
+              9061,
+              13059,
+              22884
+            ]
+          },
+          "MB": {
+            "thresholds": [
+              47000,
+              100000
+            ],
+            "rates": [
+              0.108,
+              0.1275,
+              0.174
+            ],
+            "constants": [
+              0,
+              917,
+              5567
+            ]
+          },
+          "NB": {
+            "thresholds": [
+              52333,
+              104666,
+              193861
+            ],
+            "rates": [
+              0.094,
+              0.14,
+              0.16,
+              0.195
+            ],
+            "constants": [
+              0,
+              2407,
+              4501,
+              11286
+            ]
+          },
+          "NL": {
+            "thresholds": [
+              44678,
+              89354,
+              159528,
+              223340,
+              285319,
+              570638,
+              1141275
+            ],
+            "rates": [
+              0.087,
+              0.145,
+              0.158,
+              0.178,
+              0.198,
+              0.208,
+              0.213,
+              0.218
+            ],
+            "constants": [
+              0,
+              2591,
+              3753,
+              6943,
+              11410,
+              14263,
+              17117,
+              22823
+            ]
+          },
+          "NS": {
+            "thresholds": [
+              30995,
+              61991,
+              97417,
+              157124
+            ],
+            "rates": [
+              0.0879,
+              0.1495,
+              0.1667,
+              0.175,
+              0.21
+            ],
+            "constants": [
+              0,
+              1909,
+              2976,
+              3784,
+              9283
+            ]
+          },
+          "NT": {
+            "thresholds": [
+              53003,
+              106009,
+              172346
+            ],
+            "rates": [
+              0.059,
+              0.086,
+              0.122,
+              0.1405
+            ],
+            "constants": [
+              0,
+              1431,
+              5247,
+              8436
+            ]
+          },
+          "NU": {
+            "thresholds": [
+              55801,
+              111602,
+              181439
+            ],
+            "rates": [
+              0.04,
+              0.07,
+              0.09,
+              0.115
+            ],
+            "constants": [
+              0,
+              1674,
+              3906,
+              8442
+            ]
+          },
+          "ON": {
+            "thresholds": [
+              53891,
+              107785,
+              150000,
+              220000
+            ],
+            "rates": [
+              0.0505,
+              0.0915,
+              0.1116,
+              0.1216,
+              0.1316
+            ],
+            "constants": [
+              0,
+              2210,
+              4376,
+              5876,
+              8076
+            ]
+          },
+          "PE": {
+            "thresholds": [
+              33928,
+              65820,
+              106890,
+              142520,
+              200000
+            ],
+            "rates": [
+              0.095,
+              0.1347,
+              0.166,
+              0.1762,
+              0.19,
+              0.21
+            ],
+            "constants": [
+              0,
+              1347,
+              3407,
+              4497,
+              6464,
+              8464
+            ]
+          },
+          "SK": {
+            "thresholds": [
+              54532,
+              155805
+            ],
+            "rates": [
+              0.105,
+              0.125,
+              0.145
+            ],
+            "constants": [
+              0,
+              1091,
+              4207
+            ]
+          },
+          "YT": {
+            "thresholds": [
+              58523,
+              117045,
+              181440,
+              500000
+            ],
+            "rates": [
+              0.064,
+              0.09,
+              0.109,
+              0.128,
+              0.15
+            ],
+            "constants": [
+              0,
+              1522,
+              3745,
+              7193,
+              18193
+            ]
+          }
+        },
+        "provincialMeta": {
+          "AB": {
+            "defaultTcp": 22769,
+            "k5pThreshold": 4896,
+            "k5pRate": 0.25
+          },
+          "BC": {
+            "defaultTcp": 13216,
+            "taxReductionBase": 805,
+            "taxReductionIncomeCutoff": 25570,
+            "taxReductionPhaseOutEnd": 44952
+          },
+          "MB": {
+            "defaultTcp": 15780,
+            "lcpMax": 1800,
+            "lcpRate": 0.15
+          },
+          "NB": {
+            "defaultTcp": 13664,
+            "lcpMax": 2000,
+            "lcpRate": 0.2
+          },
+          "NL": {
+            "defaultTcp": 15000
+          },
+          "NS": {
+            "defaultTcp": 11932,
+            "lcpMax": 2000,
+            "lcpRate": 0.2
+          },
+          "NT": {
+            "defaultTcp": 18198
+          },
+          "NU": {
+            "defaultTcp": 19659
+          },
+          "ON": {
+            "defaultTcp": 12989,
+            "taxReductionBase": 300
+          },
+          "PE": {
+            "defaultTcp": 15000
+          },
+          "SK": {
+            "defaultTcp": 20381,
+            "lcpMax": 875,
+            "lcpRate": 0.175
+          },
+          "YT": {
+            "defaultTcp": 16452,
+            "usesProvincialCea": true
+          }
+        },
+        "cea": 1501,
+        "ympe": 74600,
+        "yampe": 85000,
+        "cppBasicExemption": 3500,
+        "cppTotalRate": 0.0595,
+        "cppBaseRate": 0.0495,
+        "cpp2Rate": 0.04,
+        "cppMaxTotal": 4230.45,
+        "cppMaxBase": 3519.45,
+        "cppMax2": 416,
+        "qppTotalRate": 0.063,
+        "qppBaseRate": 0.053,
+        "qppMaxTotal": 4479.3,
+        "qppMaxBase": 3768.3,
+        "eiMaxInsurable": 68900,
+        "eiEmployeeRate": 0.0163,
+        "eiEmployerRate": 0.02282,
+        "eiMaxEmployee": 1123.07,
+        "eiMaxEmployer": 1572.3,
+        "eiQcEmployeeRate": 0.013,
+        "eiQcEmployerRate": 0.0182,
+        "eiQcMaxEmployee": 895.7,
+        "eiQcMaxEmployer": 1253.98,
+        "qpipMaxInsurable": 103000,
+        "qpipEmployeeRate": 0.0043,
+        "qpipEmployerRate": 0.00602,
+        "qpipMaxEmployee": 442.9,
+        "qpipMaxEmployer": 620.06,
+        "qcFederalAbatement": 0.165,
+        "defaultFederalTc": 16452
+      },
+      "2027-jan": {
+        "id": "2027-jan",
+        "federalLowestRate": 0.14,
+        "federal": {
+          "thresholds": [
+            60044,
+            120088,
+            186157,
+            265203
+          ],
+          "rates": [
+            0.14,
+            0.205,
+            0.26,
+            0.29,
+            0.33
+          ],
+          "constants": [
+            0,
+            3903,
+            10508,
+            16092,
+            26701
+          ]
+        },
+        "provincial": {
+          "AB": {
+            "thresholds": [
+              62424,
+              157344,
+              188813,
+              251750,
+              377625
+            ],
+            "rates": [
+              0.08,
+              0.1,
+              0.12,
+              0.13,
+              0.14,
+              0.15
+            ],
+            "constants": [
+              0,
+              1248,
+              4395,
+              6283,
+              8801,
+              12577
+            ]
+          },
+          "BC": {
+            "thresholds": [
+              50363,
+              100728,
+              115648,
+              140430,
+              190405,
+              265545
+            ],
+            "rates": [
+              0.056,
+              0.077,
+              0.105,
+              0.1229,
+              0.147,
+              0.168,
+              0.205
+            ],
+            "constants": [
+              0,
+              1058,
+              3878,
+              5948,
+              9332,
+              13331,
+              23156
+            ]
+          },
+          "MB": {
+            "thresholds": [
+              47000,
+              100000
+            ],
+            "rates": [
+              0.108,
+              0.1275,
+              0.174
+            ],
+            "constants": [
+              0,
+              917,
+              5567
+            ]
+          },
+          "NB": {
+            "thresholds": [
+              53693,
+              107388,
+              198902
+            ],
+            "rates": [
+              0.094,
+              0.14,
+              0.16,
+              0.195
+            ],
+            "constants": [
+              0,
+              2470,
+              4618,
+              11579
+            ]
+          },
+          "NL": {
+            "thresholds": [
+              46152,
+              92303,
+              164792,
+              230710,
+              294734,
+              589469,
+              1178938
+            ],
+            "rates": [
+              0.087,
+              0.145,
+              0.158,
+              0.178,
+              0.198,
+              0.208,
+              0.213,
+              0.218
+            ],
+            "constants": [
+              0,
+              2677,
+              3877,
+              7173,
+              11787,
+              14734,
+              17681,
+              23576
+            ]
+          },
+          "NS": {
+            "thresholds": [
+              32080,
+              64160,
+              100827,
+              162624
+            ],
+            "rates": [
+              0.0879,
+              0.1495,
+              0.1667,
+              0.175,
+              0.21
+            ],
+            "constants": [
+              0,
+              1976,
+              3080,
+              3917,
+              9608
+            ]
+          },
+          "NT": {
+            "thresholds": [
+              54381,
+              108765,
+              176827
+            ],
+            "rates": [
+              0.059,
+              0.086,
+              0.122,
+              0.1405
+            ],
+            "constants": [
+              0,
+              1468,
+              5384,
+              8655
+            ]
+          },
+          "NU": {
+            "thresholds": [
+              57252,
+              114503,
+              186156
+            ],
+            "rates": [
+              0.04,
+              0.07,
+              0.09,
+              0.115
+            ],
+            "constants": [
+              0,
+              1718,
+              4008,
+              8662
+            ]
+          },
+          "ON": {
+            "thresholds": [
+              55023,
+              110049,
+              150000,
+              220000
+            ],
+            "rates": [
+              0.0505,
+              0.0915,
+              0.1116,
+              0.1216,
+              0.1316
+            ],
+            "constants": [
+              0,
+              2256,
+              4468,
+              5968,
+              8168
+            ]
+          },
+          "PE": {
+            "thresholds": [
+              33928,
+              65820,
+              106890,
+              142520,
+              200000
+            ],
+            "rates": [
+              0.095,
+              0.1347,
+              0.166,
+              0.1762,
+              0.19,
+              0.2
+            ],
+            "constants": [
+              0,
+              1347,
+              3407,
+              4497,
+              6464,
+              8464
+            ]
+          },
+          "SK": {
+            "thresholds": [
+              55950,
+              159856
+            ],
+            "rates": [
+              0.105,
+              0.125,
+              0.145
+            ],
+            "constants": [
+              0,
+              1119,
+              4316
+            ]
+          },
+          "YT": {
+            "thresholds": [
+              60044,
+              120088,
+              186157,
+              500000
+            ],
+            "rates": [
+              0.064,
+              0.09,
+              0.109,
+              0.128,
+              0.15
+            ],
+            "constants": [
+              0,
+              1561,
+              3843,
+              7380,
+              18380
+            ]
+          }
+        },
+        "cea": 1540,
+        "ympe": 76700,
+        "yampe": 87400,
+        "cppBasicExemption": 3500,
+        "cppTotalRate": 0.0575,
+        "cppBaseRate": 0.0475,
+        "cpp2Rate": 0.04,
+        "cppMaxTotal": 4209.0,
+        "cppMaxBase": 3477.0,
+        "cppMax2": 428,
+        "qppTotalRate": 0.063,
+        "qppBaseRate": 0.053,
+        "qppMaxTotal": 4611.6,
+        "qppMaxBase": 3879.6,
+        "eiMaxInsurable": 70800,
+        "eiEmployeeRate": 0.0164,
+        "eiEmployerRate": 0.02296,
+        "eiMaxEmployee": 1161.12,
+        "eiMaxEmployer": 1625.57,
+        "eiQcEmployeeRate": 0.0129,
+        "eiQcEmployerRate": 0.01806,
+        "eiQcMaxEmployee": 913.32,
+        "eiQcMaxEmployer": 1278.65,
+        "qpipMaxInsurable": 106000,
+        "qpipEmployeeRate": 0.0043,
+        "qpipEmployerRate": 0.00602,
+        "qpipMaxEmployee": 455.8,
+        "qpipMaxEmployer": 638.12,
+        "qcFederalAbatement": 0.165,
+        "provincialMeta": {
+          "AB": {
+            "defaultTcp": 23225,
+            "k5pThreshold": 4993.92,
+            "k5pRate": 0.25
+          },
+          "BC": {
+            "defaultTcp": 13216,
+            "taxReductionBase": 690,
+            "taxReductionIncomeCutoff": 25570,
+            "taxReductionPhaseOutEnd": 44952
+          },
+          "MB": {
+            "defaultTcp": 15780,
+            "lcpMax": 1800,
+            "lcpRate": 0.15
+          },
+          "NB": {
+            "defaultTcp": 14019,
+            "lcpMax": 2000,
+            "lcpRate": 0.2
+          },
+          "NL": {
+            "defaultTcp": 15495
+          },
+          "NS": {
+            "defaultTcp": 12350,
+            "lcpMax": 2000,
+            "lcpRate": 0.2
+          },
+          "NT": {
+            "defaultTcp": 18672
+          },
+          "NU": {
+            "defaultTcp": 20170
+          },
+          "ON": {
+            "defaultTcp": 13261,
+            "taxReductionBase": 306,
+            "surtaxLower": 5940,
+            "surtaxUpper": 7603
+          },
+          "PE": {
+            "defaultTcp": 15000
+          },
+          "SK": {
+            "defaultTcp": 21411,
+            "lcpMax": 875,
+            "lcpRate": 0.175
+          },
+          "YT": {
+            "defaultTcp": 16879,
+            "usesProvincialCea": true
+          }
+        },
+        "bpaf": {
+          "max": 16879,
+          "min": 15214,
+          "lowerNi": 186157,
+          "upperNi": 265203,
+          "slopeNumerator": 1665,
+          "slopeDenominator": 79046
+        },
+        "bpamb": {
+          "max": 15780,
+          "lowerNi": 200000,
+          "upperNi": 400000
+        },
+        "defaultFederalTc": 16879,
+        "source": {
+          "publisher": "Canada Revenue Agency",
+          "document": "T4127 Payroll Deductions Formulas, 124th Edition, effective January 1, 2027 (T4127-JAN)",
+          "landing": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan.html",
+          "html": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+          "pdf": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-27e.pdf",
+          "pageDetails": "2026-12-02",
+          "retrieved": "2026-12-23",
+          "tables": {
+            "federal and provincial brackets (A, R/V, K/KP)": "Table 8.1 (rtsncmtrshldcnstnt-01-27e.csv)",
+            "basic amounts, CEA, LCP, S2, Ontario surtax thresholds, QC abatement": "Table 8.2 (thrrtsmnts-01-27e.csv)",
+            "CPP / QPP": "Tables 8.3-8.6 (cpp-qpp-*-01-27e.csv)",
+            "EI": "Table 8.7 (ei-01-27e.csv)",
+            "QPIP": "Table 8.8 (qpip-01-27e.csv)",
+            "BPAF / BPAMB / BPAYT formulas": "Chapter 2, \"Basic Personal Amount\" formulas",
+            "Alberta K5P $4,993.92": "Chapter 4 Step 4, Alberta",
+            "BC S $690, $25,570, $44,952, 3.56%": "Chapter 4 Step 5, British Columbia",
+            "Ontario V1 / S2 $306": "Chapter 4 Step 5, Ontario",
+            "CPP basic exemption per period": "Chapter 6, Table 6.1"
+          },
+          "notes": "No July 2027 edition exists yet; 2027-jan applies to all 2027 pay dates until CRA publishes one. Quebec provincial income tax is not in T4127 (Revenu Quebec), so it stays on the 2026 table (see regionalTableYears)."
+        }
+      }
+    },
+    "qc": {
+      "thresholds": [
+        53255,
+        106495,
+        129590
+      ],
+      "rates": [
+        0.14,
+        0.19,
+        0.24,
+        0.2575
+      ],
+      "constants": [
+        0,
+        2662.75,
+        7987.5,
+        10257.91
+      ],
+      "basicPersonal": 18056
+    },
+    "usFica": {
+      "edition": "2026",
+      "ssEmployeeRate": 0.062,
+      "ssEmployerRate": 0.062,
+      "ssWageBase": 176100,
+      "medicareEmployeeRate": 0.0145,
+      "medicareEmployerRate": 0.0145,
+      "addMedicareRate": 0.009,
+      "addMedicareThreshold": 200000
+    },
+    "usNycSchedule": {
+      "single": {
+        "standardDeduction": 0,
+        "thresholds": [
+          12000,
+          25000,
+          50000
+        ],
+        "rates": [
+          0.03078,
+          0.03762,
+          0.03819,
+          0.03876
+        ],
+        "supplementalRate": 0.03876
+      },
+      "married_joint": {
+        "standardDeduction": 0,
+        "thresholds": [
+          12000,
+          25000,
+          50000
+        ],
+        "rates": [
+          0.03078,
+          0.03762,
+          0.03819,
+          0.03876
+        ],
+        "supplementalRate": 0.03876
+      },
+      "head_of_household": {
+        "standardDeduction": 0,
+        "thresholds": [
+          12000,
+          25000,
+          50000
+        ],
+        "rates": [
+          0.03078,
+          0.03762,
+          0.03819,
+          0.03876
+        ],
+        "supplementalRate": 0.03876
+      }
+    },
+    "usStateFlatRate": {
+      "AL": 0.05,
+      "AK": 0,
+      "AZ": 0.025,
+      "AR": 0.039,
+      "CA": 0.06,
+      "CO": 0.044,
+      "CT": 0.05,
+      "DE": 0.055,
+      "DC": 0.06,
+      "FL": 0,
+      "GA": 0.0519,
+      "HI": 0.06,
+      "ID": 0.058,
+      "IL": 0.0495,
+      "IN": 0.0305,
+      "IA": 0.038,
+      "KS": 0.0525,
+      "KY": 0.04,
+      "LA": 0.03,
+      "ME": 0.058,
+      "MD": 0.05,
+      "MA": 0.05,
+      "MI": 0.0425,
+      "MN": 0.0685,
+      "MS": 0.05,
+      "MO": 0.048,
+      "MT": 0.059,
+      "NE": 0.0584,
+      "NV": 0,
+      "NH": 0,
+      "NJ": 0.0637,
+      "NM": 0.049,
+      "NY": 0.06,
+      "NC": 0.0425,
+      "ND": 0.0195,
+      "OH": 0.0275,
+      "OK": 0.045,
+      "OR": 0.08,
+      "PA": 0.0307,
+      "RI": 0.055,
+      "SC": 0.064,
+      "SD": 0,
+      "TN": 0,
+      "TX": 0,
+      "UT": 0.0465,
+      "VT": 0.0585,
+      "VA": 0.0575,
+      "WA": 0,
+      "WV": 0.0512,
+      "WI": 0.053,
+      "WY": 0
+    },
+    "usStateBrackets": {
+      "CA": {
+        "single": {
+          "standardDeduction": 5706,
+          "thresholds": [
+            10756,
+            25499,
+            40245,
+            55866,
+            70606,
+            360659,
+            432787,
+            721314
+          ],
+          "rates": [
+            0.01,
+            0.02,
+            0.04,
+            0.06,
+            0.08,
+            0.093,
+            0.103,
+            0.113,
+            0.123
+          ],
+          "supplementalRate": 0.1023
+        },
+        "married_joint": {
+          "standardDeduction": 11412,
+          "thresholds": [
+            21512,
+            50998,
+            80490,
+            111732,
+            141212,
+            721318,
+            865574,
+            1442628
+          ],
+          "rates": [
+            0.01,
+            0.02,
+            0.04,
+            0.06,
+            0.08,
+            0.093,
+            0.103,
+            0.113,
+            0.123
+          ],
+          "supplementalRate": 0.1023
+        },
+        "head_of_household": {
+          "standardDeduction": 11412,
+          "thresholds": [
+            21527,
+            51000,
+            80509,
+            103266,
+            129285,
+            657988,
+            789588,
+            1315988
+          ],
+          "rates": [
+            0.01,
+            0.02,
+            0.04,
+            0.06,
+            0.08,
+            0.093,
+            0.103,
+            0.113,
+            0.123
+          ],
+          "supplementalRate": 0.1023
+        }
+      },
+      "NY": {
+        "single": {
+          "standardDeduction": 8000,
+          "thresholds": [
+            8500,
+            11700,
+            13900,
+            80650,
+            215400,
+            1077550,
+            5000000,
+            25000000
+          ],
+          "rates": [
+            0.04,
+            0.045,
+            0.0525,
+            0.055,
+            0.06,
+            0.0685,
+            0.0965,
+            0.103,
+            0.109
+          ],
+          "supplementalRate": 0.117
+        },
+        "married_joint": {
+          "standardDeduction": 16050,
+          "thresholds": [
+            17150,
+            23600,
+            27900,
+            161550,
+            323200,
+            2155350,
+            5000000,
+            25000000
+          ],
+          "rates": [
+            0.04,
+            0.045,
+            0.0525,
+            0.055,
+            0.06,
+            0.0685,
+            0.0965,
+            0.103,
+            0.109
+          ],
+          "supplementalRate": 0.117
+        },
+        "head_of_household": {
+          "standardDeduction": 11200,
+          "thresholds": [
+            12800,
+            17650,
+            20900,
+            107650,
+            269300,
+            1616450,
+            5000000,
+            25000000
+          ],
+          "rates": [
+            0.04,
+            0.045,
+            0.0525,
+            0.055,
+            0.06,
+            0.0685,
+            0.0965,
+            0.103,
+            0.109
+          ],
+          "supplementalRate": 0.117
+        }
+      },
+      "NJ": {
+        "single": {
+          "standardDeduction": 1000,
+          "thresholds": [
+            20000,
+            35000,
+            40000,
+            75000,
+            500000
+          ],
+          "rates": [
+            0.014,
+            0.0175,
+            0.035,
+            0.05525,
+            0.0637,
+            0.0897
+          ],
+          "supplementalRate": 0.0897
+        },
+        "married_joint": {
+          "standardDeduction": 2000,
+          "thresholds": [
+            20000,
+            35000,
+            40000,
+            75000,
+            500000
+          ],
+          "rates": [
+            0.014,
+            0.0175,
+            0.035,
+            0.05525,
+            0.0637,
+            0.0897
+          ],
+          "supplementalRate": 0.0897
+        },
+        "head_of_household": {
+          "standardDeduction": 1500,
+          "thresholds": [
+            20000,
+            35000,
+            40000,
+            75000,
+            500000
+          ],
+          "rates": [
+            0.014,
+            0.0175,
+            0.035,
+            0.05525,
+            0.0637,
+            0.0897
+          ],
+          "supplementalRate": 0.0897
+        }
+      },
+      "OR": {
+        "single": {
+          "standardDeduction": 2605,
+          "thresholds": [
+            4300,
+            10750,
+            125000
+          ],
+          "rates": [
+            0.0475,
+            0.0675,
+            0.0875,
+            0.099
+          ],
+          "supplementalRate": 0.099
+        },
+        "married_joint": {
+          "standardDeduction": 5210,
+          "thresholds": [
+            8600,
+            21500,
+            250000
+          ],
+          "rates": [
+            0.0475,
+            0.0675,
+            0.0875,
+            0.099
+          ],
+          "supplementalRate": 0.099
+        },
+        "head_of_household": {
+          "standardDeduction": 4200,
+          "thresholds": [
+            6450,
+            16125,
+            187500
+          ],
+          "rates": [
+            0.0475,
+            0.0675,
+            0.0875,
+            0.099
+          ],
+          "supplementalRate": 0.099
+        }
+      },
+      "MD": {
+        "single": {
+          "standardDeduction": 2700,
+          "thresholds": [
+            1000,
+            2000,
+            3000,
+            100000,
+            125000,
+            150000,
+            250000
+          ],
+          "rates": [
+            0.02,
+            0.03,
+            0.04,
+            0.0475,
+            0.05,
+            0.0525,
+            0.055,
+            0.0575
+          ],
+          "supplementalRate": 0.0575
+        },
+        "married_joint": {
+          "standardDeduction": 5400,
+          "thresholds": [
+            1000,
+            2000,
+            3000,
+            100000,
+            125000,
+            150000,
+            250000
+          ],
+          "rates": [
+            0.02,
+            0.03,
+            0.04,
+            0.0475,
+            0.05,
+            0.0525,
+            0.055,
+            0.0575
+          ],
+          "supplementalRate": 0.0575
+        },
+        "head_of_household": {
+          "standardDeduction": 4050,
+          "thresholds": [
+            1000,
+            2000,
+            3000,
+            100000,
+            125000,
+            150000,
+            250000
+          ],
+          "rates": [
+            0.02,
+            0.03,
+            0.04,
+            0.0475,
+            0.05,
+            0.0525,
+            0.055,
+            0.0575
+          ],
+          "supplementalRate": 0.0575
+        }
+      },
+      "VA": {
+        "single": {
+          "standardDeduction": 8000,
+          "thresholds": [
+            3000,
+            5000,
+            17000
+          ],
+          "rates": [
+            0.02,
+            0.03,
+            0.05,
+            0.0575
+          ],
+          "supplementalRate": 0.0575
+        },
+        "married_joint": {
+          "standardDeduction": 16000,
+          "thresholds": [
+            3000,
+            5000,
+            17000
+          ],
+          "rates": [
+            0.02,
+            0.03,
+            0.05,
+            0.0575
+          ],
+          "supplementalRate": 0.0575
+        },
+        "head_of_household": {
+          "standardDeduction": 12000,
+          "thresholds": [
+            3000,
+            5000,
+            17000
+          ],
+          "rates": [
+            0.02,
+            0.03,
+            0.05,
+            0.0575
+          ],
+          "supplementalRate": 0.0575
+        }
+      },
+      "WI": {
+        "single": {
+          "standardDeduction": 12760,
+          "thresholds": [
+            14320,
+            28640,
+            315310
+          ],
+          "rates": [
+            0.035,
+            0.044,
+            0.053,
+            0.0765
+          ],
+          "supplementalRate": 0.0765
+        },
+        "married_joint": {
+          "standardDeduction": 23620,
+          "thresholds": [
+            19090,
+            38190,
+            420420
+          ],
+          "rates": [
+            0.035,
+            0.044,
+            0.053,
+            0.0765
+          ],
+          "supplementalRate": 0.0765
+        },
+        "head_of_household": {
+          "standardDeduction": 12760,
+          "thresholds": [
+            14320,
+            28640,
+            315310
+          ],
+          "rates": [
+            0.035,
+            0.044,
+            0.053,
+            0.0765
+          ],
+          "supplementalRate": 0.0765
+        }
+      },
+      "MN": {
+        "single": {
+          "standardDeduction": 14575,
+          "thresholds": [
+            31690,
+            104090,
+            183340
+          ],
+          "rates": [
+            0.0535,
+            0.068,
+            0.0785,
+            0.0985
+          ],
+          "supplementalRate": 0.0985
+        },
+        "married_joint": {
+          "standardDeduction": 29150,
+          "thresholds": [
+            46330,
+            184040,
+            321450
+          ],
+          "rates": [
+            0.0535,
+            0.068,
+            0.0785,
+            0.0985
+          ],
+          "supplementalRate": 0.0985
+        },
+        "head_of_household": {
+          "standardDeduction": 21900,
+          "thresholds": [
+            39010,
+            156030,
+            272300
+          ],
+          "rates": [
+            0.0535,
+            0.068,
+            0.0785,
+            0.0985
+          ],
+          "supplementalRate": 0.0985
+        }
+      },
+      "CT": {
+        "single": {
+          "standardDeduction": 0,
+          "thresholds": [
+            10000,
+            50000,
+            100000,
+            200000,
+            250000,
+            500000
+          ],
+          "rates": [
+            0.02,
+            0.045,
+            0.055,
+            0.06,
+            0.065,
+            0.069,
+            0.0699
+          ],
+          "supplementalRate": 0.0699
+        },
+        "married_joint": {
+          "standardDeduction": 0,
+          "thresholds": [
+            20000,
+            100000,
+            200000,
+            400000,
+            500000,
+            1000000
+          ],
+          "rates": [
+            0.02,
+            0.045,
+            0.055,
+            0.06,
+            0.065,
+            0.069,
+            0.0699
+          ],
+          "supplementalRate": 0.0699
+        },
+        "head_of_household": {
+          "standardDeduction": 0,
+          "thresholds": [
+            16000,
+            80000,
+            160000,
+            320000,
+            400000,
+            800000
+          ],
+          "rates": [
+            0.02,
+            0.045,
+            0.055,
+            0.06,
+            0.065,
+            0.069,
+            0.0699
+          ],
+          "supplementalRate": 0.0699
+        }
+      },
+      "DC": {
+        "single": {
+          "standardDeduction": 14600,
+          "thresholds": [
+            10000,
+            40000,
+            60000,
+            250000,
+            500000,
+            1000000
+          ],
+          "rates": [
+            0.04,
+            0.06,
+            0.065,
+            0.085,
+            0.0925,
+            0.0975,
+            0.1075
+          ],
+          "supplementalRate": 0.1075
+        },
+        "married_joint": {
+          "standardDeduction": 29200,
+          "thresholds": [
+            10000,
+            40000,
+            60000,
+            250000,
+            500000,
+            1000000
+          ],
+          "rates": [
+            0.04,
+            0.06,
+            0.065,
+            0.085,
+            0.0925,
+            0.0975,
+            0.1075
+          ],
+          "supplementalRate": 0.1075
+        },
+        "head_of_household": {
+          "standardDeduction": 21900,
+          "thresholds": [
+            10000,
+            40000,
+            60000,
+            250000,
+            500000,
+            1000000
+          ],
+          "rates": [
+            0.04,
+            0.06,
+            0.065,
+            0.085,
+            0.0925,
+            0.0975,
+            0.1075
+          ],
+          "supplementalRate": 0.1075
+        }
+      },
+      "SC": {
+        "single": {
+          "standardDeduction": 14600,
+          "thresholds": [
+            3460,
+            17330,
+            86650
+          ],
+          "rates": [
+            0,
+            0.03,
+            0.06,
+            0.064
+          ],
+          "supplementalRate": 0.064
+        },
+        "married_joint": {
+          "standardDeduction": 29200,
+          "thresholds": [
+            3460,
+            17330,
+            86650
+          ],
+          "rates": [
+            0,
+            0.03,
+            0.06,
+            0.064
+          ],
+          "supplementalRate": 0.064
+        },
+        "head_of_household": {
+          "standardDeduction": 21900,
+          "thresholds": [
+            3460,
+            17330,
+            86650
+          ],
+          "rates": [
+            0,
+            0.03,
+            0.06,
+            0.064
+          ],
+          "supplementalRate": 0.064
+        }
+      },
+      "MO": {
+        "single": {
+          "standardDeduction": 14600,
+          "thresholds": [
+            1207,
+            2414,
+            3621,
+            4828,
+            6035,
+            7242,
+            8449
+          ],
+          "rates": [
+            0,
+            0.02,
+            0.025,
+            0.03,
+            0.035,
+            0.04,
+            0.045,
+            0.048
+          ],
+          "supplementalRate": 0.048
+        },
+        "married_joint": {
+          "standardDeduction": 29200,
+          "thresholds": [
+            1207,
+            2414,
+            3621,
+            4828,
+            6035,
+            7242,
+            8449
+          ],
+          "rates": [
+            0,
+            0.02,
+            0.025,
+            0.03,
+            0.035,
+            0.04,
+            0.045,
+            0.048
+          ],
+          "supplementalRate": 0.048
+        },
+        "head_of_household": {
+          "standardDeduction": 21900,
+          "thresholds": [
+            1207,
+            2414,
+            3621,
+            4828,
+            6035,
+            7242,
+            8449
+          ],
+          "rates": [
+            0,
+            0.02,
+            0.025,
+            0.03,
+            0.035,
+            0.04,
+            0.045,
+            0.048
+          ],
+          "supplementalRate": 0.048
+        }
+      },
+      "HI": {
+        "single": {
+          "standardDeduction": 2200,
+          "thresholds": [
+            9600,
+            14400,
+            19200,
+            24000,
+            36000,
+            48000
+          ],
+          "rates": [
+            0.014,
+            0.032,
+            0.055,
+            0.064,
+            0.068,
+            0.072,
+            0.076
+          ],
+          "supplementalRate": 0.076
+        },
+        "married_joint": {
+          "standardDeduction": 4400,
+          "thresholds": [
+            19200,
+            28800,
+            38400,
+            48000,
+            72000,
+            96000
+          ],
+          "rates": [
+            0.014,
+            0.032,
+            0.055,
+            0.064,
+            0.068,
+            0.072,
+            0.076
+          ],
+          "supplementalRate": 0.076
+        },
+        "head_of_household": {
+          "standardDeduction": 3212,
+          "thresholds": [
+            14400,
+            21600,
+            28800,
+            36000,
+            54000,
+            72000
+          ],
+          "rates": [
+            0.014,
+            0.032,
+            0.055,
+            0.064,
+            0.068,
+            0.072,
+            0.076
+          ],
+          "supplementalRate": 0.076
+        }
+      },
+      "MT": {
+        "single": {
+          "standardDeduction": 14600,
+          "thresholds": [
+            20500,
+            35500,
+            137800
+          ],
+          "rates": [
+            0.047,
+            0.059,
+            0.063,
+            0.069
+          ],
+          "supplementalRate": 0.069
+        },
+        "married_joint": {
+          "standardDeduction": 29200,
+          "thresholds": [
+            41000,
+            71000,
+            275600
+          ],
+          "rates": [
+            0.047,
+            0.059,
+            0.063,
+            0.069
+          ],
+          "supplementalRate": 0.069
+        },
+        "head_of_household": {
+          "standardDeduction": 21900,
+          "thresholds": [
+            30750,
+            53250,
+            206700
+          ],
+          "rates": [
+            0.047,
+            0.059,
+            0.063,
+            0.069
+          ],
+          "supplementalRate": 0.069
+        }
+      },
+      "NE": {
+        "single": {
+          "standardDeduction": 8100,
+          "thresholds": [
+            3900,
+            23040,
+            37090
+          ],
+          "rates": [
+            0.0246,
+            0.0351,
+            0.0501,
+            0.0584
+          ],
+          "supplementalRate": 0.0584
+        },
+        "married_joint": {
+          "standardDeduction": 16200,
+          "thresholds": [
+            7790,
+            46080,
+            74180
+          ],
+          "rates": [
+            0.0246,
+            0.0351,
+            0.0501,
+            0.0584
+          ],
+          "supplementalRate": 0.0584
+        },
+        "head_of_household": {
+          "standardDeduction": 12150,
+          "thresholds": [
+            5850,
+            34560,
+            55635
+          ],
+          "rates": [
+            0.0246,
+            0.0351,
+            0.0501,
+            0.0584
+          ],
+          "supplementalRate": 0.0584
+        }
+      },
+      "NM": {
+        "single": {
+          "standardDeduction": 14600,
+          "thresholds": [
+            5500,
+            11000,
+            16000,
+            210000
+          ],
+          "rates": [
+            0.017,
+            0.032,
+            0.047,
+            0.049,
+            0.059
+          ],
+          "supplementalRate": 0.059
+        },
+        "married_joint": {
+          "standardDeduction": 29200,
+          "thresholds": [
+            8000,
+            16000,
+            24000,
+            315000
+          ],
+          "rates": [
+            0.017,
+            0.032,
+            0.047,
+            0.049,
+            0.059
+          ],
+          "supplementalRate": 0.059
+        },
+        "head_of_household": {
+          "standardDeduction": 21900,
+          "thresholds": [
+            6500,
+            13000,
+            19500,
+            262500
+          ],
+          "rates": [
+            0.017,
+            0.032,
+            0.047,
+            0.049,
+            0.059
+          ],
+          "supplementalRate": 0.059
+        }
+      },
+      "AL": {
+        "single": {
+          "standardDeduction": 3000,
+          "thresholds": [
+            500,
+            3000
+          ],
+          "rates": [
+            0.02,
+            0.04,
+            0.05
+          ],
+          "supplementalRate": 0.05
+        },
+        "married_joint": {
+          "standardDeduction": 8500,
+          "thresholds": [
+            1000,
+            6000
+          ],
+          "rates": [
+            0.02,
+            0.04,
+            0.05
+          ],
+          "supplementalRate": 0.05
+        },
+        "head_of_household": {
+          "standardDeduction": 5200,
+          "thresholds": [
+            500,
+            3000
+          ],
+          "rates": [
+            0.02,
+            0.04,
+            0.05
+          ],
+          "supplementalRate": 0.05
+        }
+      },
+      "AR": {
+        "single": {
+          "standardDeduction": 2470,
+          "thresholds": [
+            4600
+          ],
+          "rates": [
+            0.02,
+            0.039
+          ],
+          "supplementalRate": 0.039
+        },
+        "married_joint": {
+          "standardDeduction": 4940,
+          "thresholds": [
+            4600
+          ],
+          "rates": [
+            0.02,
+            0.039
+          ],
+          "supplementalRate": 0.039
+        },
+        "head_of_household": {
+          "standardDeduction": 2470,
+          "thresholds": [
+            4600
+          ],
+          "rates": [
+            0.02,
+            0.039
+          ],
+          "supplementalRate": 0.039
+        }
+      },
+      "DE": {
+        "single": {
+          "standardDeduction": 3250,
+          "thresholds": [
+            2000,
+            5000,
+            10000,
+            20000,
+            25000,
+            60000
+          ],
+          "rates": [
+            0,
+            0.022,
+            0.039,
+            0.048,
+            0.052,
+            0.0555,
+            0.066
+          ],
+          "supplementalRate": 0.066
+        },
+        "married_joint": {
+          "standardDeduction": 6500,
+          "thresholds": [
+            2000,
+            5000,
+            10000,
+            20000,
+            25000,
+            60000
+          ],
+          "rates": [
+            0,
+            0.022,
+            0.039,
+            0.048,
+            0.052,
+            0.0555,
+            0.066
+          ],
+          "supplementalRate": 0.066
+        },
+        "head_of_household": {
+          "standardDeduction": 3250,
+          "thresholds": [
+            2000,
+            5000,
+            10000,
+            20000,
+            25000,
+            60000
+          ],
+          "rates": [
+            0,
+            0.022,
+            0.039,
+            0.048,
+            0.052,
+            0.0555,
+            0.066
+          ],
+          "supplementalRate": 0.066
+        }
+      },
+      "KS": {
+        "single": {
+          "standardDeduction": 3605,
+          "thresholds": [
+            23000
+          ],
+          "rates": [
+            0.052,
+            0.0558
+          ],
+          "supplementalRate": 0.0558
+        },
+        "married_joint": {
+          "standardDeduction": 8240,
+          "thresholds": [
+            46000
+          ],
+          "rates": [
+            0.052,
+            0.0558
+          ],
+          "supplementalRate": 0.0558
+        },
+        "head_of_household": {
+          "standardDeduction": 3605,
+          "thresholds": [
+            23000
+          ],
+          "rates": [
+            0.052,
+            0.0558
+          ],
+          "supplementalRate": 0.0558
+        }
+      },
+      "ME": {
+        "single": {
+          "standardDeduction": 8350,
+          "thresholds": [
+            27399,
+            64849
+          ],
+          "rates": [
+            0.058,
+            0.0675,
+            0.0715
+          ],
+          "supplementalRate": 0.0715
+        },
+        "married_joint": {
+          "standardDeduction": 16700,
+          "thresholds": [
+            54849,
+            129749
+          ],
+          "rates": [
+            0.058,
+            0.0675,
+            0.0715
+          ],
+          "supplementalRate": 0.0715
+        },
+        "head_of_household": {
+          "standardDeduction": 12525,
+          "thresholds": [
+            41099,
+            97274
+          ],
+          "rates": [
+            0.058,
+            0.0675,
+            0.0715
+          ],
+          "supplementalRate": 0.0715
+        }
+      },
+      "ND": {
+        "single": {
+          "standardDeduction": 16100,
+          "thresholds": [
+            48475,
+            244825
+          ],
+          "rates": [
+            0.0195,
+            0.025,
+            0.025
+          ],
+          "supplementalRate": 0.025
+        },
+        "married_joint": {
+          "standardDeduction": 32200,
+          "thresholds": [
+            80975,
+            298075
+          ],
+          "rates": [
+            0.0195,
+            0.025,
+            0.025
+          ],
+          "supplementalRate": 0.025
+        },
+        "head_of_household": {
+          "standardDeduction": 24150,
+          "thresholds": [
+            64731,
+            271463
+          ],
+          "rates": [
+            0.0195,
+            0.025,
+            0.025
+          ],
+          "supplementalRate": 0.025
+        }
+      },
+      "OH": {
+        "single": {
+          "standardDeduction": 26050,
+          "thresholds": [],
+          "rates": [
+            0.0275
+          ],
+          "supplementalRate": 0.0275
+        },
+        "married_joint": {
+          "standardDeduction": 52100,
+          "thresholds": [],
+          "rates": [
+            0.0275
+          ],
+          "supplementalRate": 0.0275
+        },
+        "head_of_household": {
+          "standardDeduction": 39075,
+          "thresholds": [],
+          "rates": [
+            0.0275
+          ],
+          "supplementalRate": 0.0275
+        }
+      },
+      "OK": {
+        "single": {
+          "standardDeduction": 6350,
+          "thresholds": [
+            3750,
+            4900,
+            7200
+          ],
+          "rates": [
+            0.025,
+            0.035,
+            0.045,
+            0.045
+          ],
+          "supplementalRate": 0.045
+        },
+        "married_joint": {
+          "standardDeduction": 12700,
+          "thresholds": [
+            7500,
+            9800,
+            14400
+          ],
+          "rates": [
+            0.025,
+            0.035,
+            0.045,
+            0.045
+          ],
+          "supplementalRate": 0.045
+        },
+        "head_of_household": {
+          "standardDeduction": 9525,
+          "thresholds": [
+            5625,
+            7350,
+            10800
+          ],
+          "rates": [
+            0.025,
+            0.035,
+            0.045,
+            0.045
+          ],
+          "supplementalRate": 0.045
+        }
+      },
+      "RI": {
+        "single": {
+          "standardDeduction": 11200,
+          "thresholds": [
+            82050,
+            186450
+          ],
+          "rates": [
+            0.0375,
+            0.0475,
+            0.0599
+          ],
+          "supplementalRate": 0.0599
+        },
+        "married_joint": {
+          "standardDeduction": 22400,
+          "thresholds": [
+            82050,
+            186450
+          ],
+          "rates": [
+            0.0375,
+            0.0475,
+            0.0599
+          ],
+          "supplementalRate": 0.0599
+        },
+        "head_of_household": {
+          "standardDeduction": 16800,
+          "thresholds": [
+            82050,
+            186450
+          ],
+          "rates": [
+            0.0375,
+            0.0475,
+            0.0599
+          ],
+          "supplementalRate": 0.0599
+        }
+      },
+      "VT": {
+        "single": {
+          "standardDeduction": 7650,
+          "thresholds": [
+            49400,
+            119700,
+            249700
+          ],
+          "rates": [
+            0.0335,
+            0.066,
+            0.076,
+            0.0875
+          ],
+          "supplementalRate": 0.0875
+        },
+        "married_joint": {
+          "standardDeduction": 15300,
+          "thresholds": [
+            82500,
+            199450,
+            304000
+          ],
+          "rates": [
+            0.0335,
+            0.066,
+            0.076,
+            0.0875
+          ],
+          "supplementalRate": 0.0875
+        },
+        "head_of_household": {
+          "standardDeduction": 11475,
+          "thresholds": [
+            65975,
+            159575,
+            276850
+          ],
+          "rates": [
+            0.0335,
+            0.066,
+            0.076,
+            0.0875
+          ],
+          "supplementalRate": 0.0875
+        }
+      },
+      "WV": {
+        "single": {
+          "standardDeduction": 2000,
+          "thresholds": [
+            10000,
+            25000,
+            40000,
+            60000
+          ],
+          "rates": [
+            0.0222,
+            0.0296,
+            0.0333,
+            0.0444,
+            0.0482
+          ],
+          "supplementalRate": 0.0482
+        },
+        "married_joint": {
+          "standardDeduction": 4000,
+          "thresholds": [
+            10000,
+            25000,
+            40000,
+            60000
+          ],
+          "rates": [
+            0.0222,
+            0.0296,
+            0.0333,
+            0.0444,
+            0.0482
+          ],
+          "supplementalRate": 0.0482
+        },
+        "head_of_household": {
+          "standardDeduction": 3000,
+          "thresholds": [
+            10000,
+            25000,
+            40000,
+            60000
+          ],
+          "rates": [
+            0.0222,
+            0.0296,
+            0.0333,
+            0.0444,
+            0.0482
+          ],
+          "supplementalRate": 0.0482
+        }
+      }
+    },
+    "usMdCounties": [
+      {
+        "code": "AL",
+        "rate": 0.0303,
+        "labelEn": "Allegany County",
+        "labelZh": "阿勒格尼县"
+      },
+      {
+        "code": "AA",
+        "rate": 0.0281,
+        "labelEn": "Anne Arundel County",
+        "labelZh": "安妮阿伦德尔县"
+      },
+      {
+        "code": "BC",
+        "rate": 0.032,
+        "labelEn": "Baltimore County",
+        "labelZh": "巴尔的摩县"
+      },
+      {
+        "code": "BA",
+        "rate": 0.032,
+        "labelEn": "Baltimore City",
+        "labelZh": "巴尔的摩市"
+      },
+      {
+        "code": "CA",
+        "rate": 0.03,
+        "labelEn": "Calvert County",
+        "labelZh": "卡尔弗特县"
+      },
+      {
+        "code": "CR",
+        "rate": 0.032,
+        "labelEn": "Caroline County",
+        "labelZh": "卡罗莱纳县"
+      },
+      {
+        "code": "CL",
+        "rate": 0.0303,
+        "labelEn": "Carroll County",
+        "labelZh": "卡罗尔县"
+      },
+      {
+        "code": "CE",
+        "rate": 0.0303,
+        "labelEn": "Cecil County",
+        "labelZh": "塞西尔县"
+      },
+      {
+        "code": "CH",
+        "rate": 0.0303,
+        "labelEn": "Charles County",
+        "labelZh": "查尔斯县"
+      },
+      {
+        "code": "DO",
+        "rate": 0.032,
+        "labelEn": "Dorchester County",
+        "labelZh": "多彻斯特县"
+      },
+      {
+        "code": "FR",
+        "rate": 0.0296,
+        "labelEn": "Frederick County",
+        "labelZh": "弗雷德里克县"
+      },
+      {
+        "code": "GA",
+        "rate": 0.025,
+        "labelEn": "Garrett County",
+        "labelZh": "加勒特县"
+      },
+      {
+        "code": "HA",
+        "rate": 0.0306,
+        "labelEn": "Harford County",
+        "labelZh": "哈福德县"
+      },
+      {
+        "code": "HO",
+        "rate": 0.032,
+        "labelEn": "Howard County",
+        "labelZh": "霍华德县"
+      },
+      {
+        "code": "KE",
+        "rate": 0.032,
+        "labelEn": "Kent County",
+        "labelZh": "肯特县"
+      },
+      {
+        "code": "MO",
+        "rate": 0.032,
+        "labelEn": "Montgomery County",
+        "labelZh": "蒙哥马利县"
+      },
+      {
+        "code": "PG",
+        "rate": 0.032,
+        "labelEn": "Prince George's County",
+        "labelZh": "乔治王子县"
+      },
+      {
+        "code": "QA",
+        "rate": 0.032,
+        "labelEn": "Queen Anne's County",
+        "labelZh": "安妮女王县"
+      },
+      {
+        "code": "SO",
+        "rate": 0.032,
+        "labelEn": "Somerset County",
+        "labelZh": "萨默塞特县"
+      },
+      {
+        "code": "SM",
+        "rate": 0.0303,
+        "labelEn": "St. Mary's County",
+        "labelZh": "圣玛丽斯县"
+      },
+      {
+        "code": "TA",
+        "rate": 0.026,
+        "labelEn": "Talbot County",
+        "labelZh": "塔尔博特县"
+      },
+      {
+        "code": "WA",
+        "rate": 0.028,
+        "labelEn": "Washington County",
+        "labelZh": "华盛顿县"
+      },
+      {
+        "code": "WI",
+        "rate": 0.032,
+        "labelEn": "Wicomico County",
+        "labelZh": "威科米科县"
+      },
+      {
+        "code": "WO",
+        "rate": 0.025,
+        "labelEn": "Worcester County",
+        "labelZh": "伍斯特县"
+      }
+    ],
+    "pub15tStandard": {
+      "married_joint": [
+        {
+          "atLeast": 0,
+          "butLessThan": 19300,
+          "base": 0,
+          "rate": 0,
+          "excessOver": 0
+        },
+        {
+          "atLeast": 19300,
+          "butLessThan": 44100,
+          "base": 0,
+          "rate": 0.1,
+          "excessOver": 19300
+        },
+        {
+          "atLeast": 44100,
+          "butLessThan": 120100,
+          "base": 2480,
+          "rate": 0.12,
+          "excessOver": 44100
+        },
+        {
+          "atLeast": 120100,
+          "butLessThan": 230700,
+          "base": 11600,
+          "rate": 0.22,
+          "excessOver": 120100
+        },
+        {
+          "atLeast": 230700,
+          "butLessThan": 422850,
+          "base": 35932,
+          "rate": 0.24,
+          "excessOver": 230700
+        },
+        {
+          "atLeast": 422850,
+          "butLessThan": 531750,
+          "base": 82048,
+          "rate": 0.32,
+          "excessOver": 422850
+        },
+        {
+          "atLeast": 531750,
+          "butLessThan": 788000,
+          "base": 116896,
+          "rate": 0.35,
+          "excessOver": 531750
+        },
+        {
+          "atLeast": 788000,
+          "butLessThan": null,
+          "base": 206583.5,
+          "rate": 0.37,
+          "excessOver": 788000
+        }
+      ],
+      "single": [
+        {
+          "atLeast": 0,
+          "butLessThan": 7500,
+          "base": 0,
+          "rate": 0,
+          "excessOver": 0
+        },
+        {
+          "atLeast": 7500,
+          "butLessThan": 19900,
+          "base": 0,
+          "rate": 0.1,
+          "excessOver": 7500
+        },
+        {
+          "atLeast": 19900,
+          "butLessThan": 57900,
+          "base": 1240,
+          "rate": 0.12,
+          "excessOver": 19900
+        },
+        {
+          "atLeast": 57900,
+          "butLessThan": 113200,
+          "base": 5800,
+          "rate": 0.22,
+          "excessOver": 57900
+        },
+        {
+          "atLeast": 113200,
+          "butLessThan": 209275,
+          "base": 17966,
+          "rate": 0.24,
+          "excessOver": 113200
+        },
+        {
+          "atLeast": 209275,
+          "butLessThan": 263725,
+          "base": 41024,
+          "rate": 0.32,
+          "excessOver": 209275
+        },
+        {
+          "atLeast": 263725,
+          "butLessThan": 648100,
+          "base": 58448,
+          "rate": 0.35,
+          "excessOver": 263725
+        },
+        {
+          "atLeast": 648100,
+          "butLessThan": null,
+          "base": 192979.25,
+          "rate": 0.37,
+          "excessOver": 648100
+        }
+      ],
+      "head_of_household": [
+        {
+          "atLeast": 0,
+          "butLessThan": 15550,
+          "base": 0,
+          "rate": 0,
+          "excessOver": 0
+        },
+        {
+          "atLeast": 15550,
+          "butLessThan": 33250,
+          "base": 0,
+          "rate": 0.1,
+          "excessOver": 15550
+        },
+        {
+          "atLeast": 33250,
+          "butLessThan": 83000,
+          "base": 1770,
+          "rate": 0.12,
+          "excessOver": 33250
+        },
+        {
+          "atLeast": 83000,
+          "butLessThan": 121250,
+          "base": 7740,
+          "rate": 0.22,
+          "excessOver": 83000
+        },
+        {
+          "atLeast": 121250,
+          "butLessThan": 217300,
+          "base": 16155,
+          "rate": 0.24,
+          "excessOver": 121250
+        },
+        {
+          "atLeast": 217300,
+          "butLessThan": 271750,
+          "base": 39207,
+          "rate": 0.32,
+          "excessOver": 217300
+        },
+        {
+          "atLeast": 271750,
+          "butLessThan": 656150,
+          "base": 56631,
+          "rate": 0.35,
+          "excessOver": 271750
+        },
+        {
+          "atLeast": 656150,
+          "butLessThan": null,
+          "base": 191171,
+          "rate": 0.37,
+          "excessOver": 656150
+        }
+      ]
+    },
+    "pub15tCheckbox": {
+      "married_joint": [
+        {
+          "atLeast": 0,
+          "butLessThan": 16100,
+          "base": 0,
+          "rate": 0,
+          "excessOver": 0
+        },
+        {
+          "atLeast": 16100,
+          "butLessThan": 28500,
+          "base": 0,
+          "rate": 0.1,
+          "excessOver": 16100
+        },
+        {
+          "atLeast": 28500,
+          "butLessThan": 66500,
+          "base": 1240,
+          "rate": 0.12,
+          "excessOver": 28500
+        },
+        {
+          "atLeast": 66500,
+          "butLessThan": 121800,
+          "base": 5800,
+          "rate": 0.22,
+          "excessOver": 66500
+        },
+        {
+          "atLeast": 121800,
+          "butLessThan": 217875,
+          "base": 17966,
+          "rate": 0.24,
+          "excessOver": 121800
+        },
+        {
+          "atLeast": 217875,
+          "butLessThan": 272325,
+          "base": 41024,
+          "rate": 0.32,
+          "excessOver": 217875
+        },
+        {
+          "atLeast": 272325,
+          "butLessThan": 400450,
+          "base": 58448,
+          "rate": 0.35,
+          "excessOver": 272325
+        },
+        {
+          "atLeast": 400450,
+          "butLessThan": null,
+          "base": 103291.75,
+          "rate": 0.37,
+          "excessOver": 400450
+        }
+      ],
+      "single": [
+        {
+          "atLeast": 0,
+          "butLessThan": 8050,
+          "base": 0,
+          "rate": 0,
+          "excessOver": 0
+        },
+        {
+          "atLeast": 8050,
+          "butLessThan": 14250,
+          "base": 0,
+          "rate": 0.1,
+          "excessOver": 8050
+        },
+        {
+          "atLeast": 14250,
+          "butLessThan": 33250,
+          "base": 620,
+          "rate": 0.12,
+          "excessOver": 14250
+        },
+        {
+          "atLeast": 33250,
+          "butLessThan": 60900,
+          "base": 2900,
+          "rate": 0.22,
+          "excessOver": 33250
+        },
+        {
+          "atLeast": 60900,
+          "butLessThan": 108938,
+          "base": 8983,
+          "rate": 0.24,
+          "excessOver": 60900
+        },
+        {
+          "atLeast": 108938,
+          "butLessThan": 136163,
+          "base": 20512,
+          "rate": 0.32,
+          "excessOver": 108938
+        },
+        {
+          "atLeast": 136163,
+          "butLessThan": 328350,
+          "base": 29224,
+          "rate": 0.35,
+          "excessOver": 136163
+        },
+        {
+          "atLeast": 328350,
+          "butLessThan": null,
+          "base": 96489.63,
+          "rate": 0.37,
+          "excessOver": 328350
+        }
+      ],
+      "head_of_household": [
+        {
+          "atLeast": 0,
+          "butLessThan": 12075,
+          "base": 0,
+          "rate": 0,
+          "excessOver": 0
+        },
+        {
+          "atLeast": 12075,
+          "butLessThan": 20925,
+          "base": 0,
+          "rate": 0.1,
+          "excessOver": 12075
+        },
+        {
+          "atLeast": 20925,
+          "butLessThan": 45800,
+          "base": 885,
+          "rate": 0.12,
+          "excessOver": 20925
+        },
+        {
+          "atLeast": 45800,
+          "butLessThan": 64925,
+          "base": 3870,
+          "rate": 0.22,
+          "excessOver": 45800
+        },
+        {
+          "atLeast": 64925,
+          "butLessThan": 112950,
+          "base": 8077.5,
+          "rate": 0.24,
+          "excessOver": 64925
+        },
+        {
+          "atLeast": 112950,
+          "butLessThan": 140175,
+          "base": 19603.5,
+          "rate": 0.32,
+          "excessOver": 112950
+        },
+        {
+          "atLeast": 140175,
+          "butLessThan": 332375,
+          "base": 28315.5,
+          "rate": 0.35,
+          "excessOver": 140175
+        },
+        {
+          "atLeast": 332375,
+          "butLessThan": null,
+          "base": 95585.5,
+          "rate": 0.37,
+          "excessOver": 332375
+        }
+      ]
+    },
+    "pub15tWageAdjustment": {
+      "married_joint": 12900,
+      "other": 8600
+    },
+    "usEditions": {
+      "2027": {
+        "source": {
+          "publisher": "Internal Revenue Service",
+          "withholding": "Publication 15-T (2027), Federal Income Tax Withholding Methods, section 1, \"2027 Percentage Method Tables for Automated Payroll Systems and Withholding on Periodic Payments of Pensions and Annuities\" (Annual Percentage Method; STANDARD and Form W-4 Step 2 Checkbox schedules); Worksheet 1A lines 1g: $12,900 married filing jointly / $8,600 otherwise",
+          "withholdingUrl": "https://www.irs.gov/publications/p15t",
+          "withholdingPageUpdated": "2026-12-11",
+          "fica": "Publication 15 (2027) Circular E, What's New and section 5: social security wage base limit $192,300; social security 6.2%; Medicare 1.45%; Additional Medicare Tax 0.9% on wages over $200,000",
+          "ficaUrl": "https://www.irs.gov/publications/p15",
+          "ficaPageUpdated": "2026-12-17",
+          "retrieved": "2026-12-23"
+        },
+        "usFica": {
+          "edition": "2027",
+          "ssEmployeeRate": 0.062,
+          "ssEmployerRate": 0.062,
+          "ssWageBase": 192300,
+          "medicareEmployeeRate": 0.0145,
+          "medicareEmployerRate": 0.0145,
+          "addMedicareRate": 0.009,
+          "addMedicareThreshold": 200000
+        },
+        "pub15tStandard": {
+          "married_joint": [
+            {
+              "atLeast": 0.0,
+              "butLessThan": 20300.0,
+              "base": 0.0,
+              "rate": 0.0,
+              "excessOver": 0.0
+            },
+            {
+              "atLeast": 20300.0,
+              "butLessThan": 45900.0,
+              "base": 0.0,
+              "rate": 0.1,
+              "excessOver": 20300.0
+            },
+            {
+              "atLeast": 45900.0,
+              "butLessThan": 124350.0,
+              "base": 2560.0,
+              "rate": 0.12,
+              "excessOver": 45900.0
+            },
+            {
+              "atLeast": 124350.0,
+              "butLessThan": 238550.0,
+              "base": 11974.0,
+              "rate": 0.22,
+              "excessOver": 124350.0
+            },
+            {
+              "atLeast": 238550.0,
+              "butLessThan": 436950.0,
+              "base": 37098.0,
+              "rate": 0.24,
+              "excessOver": 238550.0
+            },
+            {
+              "atLeast": 436950.0,
+              "butLessThan": 549400.0,
+              "base": 84714.0,
+              "rate": 0.32,
+              "excessOver": 436950.0
+            },
+            {
+              "atLeast": 549400.0,
+              "butLessThan": 813950.0,
+              "base": 120698.0,
+              "rate": 0.35,
+              "excessOver": 549400.0
+            },
+            {
+              "atLeast": 813950.0,
+              "butLessThan": null,
+              "base": 213290.5,
+              "rate": 0.37,
+              "excessOver": 813950.0
+            }
+          ],
+          "single": [
+            {
+              "atLeast": 0.0,
+              "butLessThan": 8000.0,
+              "base": 0.0,
+              "rate": 0.0,
+              "excessOver": 0.0
+            },
+            {
+              "atLeast": 8000.0,
+              "butLessThan": 20800.0,
+              "base": 0.0,
+              "rate": 0.1,
+              "excessOver": 8000.0
+            },
+            {
+              "atLeast": 20800.0,
+              "butLessThan": 60025.0,
+              "base": 1280.0,
+              "rate": 0.12,
+              "excessOver": 20800.0
+            },
+            {
+              "atLeast": 60025.0,
+              "butLessThan": 117125.0,
+              "base": 5987.0,
+              "rate": 0.22,
+              "excessOver": 60025.0
+            },
+            {
+              "atLeast": 117125.0,
+              "butLessThan": 216325.0,
+              "base": 18549.0,
+              "rate": 0.24,
+              "excessOver": 117125.0
+            },
+            {
+              "atLeast": 216325.0,
+              "butLessThan": 272550.0,
+              "base": 42357.0,
+              "rate": 0.32,
+              "excessOver": 216325.0
+            },
+            {
+              "atLeast": 272550.0,
+              "butLessThan": 669375.0,
+              "base": 60349.0,
+              "rate": 0.35,
+              "excessOver": 272550.0
+            },
+            {
+              "atLeast": 669375.0,
+              "butLessThan": null,
+              "base": 199237.75,
+              "rate": 0.37,
+              "excessOver": 669375.0
+            }
+          ],
+          "head_of_household": [
+            {
+              "atLeast": 0.0,
+              "butLessThan": 16325.0,
+              "base": 0.0,
+              "rate": 0.0,
+              "excessOver": 0.0
+            },
+            {
+              "atLeast": 16325.0,
+              "butLessThan": 34575.0,
+              "base": 0.0,
+              "rate": 0.1,
+              "excessOver": 16325.0
+            },
+            {
+              "atLeast": 34575.0,
+              "butLessThan": 85975.0,
+              "base": 1825.0,
+              "rate": 0.12,
+              "excessOver": 34575.0
+            },
+            {
+              "atLeast": 85975.0,
+              "butLessThan": 125425.0,
+              "base": 7993.0,
+              "rate": 0.22,
+              "excessOver": 85975.0
+            },
+            {
+              "atLeast": 125425.0,
+              "butLessThan": 224625.0,
+              "base": 16672.0,
+              "rate": 0.24,
+              "excessOver": 125425.0
+            },
+            {
+              "atLeast": 224625.0,
+              "butLessThan": 280875.0,
+              "base": 40480.0,
+              "rate": 0.32,
+              "excessOver": 224625.0
+            },
+            {
+              "atLeast": 280875.0,
+              "butLessThan": 677675.0,
+              "base": 58480.0,
+              "rate": 0.35,
+              "excessOver": 280875.0
+            },
+            {
+              "atLeast": 677675.0,
+              "butLessThan": null,
+              "base": 197360.0,
+              "rate": 0.37,
+              "excessOver": 677675.0
+            }
+          ]
+        },
+        "pub15tCheckbox": {
+          "married_joint": [
+            {
+              "atLeast": 0.0,
+              "butLessThan": 16600.0,
+              "base": 0.0,
+              "rate": 0.0,
+              "excessOver": 0.0
+            },
+            {
+              "atLeast": 16600.0,
+              "butLessThan": 29400.0,
+              "base": 0.0,
+              "rate": 0.1,
+              "excessOver": 16600.0
+            },
+            {
+              "atLeast": 29400.0,
+              "butLessThan": 68625.0,
+              "base": 1280.0,
+              "rate": 0.12,
+              "excessOver": 29400.0
+            },
+            {
+              "atLeast": 68625.0,
+              "butLessThan": 125725.0,
+              "base": 5987.0,
+              "rate": 0.22,
+              "excessOver": 68625.0
+            },
+            {
+              "atLeast": 125725.0,
+              "butLessThan": 224925.0,
+              "base": 18549.0,
+              "rate": 0.24,
+              "excessOver": 125725.0
+            },
+            {
+              "atLeast": 224925.0,
+              "butLessThan": 281150.0,
+              "base": 42357.0,
+              "rate": 0.32,
+              "excessOver": 224925.0
+            },
+            {
+              "atLeast": 281150.0,
+              "butLessThan": 413425.0,
+              "base": 60349.0,
+              "rate": 0.35,
+              "excessOver": 281150.0
+            },
+            {
+              "atLeast": 413425.0,
+              "butLessThan": null,
+              "base": 106645.25,
+              "rate": 0.37,
+              "excessOver": 413425.0
+            }
+          ],
+          "single": [
+            {
+              "atLeast": 0.0,
+              "butLessThan": 8300.0,
+              "base": 0.0,
+              "rate": 0.0,
+              "excessOver": 0.0
+            },
+            {
+              "atLeast": 8300.0,
+              "butLessThan": 14700.0,
+              "base": 0.0,
+              "rate": 0.1,
+              "excessOver": 8300.0
+            },
+            {
+              "atLeast": 14700.0,
+              "butLessThan": 34313.0,
+              "base": 640.0,
+              "rate": 0.12,
+              "excessOver": 14700.0
+            },
+            {
+              "atLeast": 34313.0,
+              "butLessThan": 62863.0,
+              "base": 2993.5,
+              "rate": 0.22,
+              "excessOver": 34313.0
+            },
+            {
+              "atLeast": 62863.0,
+              "butLessThan": 112463.0,
+              "base": 9274.5,
+              "rate": 0.24,
+              "excessOver": 62863.0
+            },
+            {
+              "atLeast": 112463.0,
+              "butLessThan": 140575.0,
+              "base": 21178.5,
+              "rate": 0.32,
+              "excessOver": 112463.0
+            },
+            {
+              "atLeast": 140575.0,
+              "butLessThan": 338988.0,
+              "base": 30174.5,
+              "rate": 0.35,
+              "excessOver": 140575.0
+            },
+            {
+              "atLeast": 338988.0,
+              "butLessThan": null,
+              "base": 99618.88,
+              "rate": 0.37,
+              "excessOver": 338988.0
+            }
+          ],
+          "head_of_household": [
+            {
+              "atLeast": 0.0,
+              "butLessThan": 12463.0,
+              "base": 0.0,
+              "rate": 0.0,
+              "excessOver": 0.0
+            },
+            {
+              "atLeast": 12463.0,
+              "butLessThan": 21588.0,
+              "base": 0.0,
+              "rate": 0.1,
+              "excessOver": 12463.0
+            },
+            {
+              "atLeast": 21588.0,
+              "butLessThan": 47288.0,
+              "base": 912.5,
+              "rate": 0.12,
+              "excessOver": 21588.0
+            },
+            {
+              "atLeast": 47288.0,
+              "butLessThan": 67013.0,
+              "base": 3996.5,
+              "rate": 0.22,
+              "excessOver": 47288.0
+            },
+            {
+              "atLeast": 67013.0,
+              "butLessThan": 116613.0,
+              "base": 8336.0,
+              "rate": 0.24,
+              "excessOver": 67013.0
+            },
+            {
+              "atLeast": 116613.0,
+              "butLessThan": 144738.0,
+              "base": 20240.0,
+              "rate": 0.32,
+              "excessOver": 116613.0
+            },
+            {
+              "atLeast": 144738.0,
+              "butLessThan": 343138.0,
+              "base": 29240.0,
+              "rate": 0.35,
+              "excessOver": 144738.0
+            },
+            {
+              "atLeast": 343138.0,
+              "butLessThan": null,
+              "base": 98680.0,
+              "rate": 0.37,
+              "excessOver": 343138.0
+            }
+          ]
+        },
+        "pub15tWageAdjustment": {
+          "married_joint": 12900,
+          "other": 8600
+        }
+      }
+    },
+    "regionalTableYears": {
+      "usState": 2026,
+      "qcProvincial": 2026
+    }
+  }
+}

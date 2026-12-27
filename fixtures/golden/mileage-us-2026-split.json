@@ -1,0 +1,95 @@
+{
+ "_about": "美国商务里程费率 2026 年按日期分段：1 月 1 日至 6 月 30 日 72.5 美分（IRS Notice 2026-10），7 月 1 日起 76 美分（IRS Announcement 2026-11，Internal Revenue Bulletin 2026-29 第 49 页）。期望金额 = 里程 × 官方费率，四舍五入到分。",
+ "source": {
+  "url": "https://www.irs.gov/irb/2026-29_irb",
+  "table": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+  "tableUpdated": "2026-07-28",
+  "retrieved": "2026-12-23"
+ },
+ "cases": [
+  {
+   "name": "US 100 mi on 2026-01-01",
+   "input": {
+    "country": "US",
+    "year": 2026,
+    "date": "2026-01-01",
+    "distance": 100
+   },
+   "expectedRate": 0.725,
+   "expectedAmount": 72.5,
+   "expectedSegments": 1
+  },
+  {
+   "name": "US 250.5 mi on 2026-03-15",
+   "input": {
+    "country": "US",
+    "year": 2026,
+    "date": "2026-03-15",
+    "distance": 250.5
+   },
+   "expectedRate": 0.725,
+   "expectedAmount": 181.61,
+   "expectedSegments": 1
+  },
+  {
+   "name": "US 100 mi on 2026-06-30",
+   "input": {
+    "country": "US",
+    "year": 2026,
+    "date": "2026-06-30",
+    "distance": 100
+   },
+   "expectedRate": 0.725,
+   "expectedAmount": 72.5,
+   "expectedSegments": 1
+  },
+  {
+   "name": "US 100 mi on 2026-07-01",
+   "input": {
+    "country": "US",
+    "year": 2026,
+    "date": "2026-07-01",
+    "distance": 100
+   },
+   "expectedRate": 0.76,
+   "expectedAmount": 76.0,
+   "expectedSegments": 1
+  },
+  {
+   "name": "US 1 mi on 2026-07-01",
+   "input": {
+    "country": "US",
+    "year": 2026,
+    "date": "2026-07-01",
+    "distance": 1
+   },
+   "expectedRate": 0.76,
+   "expectedAmount": 0.76,
+   "expectedSegments": 1
+  },
+  {
+   "name": "US 250.5 mi on 2026-09-30",
+   "input": {
+    "country": "US",
+    "year": 2026,
+    "date": "2026-09-30",
+    "distance": 250.5
+   },
+   "expectedRate": 0.76,
+   "expectedAmount": 190.38,
+   "expectedSegments": 1
+  },
+  {
+   "name": "US 100 mi on 2026-12-31",
+   "input": {
+    "country": "US",
+    "year": 2026,
+    "date": "2026-12-31",
+    "distance": 100
+   },
+   "expectedRate": 0.76,
+   "expectedAmount": 76.0,
+   "expectedSegments": 1
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240">
+  <g transform="translate(48.00 40.00) scale(0.3125)">
+  <path d="M 199.82 359.32 A 114 114 0 0 1 199.82 152.68" fill="none" stroke="#0B111E" stroke-width="56" stroke-linecap="round"/>
+  <circle cx="334" cy="180" r="56" fill="#0EA5A4"/>
+  <rect x="264" y="278" width="142" height="112" rx="42" fill="#0B111E"/>
+</g>
+  <text x="228" y="143" fill="#0B111E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="76" letter-spacing="-2.6"><tspan font-weight="400">open</tspan><tspan font-weight="700">bizbooks</tspan></text>
+</svg>

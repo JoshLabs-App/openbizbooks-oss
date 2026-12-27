@@ -1,0 +1,8 @@
+[
+  {
+    "id": "overdue_invoices",
+    "severity": "action_required",
+    "summary": "Issued/sent/partial invoices past due date with an open balance.",
+    "suggestedTool": "query_ledger"
+  }
+]

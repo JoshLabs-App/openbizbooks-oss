@@ -1,0 +1,8 @@
+[
+  {
+    "id": "year_end_depreciation_reminder",
+    "severity": "info",
+    "summary": "Active fixed assets on file should be reviewed for year-end CRA CCA or IRS Section 179 depreciation claims.",
+    "suggestedTool": "calculate_asset_depreciation"
+  }
+]

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>OpenBizBooks — Bibi AI 财务同事</title>
+  <meta name="description" content="OpenBizBooks 离线工作台：AI 财务助手 Bibi，离线优先记账与精准算税。">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/obb-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/brand/obb-apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+
+  <!-- Core Design Tokens & Muse Shell Styles -->
+  <link rel="stylesheet" href="./src/tokens.css">
+  <link rel="stylesheet" href="./src/ui-base.css">
+  <link rel="stylesheet" href="./src/workbench.css">
+  <link rel="stylesheet" href="./src/workbench-views.css">
+  <link rel="stylesheet" href="./src/muse-shell.css">
+  <link rel="stylesheet" href="./src/muse-spaces.css">
+  <link rel="stylesheet" href="./src/jm-tabs.css">
+  <link rel="stylesheet" href="./src/ui-redesign.css">
+
+  <!-- Scripts -->
+  <script defer src="./src/icons.js"></script>
+  <script type="module" src="./src/workbench.mjs"></script>
+  <style>.obb-field{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--text-secondary);margin:var(--space-2) 0;}.obb-field .command-input-field{display:block;width:100%;margin-top:var(--space-1);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:10px var(--space-3);background:var(--bg-surface);}</style>
+</head>
+<body class="app-shell" data-active-tab="home">
+
+  <!-- Muse Floating Top Chrome (首页保留 82dp Bibi 悬浮顶栏，其余 4 个工作台页签自动收窄为单行紧凑顶栏) -->
+  <header class="muse-top-chrome" aria-label="顶部导航">
+    <div class="muse-top-scrim" aria-hidden="true"></div>
+    <div class="muse-top-inner">
+      <!-- Top-Left: Side Panel Circle Button -->
+      <button class="muse-circle-btn muse-top-left-btn" onclick="window.OBB.app.openMuseDrawer()" title="打开侧边面板" aria-label="打开侧边面板">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M25.5,19.125a0.875,0.875 0,0 1,0 1.75h-19a0.875,0.875 0,0 1,0 -1.75h19zM25.5,11.125a0.875,0.875 0,0 1,0 1.75h-19a0.875,0.875 0,0 1,0 -1.75h19z"/></svg>
+      </button>
+
+      <!-- Top-Center (首页): 82dp Plush Bibi Companion Avatar + Status Pill -->
+      <div class="muse-companion-anchor" id="muse-companion-anchor" data-bibi-state="idle">
+        <button class="muse-avatar-btn" onclick="window.OBB.app.openMuseProfile()" title="打开 Bibi 的主页" aria-label="打开 Bibi 的主页">
+          <img class="bibi-layer bibi-idle" src="./assets/muse/skin-d-idle.webp" alt="Bibi" width="82" height="82">
+          <img class="bibi-layer bibi-working" src="./assets/muse/skin-d-working.webp" alt="" width="82" height="82" aria-hidden="true">
+          <img class="bibi-layer bibi-waving" src="./assets/muse/skin-d-waving.webp" alt="" width="82" height="82" aria-hidden="true">
+        </button>
+        <button class="muse-name-pill" id="muse-name-pill" onclick="window.OBB.app.openMuseProfile()" aria-label="Bibi 主页与实时工作状态">
+          <span class="muse-pill-name-row" id="muse-pill-name">Bibi</span>
+          <span class="muse-pill-status-row" id="muse-pill-status" hidden>努力工作中</span>
+        </button>
+      </div>
+
+      <!-- Top-Center (记账/发票/工资/报税): Compact Current Book Switcher -->
+      <button type="button" class="muse-compact-book-btn" id="muse-compact-book-btn" onclick="window.OBB.app.openBookSwitcher()" title="切换或管理账本" aria-label="切换或管理账本">
+        <span class="muse-compact-book-name" id="muse-compact-book-name">我的账本</span>
+        <span class="muse-compact-book-caret" aria-hidden="true"><svg class="ui-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </button>
+
+      <!-- Top-Right: Contextual Controls per Active Tab -->
+      <div class="muse-top-right">
+
+        <button class="muse-sync-chip" id="btn-wb-offline" hidden title="登录账号，换手机或电脑接着记">
+          <span id="wb-sync-pill-label">登录</span>
+        </button>
+
+        <!-- Chat Tab: Duo Pill (Hands-Free Bibi Voice Call + Receipt Capture) -->
+        <div class="muse-right-duo">
+          <button class="muse-duo-icon-btn" id="btn-muse-call" onclick="window.OBB.app.toggleHandsFreeCall()" title="Bibi 免提语音交班对讲" aria-label="Bibi 免提语音交班对讲" aria-pressed="false">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.22 1.34C4.32 -0.08 6.35 0.09 7.41 1.32L9.79 4.07C10.54 4.93 10.57 6.19 9.87 7.09L8.72 8.57C8.5 8.85 8.51 9.08 8.58 9.22C8.95 9.98 9.76 11.23 11.27 12.74C12.78 14.24 14.02 15.05 14.78 15.43C14.92 15.49 15.16 15.5 15.43 15.28L16.91 14.13C17.81 13.43 19.07 13.46 19.93 14.21L22.68 16.59C23.91 17.65 24.08 19.68 22.66 20.78C20.46 22.47 18.1 23.26 15.42 22.69C12.8 22.14 10.02 20.32 6.85 17.15C3.68 13.99 1.86 11.2 1.31 8.58C0.75 5.9 1.53 3.54 3.22 1.34ZM6.09 2.47C5.63 1.94 4.93 2 4.61 2.41C3.15 4.31 2.59 6.16 3.02 8.22C3.47 10.34 5 12.84 8.08 15.92C11.16 19 13.66 20.53 15.78 20.98C17.84 21.41 19.69 20.85 21.59 19.39C22 19.07 22.06 18.37 21.53 17.91L18.78 15.53C18.56 15.33 18.23 15.32 17.99 15.51L16.5 16.66C15.86 17.16 14.91 17.44 14 17C13.05 16.52 11.65 15.6 10.03 13.97C8.4 12.35 7.48 10.95 7.01 10C6.56 9.1 6.84 8.14 7.34 7.5L8.49 6.01C8.68 5.78 8.67 5.44 8.47 5.22L6.09 2.47Z"/></svg>
+          </button>
+          <button class="muse-duo-icon-btn" onclick="window.OBB.app.captureReceipt()" title="拍小票记账" aria-label="拍小票记账">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+        </div>
+
+        <!-- Tabs 2-5 Single Settings Button -->
+        <button class="muse-circle-btn muse-right-single muse-right-sliders" onclick="window.OBB.app.openSettings()" title="账本与报税设置" aria-label="账本与报税设置">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="15" cy="7" r="2.5" fill="var(--bg-surface)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="17" r="2.5" fill="var(--bg-surface)"/></svg>
+        </button>
+
+        <button class="muse-circle-btn muse-right-single muse-right-dots" onclick="window.OBB.app.openBookSwitcher()" title="切换或管理账本" aria-label="切换或管理账本">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="18" cy="12" r="1.75"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hidden Legacy Header State Hooks (preserved for sync-bar.mjs & workbench-flow tests) -->
+  <header class="app-header" hidden aria-hidden="true">
+    <span id="wb-profile-name">正在加载账本…</span>
+    <span id="wb-profile-tax">obb-core WASM</span>
+    <span id="wb-proposals-count">0</span>
+    <button id="btn-wb-theme" aria-label="切换深浅主题"></button>
+  </header>
+
+  <!-- Main Viewports (6 Tabs: 首页 / 总览 / 记账 / 发票 / 工资 / 报税 + 工具箱抽屉页) -->
+  <main class="workbench-main">
+
+    <!-- TAB 1: 此刻 (AI 同事决策台与对话页，内嵌常驻输入栏) -->
+    <section class="workbench-tab-panel active" id="pane-home">
+      <div class="colleague-layout" id="wb-colleague-layout">
+        <div id="wb-today-section">
+          <div id="wb-peace-strip"></div>
+          <div class="probes-section-title">
+            <span>此刻</span>
+            <span id="wb-today-date"></span>
+          </div>
+          <div id="wb-taxpack-banner" hidden></div>
+          <div class="colleague-say" id="wb-greeting" aria-live="polite"><div class="ui-skel-list" aria-hidden="true"><div class="ui-skeleton ui-skel-hero"></div><div class="ui-skeleton ui-skel-row"></div><div class="ui-skeleton ui-skel-row"></div><div class="ui-skeleton ui-skel-row"></div></div></div>
+          <div class="today-hero" id="wb-today-hero"></div>
+          <div class="probes-deck" id="wb-probes-list"></div>
+        </div>
+
+        <div id="wb-wheels"></div>
+        <div id="wb-answers"></div>
+        <div class="bibi-typing-bubble" id="bibi-typing-bubble" hidden aria-live="polite">
+          <span></span><span></span><span></span>
+        </div>
+
+        <div id="wb-pending-section">
+          <div class="probes-section-title">
+            <span>等你确认</span>
+            <span style="font-size:var(--fs-xs);color:var(--text-tertiary);font-weight:500;">确认后才入账</span>
+          </div>
+          <div class="proposals-deck" id="wb-proposals-list"></div>
+        </div>
+
+        <details class="muse-keypad-fold" id="wb-ideas-fold">
+          <summary>
+            <span>主动建议与财务简报</span>
+            <svg class="ui-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="muse-feed-list" id="wb-ideas-list" style="margin-top:var(--space-2);"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 2: 总览 (复原 JoshMoney HomeView) -->
+    <section class="workbench-tab-panel" id="pane-overview">
+      <div id="jm-home-root"></div>
+    </section>
+
+    <!-- TAB 2: 记账 (复原 JoshMoney LogView / LogOverviewView: 总览 | 明细 | 分类 + 右下双悬浮钮) -->
+    <section class="workbench-tab-panel" id="pane-ledger">
+      <header class="ui-page-head"><h1 class="ui-page-title">账本</h1></header>
+      <div class="jm-mod-pager" role="tablist" aria-label="记账视图切换">
+        <button type="button" role="tab" class="jm-mod-tab" id="jm-log-tab-overview" onclick="window.OBB.app.jmLogSwitchSubTab('overview')">总览</button>
+        <button type="button" role="tab" class="jm-mod-tab active" id="jm-log-tab-entries" onclick="window.OBB.app.jmLogSwitchSubTab('entries')">明细</button>
+        <button type="button" role="tab" class="jm-mod-tab" id="jm-log-tab-categories" onclick="window.OBB.app.jmLogSwitchSubTab('categories')">分类</button>
+      </div>
+
+      <div class="jm-page-frame">
+      <div class="muse-search-pill jm-log-search-wrap" id="jm-log-search-wrap" hidden>
+        <input type="search" id="wb-ledger-search" placeholder="搜索商户、金额、分类或备注…" oninput="window.OBB.app.filterLedgerBySearch(this.value)" aria-label="搜索账本流水">
+        <button type="button" class="btn btn-ghost btn-xs" onclick="window.OBB.app.jmLogClearSearch()">收起</button>
+      </div>
+
+      <!-- 子栏 1：总览 -->
+      <div id="jm-log-overview-pane" hidden>
+        <div id="jm-log-overview-core"></div>
+        <details class="muse-keypad-fold" id="jm-ov-ai-fold" style="margin-top:var(--space-3);">
+          <summary>
+            <span>现金流预测与钉住的看板图表</span>
+            <span class="jm-fold-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </summary>
+          <div style="margin-top:10px;">
+            <div class="dash-toolbar">
+              <div class="seg-control" role="tablist" aria-label="利润期间">
+                <button class="seg-btn" data-period="month" onclick="window.OBB.app.setDashPeriod('month')">本月</button>
+                <button class="seg-btn" data-period="quarter" onclick="window.OBB.app.setDashPeriod('quarter')">本季</button>
+                <button class="seg-btn" data-period="year" onclick="window.OBB.app.setDashPeriod('year')">今年</button>
+              </div>
+              <span class="dash-period-note" id="wb-dash-period-note"></span>
+            </div>
+            <div class="ledger-metrics-grid" id="wb-dash-tiles"></div>
+            <div class="dash-insight" id="wb-dash-insight" hidden></div>
+            <div class="dash-charts" id="wb-dash-charts"></div>
+          </div>
+        </details>
+        <details class="muse-keypad-fold" id="wb-goals-fold" style="margin-top:10px;">
+          <summary>
+            <span class="muse-goals-track-left"><span class="muse-track-dot" aria-hidden="true"></span>经营目标与税务追踪</span>
+            <span class="jm-fold-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </summary>
+          <div class="muse-feed-list" id="wb-goals-list" style="margin-top:var(--space-2);"></div>
+        </details>
+      </div>
+
+      <!-- 子栏 2：明细（默认） -->
+      <div id="jm-log-entries-pane">
+        <div id="jm-log-entries-header"></div>
+        <div id="wb-drill-chip" style="margin-bottom:var(--space-2);"></div>
+        <div class="dash-health-alert" id="wb-dash-health" hidden></div>
+
+        <div class="ledger-main-layout">
+          <div class="transactions-list-card">
+            <div id="wb-tx-list"></div>
+          </div>
+
+          <div id="wb-tx-detail-slot" style="display:flex; flex-direction:column; gap:var(--space-4);">
+            <div class="transactions-list-card" id="wb-tx-detail-box"></div>
+
+            <details class="muse-keypad-fold">
+              <summary>
+                <span>计算器记账</span>
+                <span class="jm-fold-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+              </summary>
+              <div class="keypad-container-card">
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <button class="btn btn-xs btn-secondary active" id="btn-keypad-type-exp" onclick="window.OBB.app.setKeypadType('EXPENSE')">支出</button>
+                  <button class="btn btn-xs btn-secondary" id="btn-keypad-type-inc" onclick="window.OBB.app.setKeypadType('INCOME')">收入</button>
+                  <button class="btn btn-xs btn-secondary active" id="btn-keypad-tax-on" onclick="window.OBB.app.setKeypadTax(true)">含税</button>
+                  <button class="btn btn-xs btn-secondary" id="btn-keypad-tax-off" onclick="window.OBB.app.setKeypadTax(false)">免税 0%</button>
+                  <select class="command-input-field" id="sel-keypad-rate" style="width:auto;padding:3px var(--space-2);font-size:var(--fs-xs);border-radius:var(--radius-full);border:1px solid var(--border-default);" onchange="window.OBB.app.setKeypadRate(this.value)" aria-label="切换闪电键盘税率">
+                    <option value="default">按本省税率</option>
+                    <option value="0.05">5% (GST)</option>
+                    <option value="0.12">12% (BC/MB)</option>
+                    <option value="0.13">13% (ON)</option>
+                    <option value="0.14975">14.975% (QC)</option>
+                    <option value="0.15">15% (大西洋省)</option>
+                    <option value="0">0% 免税</option>
+                  </select>
+                  <button class="btn btn-xs btn-ghost" onclick="window.OBB.manual.open('expense')">选分类/手输税额 →</button>
+                </div>
+
+                <div class="keypad-display" id="keypad-display-val">0.00</div>
+
+                <div class="keypad-grid">
+                  <button class="keypad-btn" onclick="window.OBB.app.pressKey('7')">7</button>
+                  <button class="keypad-btn" onclick="window.OBB.app.pressKey('8')">8</button>
+                  <button class="keypad-btn" onclick="window.OBB.app.pressKey('9')">9</button>
+                  <button class="keypad-btn action-btn" onclick="window.OBB.app.pressKey('/')">/</button>
+                  <button class="keypad-btn" style="color:var(--expense-text);" onclick="window.OBB.app.pressKey('C')">C</button>
+
+                  <button class="keypad-btn" onclick="window.OBB.app.pressKey('4')">4</button>
+                  <button class="keypad-btn" onclick="window.OBB.app.pressKey('5')">5</button>
+                  <button class="keypad-btn" onclick="window.OBB.app.pressKey('6')">6</button>
+                  <button class="keypad-btn action-btn" onclick="window.OBB.app.pressKey('*')">*</button>
+                  <button class="keypad-btn" onclick="window.OBB.app.pressKey('⌫')">⌫</button>
+
+                  <button class="keypad-btn" onclick="window.OBB.app.pressKey('1')">1</button>
+                  <button class="keypad-btn" onclick="window.OBB.app.pressKey('2')">2</button>
+                  <button class="keypad-btn" onclick="window.OBB.app.pressKey('3')">3</button>
+                  <button class="keypad-btn action-btn" onclick="window.OBB.app.pressKey('-')">-</button>
+                  <button class="keypad-btn action-btn" onclick="window.OBB.app.pressKey('=')">=</button>
+
+                  <button class="keypad-btn" onclick="window.OBB.app.pressKey('0')">0</button>
+                  <button class="keypad-btn" onclick="window.OBB.app.pressKey('00')">00</button>
+                  <button class="keypad-btn" onclick="window.OBB.app.pressKey('.')">.</button>
+                  <button class="keypad-btn action-btn" onclick="window.OBB.app.pressKey('+')">+</button>
+                  <button class="keypad-btn btn-approve" style="grid-column: span 1; font-size:var(--fs-xs); font-weight:700;" onclick="window.OBB.app.commitKeypad()">入账</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- 子栏 3：分类 -->
+      <div id="jm-log-categories-pane" hidden></div>
+      </div>
+
+      <div class="jm-page-dots" aria-hidden="true">
+        <button type="button" class="jm-page-dot" id="jm-log-dot-overview" onclick="window.OBB.app.jmLogSwitchSubTab('overview')" tabindex="-1"></button>
+        <button type="button" class="jm-page-dot active" id="jm-log-dot-entries" onclick="window.OBB.app.jmLogSwitchSubTab('entries')" tabindex="-1"></button>
+        <button type="button" class="jm-page-dot" id="jm-log-dot-categories" onclick="window.OBB.app.jmLogSwitchSubTab('categories')" tabindex="-1"></button>
+      </div>
+
+      <!-- 记账页右下双悬浮钮：40px 搜索圆钮 + 56px 墨绿「+」记一笔 -->
+      <div class="jm-ledger-fabs" aria-label="记账快捷操作">
+        <button type="button" class="jm-search-fab" id="btn-jm-log-search" onclick="window.OBB.app.jmLogToggleSearch()" title="搜索流水" aria-label="搜索流水">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        </button>
+        <button type="button" class="jm-plus-fab" id="btn-jm-log-add" onclick="window.OBB.manual.open('expense')" title="手工记一笔" aria-label="手工记一笔">+</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: 发票 (单根提升 #obb-invoicing：项目 | 发票 | 客户) -->
+    <section class="workbench-tab-panel" id="pane-invoices">
+      <header class="ui-page-head"><h1 class="ui-page-title">单据</h1>
+      <div class="ui-seg ui-doc-switch" role="tablist" aria-label="单据类型">
+        <button type="button" role="tab" aria-selected="true" onclick="window.OBB.app.switchTab('invoices')">发票</button>
+        <button type="button" role="tab" aria-selected="false" onclick="window.OBB.app.switchTab('payroll')">工资</button>
+      </div></header>
+      <div id="obb-invoicing"><div class="ui-skel-list" aria-hidden="true"><div class="ui-skeleton ui-skel-hero"></div><div class="ui-skeleton ui-skel-row"></div><div class="ui-skeleton ui-skel-row"></div><div class="ui-skeleton ui-skel-row"></div></div></div>
+    </section>
+
+    <!-- TAB 4: 工资 (单根提升 #obb-payroll：员工 | 工资 | T4/W-2) -->
+    <section class="workbench-tab-panel" id="pane-payroll">
+      <header class="ui-page-head"><h1 class="ui-page-title">单据</h1>
+      <div class="ui-seg ui-doc-switch" role="tablist" aria-label="单据类型">
+        <button type="button" role="tab" aria-selected="false" onclick="window.OBB.app.switchTab('invoices')">发票</button>
+        <button type="button" role="tab" aria-selected="true" onclick="window.OBB.app.switchTab('payroll')">工资</button>
+      </div></header>
+      <div id="obb-payroll"><div class="ui-skel-list" aria-hidden="true"><div class="ui-skeleton ui-skel-hero"></div><div class="ui-skeleton ui-skel-row"></div><div class="ui-skeleton ui-skel-row"></div><div class="ui-skeleton ui-skel-row"></div></div></div>
+    </section>
+
+    <!-- TAB 5: 报税 (复原 JoshMoney TaxTabView) -->
+    <section class="workbench-tab-panel" id="pane-tax">
+      <div id="obb-tax-root"><div class="ui-skel-list" aria-hidden="true"><div class="ui-skeleton ui-skel-hero"></div><div class="ui-skeleton ui-skel-row"></div><div class="ui-skeleton ui-skel-row"></div><div class="ui-skeleton ui-skel-row"></div></div></div>
+    </section>
+
+    <!-- 侧滑抽屉「工具箱与模块管理」兼容面板 (switchTab('toolbox') 直达) -->
+    <section class="workbench-tab-panel" id="pane-toolbox">
+      <div class="tb-mobile-nav">
+        <button type="button" class="m-nav-back" onclick="window.OBB.app.goBackMainTab()" aria-label="返回"><svg class="ui-chev-l" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>返回</span></button>
+        <span class="m-nav-title">扩展模块与票据</span>
+        <button type="button" class="jm-home-icon-btn" onclick="window.OBB.app.openSettings()" aria-label="设置">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="15" cy="7" r="2.5" fill="var(--bg-surface)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="17" r="2.5" fill="var(--bg-surface)"/></svg>
+        </button>
+      </div>
+      <div class="muse-seg-capsule" role="tablist" aria-label="工具分类">
+        <button class="muse-seg-btn active" data-lib-seg="modules" onclick="window.OBB.app.setLibrarySegment('modules')">功能模块</button>
+        <button class="muse-seg-btn" data-lib-seg="files" onclick="window.OBB.app.setLibrarySegment('files')">票据与文件</button>
+      </div>
+
+      <div class="tb-wrap" id="wb-library-modules">
+        <div class="tb-head">
+          <h2 class="tb-title">工具箱</h2>
+          <p class="tb-lead">要什么加什么，收起不影响已记的账。</p>
+        </div>
+
+        <div class="tb-section-title" id="wb-custom-wheels-title" hidden>我定制的小工具</div>
+        <div class="tb-list" id="wb-custom-wheels"></div>
+
+        <div class="tb-section-title tb-section-row"><span>我在用的</span><button type="button" class="btn btn-ghost btn-sm tb-edit-toggle" onclick="this.closest('.tb-wrap').classList.toggle('tb-editing'); this.textContent = this.closest('.tb-wrap').classList.contains('tb-editing') ? '完成' : '整理'">整理</button></div>
+        <div class="tb-list" id="wb-active-capsules"></div>
+
+        <div class="tb-section-title" id="wb-shelf-title">可以加的</div>
+        <div class="tb-list" id="wb-shelf-capsules"></div>
+
+        <div class="tb-section-title">销售税</div>
+        <div class="tb-card tb-tax" id="wb-tax-card"></div>
+
+        <div class="tb-section-title">按我的生意定制新台账</div>
+        <div class="tb-card" style="display:block;" id="wb-evolve-card"></div>
+      </div>
+
+      <div id="wb-library-files" hidden></div>
+    </section>
+
+  </main>
+
+  <!-- Muse Bottom Pill Composer (Visible on 首页 AI 同事) -->
+  <div class="bottom-command-bar" id="wb-bottom-bar">
+    <div class="cmd-palette" id="wb-cmd-palette" role="listbox" aria-label="快捷查账指令" hidden></div>
+
+    <div class="stt-confirmation-strip" id="wb-stt-strip">
+      <div class="stt-strip-main">
+        <span class="pill pill-brand" id="stt-mode-pill">本机语音</span>
+        <button type="button" class="btn btn-secondary btn-xs stt-lang-btn" id="stt-lang-btn" onclick="window.OBB.app.toggleSttLang()" title="切换语音识别语言（自动 / 中文 / EN）">自动</button>
+        <span id="stt-voice-text" class="stt-voice-text">...</span>
+        <span class="stt-confirmed-amount" id="stt-detected-num">$0.00</span>
+      </div>
+      <div class="stt-strip-actions">
+        <button type="button" class="btn btn-secondary btn-xs" id="btn-stt-whisper" onclick="window.OBB.app.startCloudWhisperSTT()" title="精准识别中英混杂店名">精准听写</button>
+        <button type="button" class="btn btn-secondary btn-xs" id="btn-stt-cancel" onclick="window.OBB.app.dismissSTT()">取消</button>
+        <button type="button" class="btn btn-approve btn-xs" id="btn-stt-confirm" onclick="window.OBB.app.confirmSTTAndSend()">发送</button>
+      </div>
+    </div>
+
+    <div class="receipt-bar" id="wb-receipt-bar" hidden></div>
+
+    <div class="muse-plus-tray" id="wb-plus-tray" hidden>
+      <div class="muse-plus-actions">
+        <button class="muse-plus-tile" onclick="window.OBB.app.closeMusePlusTray(); window.OBB.app.captureReceipt()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>拍小票</span>
+        </button>
+        <button class="muse-plus-tile" onclick="window.OBB.app.closeMusePlusTray(); window.OBB.manual.open('expense')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+          <span>记一笔</span>
+        </button>
+        <button class="muse-plus-tile" data-cap="mod-invoicing" id="plus-tile-inv" hidden onclick="window.OBB.app.closeMusePlusTray(); window.OBB.app.openInvoicesWorkspace('list')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="13" y2="15"/></svg>
+          <span>发票</span>
+        </button>
+        <button class="muse-plus-tile" data-cap="mod-contracts" id="plus-tile-ctr" hidden onclick="window.OBB.app.closeMusePlusTray(); window.OBB.app.openContractsWorkspace('list')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+          <span>合同报价</span>
+        </button>
+        <button class="muse-plus-tile" data-cap="mod-payroll" id="plus-tile-pay" hidden onclick="window.OBB.app.closeMusePlusTray(); window.OBB.app.openPayrollModal('pay_run')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          <span>发工资</span>
+        </button>
+        <button class="muse-plus-tile" onclick="window.OBB.app.closeMusePlusTray(); window.OBB.app.toggleCmdPalette()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span>/ 快捷指令</span>
+        </button>
+      </div>
+      <div class="chips-suggestions-row" id="wb-suggestions"></div>
+    </div>
+
+    <div class="muse-composer-pill" id="muse-composer-pill">
+      <button class="muse-composer-btn" onclick="window.OBB.app.toggleMusePlusTray()" title="添加小票、手工记账或快捷提问" aria-label="添加附件或快捷功能">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.13C12.48 3.13 12.88 3.52 12.88 4V11.12H20C20.48 11.12 20.87 11.51 20.88 12C20.88 12.48 20.48 12.87 20 12.87H12.88V20C12.88 20.48 12.48 20.88 12 20.88C11.52 20.87 11.13 20.48 11.13 20V12.87H4C3.52 12.87 3.13 12.48 3.13 12C3.13 11.51 3.52 11.12 4 11.12H11.13V4C11.13 3.52 11.52 3.13 12 3.13Z"/></svg>
+      </button>
+
+      <textarea class="command-input-field" id="wb-command-input" rows="1" enterkeyhint="send" placeholder="消息"></textarea>
+
+      <button class="muse-composer-btn muse-mic-btn" onclick="window.OBB.app.triggerNativeSTT()" title="语音输入" aria-label="语音输入">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 9.13C19.98 9.13 20.38 9.52 20.38 10V10.5C20.38 14.83 17.09 18.39 12.88 18.83V21.13H15.5C15.98 21.13 16.38 21.52 16.38 22C16.38 22.48 15.98 22.88 15.5 22.88H8.5C8.02 22.88 7.63 22.48 7.63 22C7.63 21.52 8.02 21.13 8.5 21.13H11.13V18.83C6.91 18.39 3.63 14.83 3.63 10.5V10C3.63 9.52 4.02 9.13 4.5 9.13C4.98 9.13 5.38 9.52 5.38 10V10.5C5.38 14.16 8.34 17.13 12 17.13C15.66 17.13 18.63 14.16 18.63 10.5V10C18.63 9.52 19.02 9.13 19.5 9.13Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M12 0.63C14.42 0.63 16.38 2.58 16.38 5V10.5C16.38 12.92 14.42 14.88 12 14.88C9.58 14.88 7.63 12.92 7.63 10.5V5C7.63 2.58 9.58 0.63 12 0.63ZM12 2.38C10.55 2.38 9.38 3.55 9.38 5V10.5C9.38 11.95 10.55 13.13 12 13.13C13.45 13.13 14.63 11.95 14.63 10.5V5C14.63 3.55 13.45 2.38 12 2.38Z"/></svg>
+      </button>
+
+      <button class="muse-send-circle" onclick="window.OBB.app.submitCommand(document.getElementById('wb-command-input').value)" title="发消息" aria-label="发消息">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.29 2.13C11.73 1.77 12.38 1.79 12.79 2.2L20.29 9.7C20.73 10.14 20.73 10.86 20.29 11.3C19.86 11.73 19.14 11.74 18.7 11.3L13.12 5.72V21C13.12 21.62 12.62 22.13 12 22.13C11.38 22.12 10.87 21.62 10.87 21V5.72L5.29 11.3C4.86 11.73 4.14 11.74 3.7 11.3C3.26 10.86 3.26 10.14 3.7 9.7L11.2 2.2L11.29 2.13Z"/></svg>
+      </button>
+
+      <button class="muse-stop-circle" onclick="window.OBB.app.stopBibiWorking()" title="停止当前回复" aria-label="停止当前回复">
+        <span class="muse-stop-square" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Cross-Page Persistent Single-Thumb Breathe Dock (visible on non-home tabs) -->
+  <div id="obb-breathe-dock" class="obb-breathe-dock" hidden aria-label="Bibi 跨页单指助手"></div>
+
+  <!-- Dynamic 3-5 Tab Bottom Navigation (此刻 / 记账 / 发票* / 工资* / 报税；总览由顶部心安状态带 1 秒直达) -->
+  <nav class="mobile-bottom-nav" aria-label="底部空间切换">
+    <!-- Tab 1: 此刻 (home) -->
+    <button class="mobile-nav-item active" id="nav-tab-home" data-tab="home" title="今天" aria-label="今天">
+      <span class="nav-icon-filled"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12,1.375C18.363,1.375 23.875,5.729 23.875,11.5C23.875,17.271 18.363,21.625 12,21.625C10.191,21.625 8.472,21.279 6.931,20.658C5.638,21.584 4.026,22.205 2.07,22.472C1.591,22.537 1.123,22.289 0.909,21.855C0.695,21.422 0.783,20.899 1.126,20.559C1.744,19.945 2.124,19.1 2.124,18.164C2.124,17.6 1.984,17.068 1.741,16.602C0.723,15.115 0.125,13.373 0.125,11.5C0.125,5.729 5.637,1.375 12,1.375Z"/></svg></span>
+      <span class="nav-icon-outline"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12,1.375C18.363,1.375 23.875,5.729 23.875,11.5C23.875,17.271 18.363,21.625 12,21.625C10.191,21.625 8.472,21.279 6.931,20.658C5.638,21.584 4.026,22.205 2.07,22.472C1.591,22.537 1.123,22.289 0.909,21.855C0.695,21.422 0.783,20.899 1.126,20.559C1.744,19.945 2.124,19.1 2.124,18.164C2.124,17.6 1.984,17.068 1.741,16.602C0.723,15.115 0.125,13.373 0.125,11.5C0.125,5.729 5.637,1.375 12,1.375ZM12,3.625C6.489,3.625 2.375,7.33 2.375,11.5C2.375,12.815 2.773,14.062 3.489,15.168L3.637,15.388L3.705,15.499C4.131,16.293 4.374,17.203 4.374,18.164C4.374,18.667 4.307,19.154 4.183,19.617C4.914,19.317 5.527,18.939 6.039,18.504L6.171,18.408C6.491,18.208 6.895,18.179 7.244,18.342C8.643,18.996 10.264,19.375 12,19.375C17.511,19.375 21.625,15.67 21.625,11.5C21.625,7.33 17.511,3.625 12,3.625Z"/></svg></span>
+      <span class="nav-label">今天</span>
+      <span class="muse-nav-dot is-zero" id="muse-goals-dot">0</span>
+    </button>
+
+    <!-- Tab 2: 记账 (ledger) -->
+    <button class="mobile-nav-item" id="nav-tab-ledger" data-tab="ledger" title="账本" aria-label="账本">
+      <span class="nav-icon-filled"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 5A2.5 2.5 0 0 0 2 7.5v10A2.5 2.5 0 0 0 4.5 20h14a2.5 2.5 0 0 0 2.5-2.5v-1.25h-4.25a2.25 2.25 0 0 1 0-4.5H21V10.5A2.5 2.5 0 0 0 18.5 8H5.25a.75.75 0 0 1 0-1.5H18.5V6A1 1 0 0 0 17.5 5h-13Z"/><circle cx="16.75" cy="14" r="1.15"/></svg></span>
+      <span class="nav-icon-outline"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a2 2 0 0 1 2 2v1"/><rect x="3" y="8" width="18" height="11.5" rx="2.5"/><circle cx="16.5" cy="13.75" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+      <span class="nav-label">账本</span>
+    </button>
+
+    <!-- 中间：交给 Bibi（拍 / 说 / 转发 / 问 / 手动记） -->
+    <button class="mobile-nav-item nav-assist" id="nav-tab-assist" type="button" title="交给 Bibi" aria-label="交给 Bibi：轻点选择拍、说、转发，长按直接语音" aria-haspopup="dialog">
+      <span class="nav-assist-orb"><img id="nav-assist-img" src="./assets/muse/skin-d-thumb.png" alt="" width="40" height="40"></span>
+      <span class="nav-label">交给 Bibi</span>
+    </button>
+
+    <!-- Tab 4: 单据（发票 + 工资，页内分段切换） -->
+    <button class="mobile-nav-item" id="nav-tab-invoices" data-tab="invoices" title="单据" aria-label="单据（发票与工资）">
+      <span class="nav-icon-filled"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 2a2 2 0 0 0-2 2v17.5l2.67-1.6 2.66 1.6 2.67-1.6 2.67 1.6 2.66-1.6L20 21.5V4a2 2 0 0 0-2-2H6zm3 5a1 1 0 0 0 0 2h6a1 1 0 1 0 0-2H9zm0 4a1 1 0 0 0 0 2h6a1 1 0 1 0 0-2H9zm0 4a1 1 0 0 0 0 2h4a1 1 0 1 0 0-2H9z"/></svg></span>
+      <span class="nav-icon-outline"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14a1 1 0 0 1 1 1v17l-2.67-1.6-2.66 1.6-2.67-1.6-2.67 1.6-2.66-1.6L4 21V4a1 1 0 0 1 1-1z"/><line x1="8.5" y1="8" x2="15.5" y2="8"/><line x1="8.5" y1="12" x2="15.5" y2="12"/><line x1="8.5" y1="16" x2="12.5" y2="16"/></svg></span>
+      <span class="nav-label">单据</span>
+    </button>
+
+    <!-- Tab 6: 报税 (tax) -->
+    <button class="mobile-nav-item" id="nav-tab-tax" data-tab="tax" title="报税" aria-label="报税">
+      <span class="nav-icon-filled"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 2a2.5 2.5 0 0 0-2.5 2.5v15A2.5 2.5 0 0 0 6 22h12a2.5 2.5 0 0 0 2.5-2.5v-15A2.5 2.5 0 0 0 18 2H6Zm1.5 3.5a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-9ZM8 12.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm4 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm4 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm-8 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm4 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm4 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg></span>
+      <span class="nav-icon-outline"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><rect x="7.5" y="5.5" width="9" height="3.5" rx="0.8"/><circle cx="8.5" cy="13" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="13" r="0.9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13" r="0.9" fill="currentColor" stroke="none"/><circle cx="8.5" cy="17" r="0.9" fill="currentColor" stroke="none"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg></span>
+      <span class="nav-label">报税</span>
+    </button>
+  </nav>
+
+  <!-- Muse Left Slide-Over Side Panel -->
+  <div class="muse-drawer-backdrop" id="muse-drawer-overlay" onclick="if(event.target===this) window.OBB.app.closeMuseDrawer()">
+    <aside class="muse-drawer-panel" aria-label="Bibi 侧边面板">
+      <div class="muse-drawer-brand" id="muse-drawer-brand"><img id="muse-drawer-brand-avatar" src="./assets/muse/skin-d-thumb.png" alt="" width="28" height="28"><span id="muse-drawer-brand-name">Bibi</span></div>
+      <div class="muse-drawer-scroll">
+        <div class="muse-drawer-section-label">我的账本</div>
+        <div id="muse-drawer-nav"></div>
+        <button class="muse-drawer-create-btn" onclick="window.OBB.app.closeMuseDrawer(); window.OBB.app.newBook()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18,3H6C4.35,3 3,4.35 3,6v12c0,1.65 1.35,3 3,3h12c1.65,0 3,-1.35 3,-3V6c0,-1.65 -1.35,-3 -3,-3m1,15c0,0.55 -0.45,1 -1,1H6c-0.55,0 -1,-0.45 -1,-1V6c0,-0.55 0.45,-1 1,-1h12c0.55,0 1,0.45 1,1z"/><path d="M16,11h-3V8c0,-0.55 -0.45,-1 -1,-1s-1,0.45 -1,1v3H8c-0.55,0 -1,0.45 -1,1s0.45,1 1,1h3v3c0,0.55 0.45,1 1,1s1,-0.45 1,-1v-3h3c0.55,0 1,-0.45 1,-1s-0.45,-1 -1,-1"/></svg>
+          <span>新建一本账</span>
+        </button>
+        <div class="muse-drawer-book-desc" id="muse-drawer-book-summary" hidden></div>
+
+        <div class="muse-drawer-divider"></div>
+
+        <div id="muse-drawer-launcher"></div>
+      </div>
+
+      <div class="muse-drawer-bottom">
+        <button class="muse-drawer-round-btn" onclick="window.OBB.app.closeMuseDrawer(); window.OBB.app.openSettings()" title="设置" aria-label="设置">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 7.63C14.42 7.63 16.38 9.58 16.38 12C16.38 14.42 14.42 16.37 12 16.38C9.58 16.38 7.63 14.42 7.63 12C7.63 9.58 9.58 7.63 12 7.63ZM12 9.38C10.55 9.38 9.38 10.55 9.38 12C9.38 13.45 10.55 14.63 12 14.63C13.45 14.62 14.63 13.45 14.63 12C14.63 10.55 13.45 9.38 12 9.38Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M13.12 0.63C13.74 0.63 14.28 1.03 14.44 1.62L15.03 3.66C15.28 3.75 15.52 3.85 15.76 3.96L17.61 2.93C18.18 2.66 18.82 2.76 19.25 3.16L20.84 4.75C21.27 5.18 21.37 5.85 21.07 6.39L20.04 8.24C20.15 8.48 20.25 8.72 20.34 8.97L22.38 9.56C22.97 9.72 23.37 10.26 23.38 10.88V13.12C23.37 13.74 22.97 14.28 22.38 14.44L20.34 15.03C20.25 15.28 20.15 15.52 20.04 15.76L21.07 17.61C21.36 18.14 21.27 18.81 20.84 19.25L19.25 20.84C18.82 21.27 18.15 21.37 17.61 21.07L15.76 20.04C15.52 20.15 15.28 20.25 15.03 20.34L14.44 22.38C14.28 22.97 13.74 23.37 13.12 23.38H10.88C10.26 23.37 9.72 22.97 9.56 22.38L8.97 20.34C8.72 20.25 8.48 20.15 8.24 20.04L6.39 21.07C5.86 21.36 5.19 21.27 4.75 20.84L3.16 19.25C2.73 18.82 2.63 18.15 2.93 17.61L3.96 15.76C3.85 15.52 3.75 15.28 3.66 15.03L1.62 14.44C1.03 14.28 0.63 13.74 0.63 13.12V10.88C0.68 10.2 1.07 9.71 1.62 9.55L3.66 8.97C3.75 8.72 3.85 8.48 3.96 8.24L2.93 6.39C2.63 5.85 2.73 5.18 3.16 4.75L4.75 3.16C5.16 2.76 5.77 2.65 6.29 2.88L8.24 3.96C8.48 3.85 8.72 3.75 8.97 3.66L9.56 1.62C9.79 0.98 10.3 0.63 10.88 0.63H13.12ZM10.4 5.04L9.94 5.18C9.48 5.32 9.05 5.5 8.63 5.72L8.21 5.95L5.79 4.6L4.6 5.79L5.95 8.21L5.72 8.63C5.5 9.05 5.32 9.48 5.18 9.94L5.04 10.4L2.38 11.16V12.84L5.04 13.6L5.18 14.06C5.31 14.52 5.5 14.95 5.72 15.37L5.95 15.79L4.6 18.21L5.79 19.4L8.21 18.05L8.63 18.28C9.04 18.5 9.48 18.69 9.94 18.82L10.4 18.96L11.16 21.63H12.84L13.6 18.96L14.06 18.82C14.52 18.68 14.96 18.5 15.37 18.28L15.79 18.05L18.21 19.4L19.4 18.21L18.05 15.79L18.28 15.37C18.5 14.95 18.68 14.52 18.82 14.06L18.96 13.6L21.63 12.84V11.16L18.96 10.4L18.82 9.94C18.68 9.48 18.5 9.05 18.28 8.63L18.05 8.21L19.4 5.79L18.21 4.6L15.79 5.95L15.36 5.72C14.95 5.5 14.51 5.32 14.06 5.18L13.6 5.04L12.84 2.38H11.16L10.4 5.04Z"/></svg>
+        </button>
+
+        <button class="muse-drawer-search-btn" onclick="window.OBB.app.museDrawerSearch()" aria-label="搜索指令">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:var(--text-primary);" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10,0.88C15.04,0.88 19.13,4.96 19.13,10C19.13,12.11 18.4,14.06 17.2,15.61L21.8,20.2C22.24,20.64 22.24,21.36 21.8,21.8C21.36,22.24 20.64,22.24 20.2,21.8L15.61,17.2C14.06,18.4 12.11,19.13 10,19.13C4.96,19.13 0.88,15.04 0.88,10C0.88,4.96 4.96,0.88 10,0.88ZM10,3.13C6.2,3.13 3.13,6.2 3.13,10C3.13,13.8 6.2,16.88 10,16.88C13.8,16.88 16.88,13.8 16.88,10C16.88,6.2 13.8,3.13 10,3.13Z"/></svg>
+          <span>搜索</span>
+        </button>
+
+        <button class="muse-drawer-round-btn" onclick="window.OBB.app.closeMuseDrawer(); window.OBB.manual.open('expense')" title="手工记一笔" aria-label="手工记一笔">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.86 3.37H8.9C7.77 3.37 6.97 3.38 6.34 3.43C5.73 3.48 5.36 3.57 5.08 3.72C4.49 4.02 4.02 4.49 3.72 5.08C3.57 5.36 3.48 5.73 3.43 6.34C3.38 6.97 3.38 7.77 3.38 8.9V15.1C3.38 16.23 3.38 17.03 3.43 17.66C3.48 18.27 3.57 18.64 3.72 18.92C4.02 19.51 4.49 19.98 5.08 20.28C5.36 20.43 5.73 20.52 6.34 20.57C6.97 20.62 7.77 20.62 8.9 20.62H15.1C16.23 20.62 17.03 20.62 17.66 20.57C18.27 20.52 18.64 20.43 18.92 20.28C19.51 19.98 19.98 19.51 20.28 18.92C20.43 18.64 20.52 18.27 20.57 17.66C20.62 17.03 20.63 16.23 20.63 15.1V11.14L22.38 9.39V15.1C22.38 16.2 22.38 17.09 22.32 17.8C22.26 18.52 22.13 19.14 21.84 19.71C21.38 20.63 20.63 21.38 19.71 21.84C19.14 22.13 18.52 22.26 17.8 22.32C17.09 22.38 16.21 22.37 15.1 22.37H8.9C7.79 22.37 6.91 22.38 6.2 22.32C5.48 22.26 4.86 22.13 4.29 21.84C3.37 21.38 2.62 20.63 2.16 19.71C1.87 19.14 1.74 18.52 1.68 17.8C1.62 17.09 1.63 16.2 1.63 15.1V8.9C1.63 7.79 1.62 6.91 1.68 6.2C1.74 5.48 1.87 4.86 2.16 4.29C2.62 3.37 3.37 2.62 4.29 2.16C4.86 1.86 5.48 1.74 6.2 1.68C6.91 1.62 7.79 1.62 8.9 1.62H14.61L12.86 3.37Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M17.99 1.96C19.11 0.84 20.92 0.84 22.04 1.96C23.16 3.08 23.16 4.89 22.04 6.01L13.28 14.77C13.02 15.03 12.71 15.24 12.37 15.39L8.98 16.82C7.84 17.3 6.69 16.16 7.18 15.02L8.61 11.63C8.76 11.29 8.97 10.98 9.23 10.72L17.99 1.96ZM10.46 11.96C10.36 12.06 10.28 12.18 10.22 12.32L9.15 14.85L11.68 13.77C11.82 13.72 11.94 13.64 12.04 13.53L18.83 6.74C18.38 6.15 17.85 5.62 17.26 5.16L10.46 11.96ZM20.8 3.2C20.37 2.76 19.66 2.76 19.23 3.2L18.5 3.92C19.08 4.38 19.61 4.91 20.08 5.49L20.8 4.77C21.24 4.34 21.24 3.63 20.8 3.2Z"/></svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Bibi Companion Profile Sheet -->
+  <div class="muse-profile-sheet" id="muse-profile-overlay" role="dialog" aria-modal="true" aria-label="Bibi 主页">
+    <div class="muse-profile-inner">
+      <div class="muse-profile-top">
+        <button class="muse-circle-btn" onclick="window.OBB.app.closeMuseProfile()" aria-label="关闭">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5,4.31C5.03,3.84 4.27,3.84 3.8,4.31C3.33,4.78 3.33,5.54 3.8,6.01L9.79,12L3.8,17.99C3.33,18.46 3.33,19.22 3.8,19.69C4.27,20.16 5.03,20.16 5.5,19.69L11.49,13.7L17.49,19.69C17.96,20.16 18.72,20.16 19.19,19.69C19.66,19.22 19.66,18.46 19.19,17.99L13.2,12L19.19,6.01C19.66,5.54 19.66,4.78 19.19,4.31C18.72,3.84 17.96,3.84 17.49,4.31L11.49,10.3L5.5,4.31Z"/></svg>
+        </button>
+        <button class="muse-circle-btn" onclick="window.OBB.app.exportLedger()" title="导出账本备份" aria-label="导出账本备份">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 9.87H7.8C6.95 9.87 6.36 9.88 5.9 9.91C5.45 9.95 5.21 10.02 5.04 10.11C4.64 10.31 4.31 10.63 4.11 11.03C4.02 11.21 3.95 11.45 3.91 11.9C3.88 12.36 3.88 12.94 3.88 13.8V18.2C3.88 19.05 3.88 19.64 3.91 20.1C3.95 20.54 4.02 20.79 4.11 20.96C4.31 21.36 4.64 21.69 5.04 21.89C5.21 21.98 5.45 22.05 5.9 22.09C6.36 22.12 6.95 22.12 7.8 22.12H16.2C17.05 22.12 17.64 22.12 18.1 22.09C18.55 22.05 18.79 21.98 18.96 21.89C19.36 21.69 19.69 21.36 19.89 20.96C19.98 20.79 20.05 20.54 20.09 20.1C20.12 19.64 20.13 19.05 20.13 18.2V13.8C20.13 12.94 20.12 12.36 20.09 11.9C20.05 11.45 19.98 11.21 19.89 11.03C19.69 10.63 19.36 10.31 18.96 10.11C18.79 10.02 18.55 9.95 18.1 9.91C17.64 9.88 17.05 9.87 16.2 9.87H15.5V8.12H16.2C17.03 8.12 17.7 8.12 18.24 8.17C18.8 8.21 19.29 8.31 19.76 8.55C20.49 8.92 21.08 9.51 21.45 10.24C21.69 10.71 21.79 11.2 21.83 11.76C21.88 12.3 21.88 12.97 21.88 13.8V18.2C21.88 19.02 21.88 19.7 21.83 20.24C21.79 20.79 21.69 21.29 21.45 21.76C21.08 22.49 20.49 23.08 19.76 23.45C19.29 23.69 18.8 23.79 18.24 23.83C17.7 23.87 17.03 23.87 16.2 23.87H7.8C6.97 23.87 6.3 23.87 5.76 23.83C5.2 23.79 4.71 23.69 4.24 23.45C3.51 23.08 2.92 22.49 2.55 21.76C2.31 21.29 2.21 20.79 2.17 20.24C2.12 19.7 2.13 19.02 2.13 18.2V13.8C2.13 12.97 2.12 12.3 2.17 11.76C2.21 11.2 2.31 10.71 2.55 10.24C2.92 9.51 3.51 8.92 4.24 8.55C4.71 8.31 5.2 8.21 5.76 8.17C6.3 8.12 6.97 8.12 7.8 8.12H8.5V9.87Z"/><path d="M11.38 0.38C11.72 0.04 12.28 0.04 12.62 0.38L16.62 4.38C16.96 4.72 16.96 5.28 16.62 5.62C16.28 5.96 15.72 5.96 15.38 5.62L12.88 3.11V16C12.88 16.48 12.48 16.87 12 16.87C11.52 16.87 11.13 16.48 11.13 16V3.11L8.62 5.62C8.28 5.96 7.72 5.96 7.38 5.62C7.04 5.28 7.04 4.72 7.38 4.38L11.38 0.38Z"/></svg>
+        </button>
+      </div>
+
+      <div class="muse-profile-hero">
+        <div class="muse-profile-avatar-wrap">
+          <img src="./assets/muse/skin-d-idle.webp" alt="Bibi" width="96" height="96">
+          <button class="muse-profile-edit-btn" onclick="window.OBB.app.closeMuseProfile(); window.OBB.app.museDrawerNav('colleague'); window.OBB.app.startMeet()" title="定制称呼与行业" aria-label="定制称呼与行业">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+          </button>
+        </div>
+        <div class="muse-profile-title" id="muse-profile-name">Bibi</div>
+        <div class="muse-profile-online" id="muse-profile-status">在线</div>
+      </div>
+
+      <div class="muse-profile-tabs" role="tablist" aria-label="Bibi 资料栏">
+        <button class="muse-profile-tab active" data-muse-ptab="activity" onclick="window.OBB.app.setMuseProfileTab('activity')" title="近期动态" aria-label="近期动态">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><line x1="8" y1="7" x2="19" y2="7"/><line x1="8" y1="12" x2="19" y2="12"/><line x1="8" y1="17" x2="19" y2="17"/><circle cx="4.5" cy="7" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="17" r="1" fill="currentColor"/></svg>
+        </button>
+        <button class="muse-profile-tab" data-muse-ptab="security" onclick="window.OBB.app.setMuseProfileTab('security')" title="隐私与安全锁" aria-label="隐私与安全锁">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </button>
+        <button class="muse-profile-tab" data-muse-ptab="cloud" onclick="window.OBB.app.setMuseProfileTab('cloud')" title="账号与外部连接" aria-label="账号与外部连接">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2.2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>
+        </button>
+        <button class="muse-profile-tab" data-muse-ptab="persona" onclick="window.OBB.app.setMuseProfileTab('persona')" title="行业画像与主题" aria-label="行业画像与主题">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7.5 11a4.5 4.5 0 0 1 9 0c0 3.5-1.2 6.5-3 8.5"/><path d="M12 11v4c0 2-.8 4-2 5.5"/><path d="M4.5 10a7.5 7.5 0 0 1 15 0c0 2.5-.5 5-1.5 7"/></svg>
+        </button>
+        <button class="muse-profile-tab" data-muse-ptab="cpa" onclick="window.OBB.app.setMuseProfileTab('cpa')" title="会计师交接包" aria-label="会计师交接包">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><polyline points="3.5 6.5 12 13 20.5 6.5"/></svg>
+        </button>
+      </div>
+
+      <div id="muse-profile-body"></div>
+    </div>
+  </div>
+
+  <!-- 1-Second Popover Modal for Instant Amount & Category Correction -->
+  <div class="modal-overlay" id="edit-popover-overlay">
+    <div class="modal-window">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-weight:700; font-size:var(--fs-lg);" id="popover-title">改一下再确认</span>
+        <button class="icon-btn" onclick="window.OBB.app.closeEditPopover()" style="width:32px; height:32px;">✕</button>
+      </div>
+
+      <div>
+        <label style="font-size:var(--fs-xs); font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">金额（支持算式如 1446+150）：</label>
+        <input type="text" inputmode="decimal" id="popover-input-amount" class="keypad-display" style="width:100%; font-size:var(--fs-2xl); padding:var(--space-2) var(--space-3); margin:0;" value="">
+        <div id="popover-split-preview"></div>
+      </div>
+
+      <div id="popover-kind-row" hidden style="margin-top:var(--space-2);">
+        <label for="popover-input-kind" style="font-size:var(--fs-xs); font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">收支类型：</label>
+        <select id="popover-input-kind" class="command-input-field" style="width:100%; border:1px solid var(--border-default); border-radius:var(--radius-sm); padding:var(--space-2);">
+          <option value="expense">支出</option>
+          <option value="income">收入</option>
+        </select>
+      </div>
+
+      <div id="popover-tax-row" hidden style="margin-top:var(--space-2);">
+        <label style="font-size:var(--fs-xs); font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">税率与计税方式：</label>
+        <div style="display:flex; gap:var(--space-2);">
+          <select id="popover-input-taxmode" class="command-input-field" style="flex:1; border:1px solid var(--border-default); border-radius:var(--radius-sm); padding:var(--space-2);">
+            <option value="gross">金额含税</option>
+            <option value="net">不含税（另加税）</option>
+          </select>
+          <select id="popover-input-taxrate" class="command-input-field" style="flex:1; border:1px solid var(--border-default); border-radius:var(--radius-sm); padding:var(--space-2);"></select>
+        </div>
+      </div>
+
+      <div id="popover-account-row" hidden>
+        <label for="popover-input-account" style="font-size:var(--fs-xs); font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">记成什么：</label>
+        <select id="popover-input-account" class="command-input-field" style="width:100%;"></select>
+        <div style="font-size:var(--fs-xs); color:var(--text-tertiary); margin-top:var(--space-1);" id="popover-account-hint"></div>
+      </div>
+
+      <div id="popover-payment-row" hidden>
+        <label for="popover-input-payment" style="font-size:var(--fs-xs); font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">从哪付的钱：</label>
+        <select id="popover-input-payment" class="command-input-field" style="width:100%;"></select>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:var(--space-2); margin-top:var(--space-2);">
+        <button class="btn btn-secondary btn-sm" onclick="window.OBB.app.closeEditPopover()">取消</button>
+        <button class="btn btn-primary btn-sm" onclick="window.OBB.app.saveEditPopover()">确认入账</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manifest Introspection Drawer -->
+  <div class="modal-overlay" id="wb-manifest-drawer">
+    <div class="modal-window" style="max-width:680px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-weight:700; font-size:var(--fs-lg);">系统实时能力清单 (system.manifest)</span>
+        <button class="icon-btn" onclick="window.OBB.app.closeManifestDrawer()" style="width:32px; height:32px;">✕</button>
+      </div>
+      <p style="font-size:var(--fs-xs); color:var(--text-secondary); margin:0;">
+        AI 连上底座的第一秒读取该契约，动态获取当前账本画像、已装模块注入工具与巡检探针。
+      </p>
+      <pre class="manifest-viewer-box" id="wb-manifest-drawer-output" style="max-height:360px;"></pre>
+      <div style="text-align:right;">
+        <button class="btn btn-secondary btn-sm" onclick="window.OBB.app.closeManifestDrawer()">关闭</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

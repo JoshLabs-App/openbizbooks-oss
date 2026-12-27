@@ -1,0 +1,61 @@
+/* 用途：基础组件层（列表行、卡片、分段、按钮、表单行、底部弹层、空状态、骨架屏），只用 tokens.css 令牌，新页面统一用 ui- 类。 */
+
+/* 手感底座：去掉网页式点按高亮与长按选中，给每个可点元素按压反馈，触屏不依赖悬停 */
+html { -webkit-tap-highlight-color: transparent; }
+button, [role="button"], .ui-cell, .ui-card[data-tap], .ui-seg button { -webkit-touch-callout: none; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.ui-pressable { transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out); }
+.ui-pressable:active { transform: scale(0.97); opacity: 0.86; }
+@media (prefers-reduced-motion: reduce) { .ui-pressable, .ui-sheet, .ui-skeleton { transition: none !important; animation: none !important; } }
+
+/* 页头：所有主页面同一个样子（大标题 + 右侧操作） */
+.ui-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) var(--space-4) var(--space-2); }
+.ui-page-title { margin: 0; font-size: var(--fs-3xl); font-weight: var(--fw-bold); line-height: var(--lh-tight); color: var(--text-primary); }
+.ui-page-sub { margin: var(--space-1) 0 0; font-size: var(--fs-sm); color: var(--text-tertiary); }
+
+/* 卡片 */
+.ui-card { background: var(--bg-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: var(--space-4); }
+.ui-card + .ui-card { margin-top: var(--space-3); }
+
+/* 列表行：左图标/头像、中标题+副标题、右金额或箭头；高度不低于 44 */
+.ui-list { background: var(--bg-surface); border-radius: var(--radius-lg); overflow: hidden; }
+.ui-cell { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap-min); padding: var(--space-3) var(--space-4); font-size: var(--fs-md); color: var(--text-primary); background: transparent; border: 0; width: 100%; text-align: left; font-family: inherit; }
+.ui-cell + .ui-cell { border-top: 1px solid var(--border-subtle); }
+.ui-cell:active { background: var(--bg-subtle); }
+.ui-cell-main { flex: 1; min-width: 0; }
+.ui-cell-title { font-size: var(--fs-md); font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-cell-sub { margin-top: var(--space-1); font-size: var(--fs-xs); color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-cell-end { font-size: var(--fs-md); font-variant-numeric: tabular-nums lining-nums; color: var(--text-secondary); }
+
+/* 金额：收入绿、支出红、税额蓝，叠加正负号由调用方写，颜色只走语义令牌 */
+.ui-amount { font-variant-numeric: tabular-nums lining-nums; font-weight: var(--fw-semibold); }
+.ui-amount.is-income { color: var(--income-text); }
+.ui-amount.is-expense { color: var(--expense-text); }
+.ui-amount.is-tax { color: var(--tax-text); }
+.ui-amount.is-hero { font-size: var(--fs-hero); font-weight: var(--fw-bold); line-height: var(--lh-tight); }
+
+/* 分段控件：全站唯一一种（取代语言切换、模板切换、子页签三种写法） */
+.ui-seg { display: flex; gap: var(--space-1); padding: var(--space-1); background: var(--bg-subtle); border-radius: var(--radius-md); }
+.ui-seg button { flex: 1; min-height: var(--tap-min); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-medium); transition: background var(--dur-base) var(--ease-out); }
+.ui-seg button[aria-selected="true"], .ui-seg button.is-active { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+
+/* 按钮：主 / 次 / 文字，高度 ≥ 44 */
+.ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--tap-min); padding: 0 var(--space-5); border: 0; border-radius: var(--radius-md); font: inherit; font-size: var(--fs-md); font-weight: var(--fw-semibold); background: var(--bg-subtle); color: var(--text-primary); }
+.ui-btn.is-primary { background: var(--brand-teal); color: var(--text-on-brand); }
+.ui-btn.is-text { background: transparent; color: var(--brand-teal); padding: 0 var(--space-3); }
+.ui-btn.is-block { display: flex; width: 100%; }
+.ui-btn:disabled { opacity: 0.4; }
+
+/* 表单行：标签在左、值在右，整行可点（不用原生边框输入框） */
+.ui-field { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap-min); padding: var(--space-2) var(--space-4); }
+.ui-field > label { flex: 0 0 auto; min-width: 4.5em; font-size: var(--fs-md); color: var(--text-primary); }
+.ui-field > input, .ui-field > select, .ui-field > .ui-field-value { flex: 1; min-width: 0; border: 0; background: transparent; outline: 0; text-align: right; font: inherit; font-size: var(--fs-md); color: var(--text-primary); }
+.ui-field > input::placeholder { color: var(--text-tertiary); }
+/* iOS 聚焦输入框字号低于 16px 会自动放大页面，所以输入控件一律不低于 16px */
+.ui-field > input, .ui-field > select { font-size: max(var(--fs-md), 1rem); }
+
+/* 空状态：一句话 + 一个主动作 */
+.ui-empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-10) var(--space-6); text-align: center; color: var(--text-tertiary); font-size: var(--fs-md); line-height: var(--lh-body); }
+
+/* 骨架屏 */
+.ui-skeleton { border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-surface) 50%, var(--bg-subtle) 75%); background-size: 200% 100%; animation: ui-shimmer 1.2s linear infinite; min-height: var(--space-4); }
+@keyframes ui-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }

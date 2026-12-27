@@ -1,0 +1,13 @@
+{
+  "id": "mod-recurring",
+  "name": "经常性与账单提醒",
+  "summary": "管理每月/每周/每季经常性收支模板、应付供应商账单、到期提醒及付款核销",
+  "kind": "feature",
+  "version": "0.1.0",
+  "countries": [],
+  "dependencies": [],
+  "entry": "tools.json",
+  "parts": ["schema.json", "tools.json", "probes.json", "views.json"],
+  "docTypes": ["recurring_entry", "bill", "reminder"],
+  "permissions": []
+}

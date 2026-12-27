@@ -1,0 +1,890 @@
+{
+  "_about": "2026 年加拿大税表对 CRA 在线计算器 PDOC 的逐分对照（22 条，各省各发薪频率；2026-12-23 取数，PDOC 版本 2026-12-03）。用来证明「联邦、省分别取整再相加」的口径与官方逐分一致。",
+  "source": {
+    "calculator": "CRA Payroll Deductions Online Calculator (PDOC)",
+    "url": "https://apps.cra-arc.gc.ca/ebci/rhpd/startLanguage.do",
+    "fetched": "2026-12-23"
+  },
+  "cases": [
+    {
+      "name": "Y26-AB-biweekly-2800-2026-03-12",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "AB",
+          "frequency": "biweekly",
+          "payDate": "2026-03-12",
+          "grossPay": 2800,
+          "periodsInYear": 26,
+          "remainingPeriods": 26,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 22769
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 301.04,
+        "provincialTax": 146.19,
+        "incomeTax": 447.23,
+        "cpp": 158.59,
+        "cpp2": 0,
+        "eiEmployee": 45.64,
+        "netPay": 2148.54
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-BC-biweekly-2300-2026-03-12",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "BC",
+          "frequency": "biweekly",
+          "payDate": "2026-03-12",
+          "grossPay": 2300,
+          "periodsInYear": 26,
+          "remainingPeriods": 26,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 13216
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 203.83,
+        "provincialTax": 91.24,
+        "incomeTax": 295.07,
+        "cpp": 128.84,
+        "cpp2": 0,
+        "eiEmployee": 37.49,
+        "netPay": 1838.6
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-MB-weekly-1200-2026-03-12",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "MB",
+          "frequency": "weekly",
+          "payDate": "2026-03-12",
+          "grossPay": 1200,
+          "periodsInYear": 52,
+          "remainingPeriods": 52,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 15780
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 111.6,
+        "provincialTax": 92.98,
+        "incomeTax": 204.58,
+        "cpp": 67.4,
+        "cpp2": 0,
+        "eiEmployee": 19.56,
+        "netPay": 908.46
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-NB-semimonthly-3100-2026-03-12",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "NB",
+          "frequency": "semimonthly",
+          "payDate": "2026-03-12",
+          "grossPay": 3100,
+          "periodsInYear": 24,
+          "remainingPeriods": 24,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 13664
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 339.2,
+        "provincialTax": 257.91,
+        "incomeTax": 597.11,
+        "cpp": 175.77,
+        "cpp2": 0,
+        "eiEmployee": 50.53,
+        "netPay": 2276.59
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-NL-monthly-5200-2026-03-12",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "NL",
+          "frequency": "monthly",
+          "payDate": "2026-03-12",
+          "grossPay": 5200,
+          "periodsInYear": 12,
+          "remainingPeriods": 12,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 11188
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 483.61,
+        "provincialTax": 421.34,
+        "incomeTax": 904.95,
+        "cpp": 292.05,
+        "cpp2": 0,
+        "eiEmployee": 84.76,
+        "netPay": 3918.24
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-NS-biweekly-2600-2026-03-12",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "NS",
+          "frequency": "biweekly",
+          "payDate": "2026-03-12",
+          "grossPay": 2600,
+          "periodsInYear": 26,
+          "remainingPeriods": 26,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 11932
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 261.95,
+        "provincialTax": 260.06,
+        "incomeTax": 522.01,
+        "cpp": 146.69,
+        "cpp2": 0,
+        "eiEmployee": 42.38,
+        "netPay": 1888.92
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-NT-weekly-1500-2026-03-12",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "NT",
+          "frequency": "weekly",
+          "payDate": "2026-03-12",
+          "grossPay": 1500,
+          "periodsInYear": 52,
+          "remainingPeriods": 52,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 18198
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 170.57,
+        "provincialTax": 74.33,
+        "incomeTax": 244.9,
+        "cpp": 85.25,
+        "cpp2": 0,
+        "eiEmployee": 24.45,
+        "netPay": 1145.4
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-NU-monthly-6000-2026-03-12",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "NU",
+          "frequency": "monthly",
+          "payDate": "2026-03-12",
+          "grossPay": 6000,
+          "periodsInYear": 12,
+          "remainingPeriods": 12,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 19659
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 639.19,
+        "provincialTax": 195.93,
+        "incomeTax": 835.12,
+        "cpp": 339.65,
+        "cpp2": 0,
+        "eiEmployee": 97.8,
+        "netPay": 4727.43
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-ON-biweekly-2400-2026-03-12",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "ON",
+          "frequency": "biweekly",
+          "payDate": "2026-03-12",
+          "grossPay": 2400,
+          "periodsInYear": 26,
+          "remainingPeriods": 26,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 12989
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 223.2,
+        "provincialTax": 122.74,
+        "incomeTax": 345.94,
+        "cpp": 134.79,
+        "cpp2": 0,
+        "eiEmployee": 39.12,
+        "netPay": 1880.15
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-PE-semimonthly-2900-2026-03-12",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "PE",
+          "frequency": "semimonthly",
+          "payDate": "2026-03-12",
+          "grossPay": 2900,
+          "periodsInYear": 24,
+          "remainingPeriods": 24,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 15000
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 299.99,
+        "provincialTax": 258.1,
+        "incomeTax": 558.09,
+        "cpp": 163.87,
+        "cpp2": 0,
+        "eiEmployee": 47.27,
+        "netPay": 2130.77
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-SK-weekly-1100-2026-03-12",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "SK",
+          "frequency": "weekly",
+          "payDate": "2026-03-12",
+          "grossPay": 1100,
+          "periodsInYear": 52,
+          "remainingPeriods": 52,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 20381
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 94.55,
+        "provincialTax": 66.82,
+        "incomeTax": 161.37,
+        "cpp": 61.45,
+        "cpp2": 0,
+        "eiEmployee": 17.93,
+        "netPay": 859.25
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-YT-biweekly-3000-2026-03-12",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "YT",
+          "frequency": "biweekly",
+          "payDate": "2026-03-12",
+          "grossPay": 3000,
+          "periodsInYear": 26,
+          "remainingPeriods": 26,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 16452
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 341.15,
+        "provincialTax": 153.26,
+        "incomeTax": 494.41,
+        "cpp": 170.49,
+        "cpp2": 0,
+        "eiEmployee": 48.9,
+        "netPay": 2286.2
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-BC-wk500-2026-02-05",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "BC",
+          "frequency": "weekly",
+          "payDate": "2026-02-05",
+          "grossPay": 500,
+          "periodsInYear": 52,
+          "remainingPeriods": 52,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 13216
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 16.92,
+        "provincialTax": 0,
+        "incomeTax": 16.92,
+        "cpp": 25.75,
+        "cpp2": 0,
+        "eiEmployee": 8.15,
+        "netPay": 449.18
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-BC-wk700-2026-02-05",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "BC",
+          "frequency": "weekly",
+          "payDate": "2026-02-05",
+          "grossPay": 700,
+          "periodsInYear": 52,
+          "remainingPeriods": 52,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 13216
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 42.8,
+        "provincialTax": 16.21,
+        "incomeTax": 59.01,
+        "cpp": 37.65,
+        "cpp2": 0,
+        "eiEmployee": 11.41,
+        "netPay": 591.93
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-ON-wk250-2026-02-05",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "ON",
+          "frequency": "weekly",
+          "payDate": "2026-02-05",
+          "grossPay": 250,
+          "periodsInYear": 52,
+          "remainingPeriods": 52,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 12989
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 0,
+        "provincialTax": 0,
+        "incomeTax": 0,
+        "cpp": 10.87,
+        "cpp2": 0,
+        "eiEmployee": 4.08,
+        "netPay": 235.05
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-ON-bw5000-2026-05-14",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "ON",
+          "frequency": "biweekly",
+          "payDate": "2026-05-14",
+          "grossPay": 5000,
+          "periodsInYear": 26,
+          "remainingPeriods": 26,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 12989
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 771.8,
+        "provincialTax": 427.02,
+        "incomeTax": 1198.82,
+        "cpp": 289.49,
+        "cpp2": 0,
+        "eiEmployee": 81.5,
+        "netPay": 3430.19
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-ON-mo15000-2026-08-31",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "ON",
+          "frequency": "monthly",
+          "payDate": "2026-08-31",
+          "grossPay": 15000,
+          "periodsInYear": 12,
+          "remainingPeriods": 12,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 12989
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 2744.73,
+        "provincialTax": 1680.06,
+        "incomeTax": 4424.79,
+        "cpp": 875.15,
+        "cpp2": 0,
+        "eiEmployee": 244.5,
+        "netPay": 9455.56
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-AB-mo30000-2026-09-30",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "AB",
+          "frequency": "monthly",
+          "payDate": "2026-09-30",
+          "grossPay": 30000,
+          "periodsInYear": 12,
+          "remainingPeriods": 12,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 22769
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 7369.68,
+        "provincialTax": 3256.67,
+        "incomeTax": 10626.35,
+        "cpp": 1767.65,
+        "cpp2": 0,
+        "eiEmployee": 489,
+        "netPay": 17117
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-MB-mo20000-2026-10-29",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "MB",
+          "frequency": "monthly",
+          "payDate": "2026-10-29",
+          "grossPay": 20000,
+          "periodsInYear": 12,
+          "remainingPeriods": 12,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 15780
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 4172.15,
+        "provincialTax": 2797.99,
+        "incomeTax": 6970.14,
+        "cpp": 1172.65,
+        "cpp2": 0,
+        "eiEmployee": 326,
+        "netPay": 11531.21
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-BC-wk3000-2026-11-12",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "BC",
+          "frequency": "weekly",
+          "payDate": "2026-11-12",
+          "grossPay": 3000,
+          "periodsInYear": 52,
+          "remainingPeriods": 52,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 13216
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 514.6,
+        "provincialTax": 241.35,
+        "incomeTax": 755.95,
+        "cpp": 174.5,
+        "cpp2": 0,
+        "eiEmployee": 48.9,
+        "netPay": 2020.65
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-ON-sm3000-2026-07-15",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "ON",
+          "frequency": "semimonthly",
+          "payDate": "2026-07-15",
+          "grossPay": 3000,
+          "periodsInYear": 24,
+          "remainingPeriods": 24,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 12989
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 319.59,
+        "provincialTax": 167.98,
+        "incomeTax": 487.57,
+        "cpp": 169.82,
+        "cpp2": 0,
+        "eiEmployee": 48.9,
+        "netPay": 2293.71
+      },
+      "source": "PDOC"
+    },
+    {
+      "name": "Y26-SK-wk1100-2026-12-31",
+      "input": {
+        "req": {
+          "country": "CA",
+          "province": "SK",
+          "frequency": "weekly",
+          "payDate": "2026-12-31",
+          "grossPay": 1100,
+          "periodsInYear": 52,
+          "remainingPeriods": 52,
+          "ytd": {
+            "cppContributions": 0,
+            "cpp2Contributions": 0,
+            "qppContributions": 0,
+            "qpp2Contributions": 0,
+            "eiPremiums": 0,
+            "qpipPremiums": 0,
+            "pensionableEarnings": 0,
+            "insurableEarnings": 0,
+            "nonPeriodicGross": 0,
+            "incomeTax": 0
+          },
+          "td1": {
+            "federalTotalClaim": 16452,
+            "provincialTotalClaim": 20381
+          }
+        }
+      },
+      "expected": {
+        "federalTax": 94.55,
+        "provincialTax": 66.82,
+        "incomeTax": 161.37,
+        "cpp": 61.45,
+        "cpp2": 0,
+        "eiEmployee": 17.93,
+        "netPay": 859.25
+      },
+      "source": "PDOC"
+    }
+  ]
+}

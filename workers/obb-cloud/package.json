@@ -1,0 +1,9 @@
+{
+  "name": "@openbizbooks/obb-cloud",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node ./test/worker-d1.check.mjs && node --test ./test/cloud.test.mjs ./test/cpa-portal.test.mjs ./test/biz-agent.test.mjs ./test/email-link.test.mjs ./test/otp-bruteforce.test.mjs ./test/owner-metrics.test.mjs ./test/sync-replay.test.mjs ./test/mcp-receipts.test.mjs ./test/intent-router.test.mjs ./test/local-first-login.test.mjs ./test/reply-lang.test.mjs ./test/backup-freshness.test.mjs ./test/oauth.test.mjs ./test/oauth-mcp.test.mjs ./test/proposal-events.test.mjs ./test/proposal-lifecycle.test.mjs ./test/backup-restore-delete.test.mjs ./test/trust-policy.test.mjs ./test/file-intake.test.mjs ./test/funnel-otp-lang.test.mjs ./test/entitlements.test.mjs ./test/cpa-collab.test.mjs ./test/mcp-resources.test.mjs ./test/materialize-bank.test.mjs ./test/invoice-delivery.test.mjs ./test/dry-run-login.test.mjs ./test/protocol-simulation.test.mjs ./test/proposal-visibility.test.mjs"
+  }
+}

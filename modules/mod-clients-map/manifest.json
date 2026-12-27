@@ -1,0 +1,13 @@
+{
+  "id": "mod-clients-map",
+  "name": "客户地图",
+  "summary": "客户地址分布地图、地理编码坐标缓存与外勤拜访记录；坐标随联系人自动跨端同步",
+  "kind": "feature",
+  "version": "0.1.0",
+  "countries": [],
+  "dependencies": [],
+  "entry": "tools.json",
+  "parts": ["schema.json", "tools.json", "probes.json", "views.json"],
+  "docTypes": ["site_visit"],
+  "permissions": []
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "name": "calculate_asset_depreciation",
+    "handler": "assets.calculate_depreciation",
+    "tier": 0,
+    "readOnlyHint": true,
+    "description": "Read-only: compute deterministic CRA CCA (Class 8 20%, Class 10 30%, Class 10.1 30% with $38,000 passenger-vehicle cap, Class 12 100%, Class 50 55%; half-year rule) or US IRS Section 179 year-1 deduction, carryforward, and estimated tax shield in exact integer cents.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["cca", "section179"],
+          "description": "Depreciation regime: 'cca' (Canada CRA) or 'section179' (US IRS). Defaults to the book's country."
+        },
+        "cost": {
+          "type": ["number", "string"],
+          "description": "Asset acquisition cost in major currency units (e.g. \"45000.00\")."
+        },
+        "cost_cents": {
+          "type": "integer",
+          "description": "Alternative to cost: exact integer cents."
+        },
+        "cca_class": {
+          "type": "string",
+          "enum": ["8", "10", "10.1", "12", "50"],
+          "default": "8",
+          "description": "CRA CCA class (for method='cca')."
+        },
+        "purchase_year": {
+          "type": "integer",
+          "description": "Acquisition tax year (defaults to current year)."
+        },
+        "years": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 5,
+          "description": "Number of years to project for CRA CCA."
+        },
+        "half_year_rule": {
+          "type": "boolean",
+          "default": true,
+          "description": "Apply CRA first-year 50% net additions rule."
+        },
+        "business_use_bps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000,
+          "default": 10000,
+          "description": "Business-use percentage in basis points (10000 = 100%). For US Section 179."
+        },
+        "business_use_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Alternative to business_use_bps (e.g. 80 for 80%)."
+        },
+        "taxable_income_cap": {
+          "type": ["number", "string"],
+          "description": "Net taxable business income before Section 179 deduction in major currency units."
+        },
+        "taxable_income_cap_cents": {
+          "type": "integer",
+          "description": "Alternative to taxable_income_cap in exact integer cents."
+        },
+        "marginal_tax_rate_bps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000,
+          "default": 2500,
+          "description": "Assumed marginal tax rate in basis points for estimated tax shield (2500 = 25%)."
+        }
+      }
+    }
+  },
+  {
+    "name": "propose_fixed_asset",
+    "handler": "assets.propose_fixed_asset",
+    "tier": 1,
+    "readOnlyHint": false,
+    "description": "Stage a fixed asset registration card inside mod-assets with kernel-computed CRA CCA or US IRS Section 179 depreciation schedule, salvage value, and optional disposal details. Never touches the general ledger until approved (and optionally issued with post_acquisition=true).",
+    "inputSchema": {
+      "type": "object",
+      "required": ["idempotency_key", "name"],
+      "properties": {
+        "idempotency_key": { "type": "string" },
+        "dry_run": { "type": "boolean", "default": false },
+        "asset_id": { "type": "string", "description": "Existing draft fixed_asset document id to update." },
+        "name": { "type": "string", "description": "Asset name, e.g. \"MacBook Pro 16\" or \"2026 Ford F-150\"." },
+        "purchase_date": { "type": "string", "format": "date", "description": "Purchase date YYYY-MM-DD (default today)." },
+        "cost": { "type": ["number", "string"], "description": "Original acquisition cost in major currency units." },
+        "cost_cents": { "type": "integer", "description": "Alternative to cost in exact integer cents." },
+        "method": { "type": "string", "enum": ["cca", "section179"] },
+        "cca_class": { "type": "string", "enum": ["8", "10", "10.1", "12", "50"], "default": "8" },
+        "half_year_rule": { "type": "boolean", "default": true },
+        "years": { "type": "integer", "minimum": 1, "maximum": 50, "default": 5 },
+        "business_use_bps": { "type": "integer", "minimum": 0, "maximum": 10000, "default": 10000 },
+        "taxable_income_cap": { "type": ["number", "string"] },
+        "salvage_value": { "type": ["number", "string"], "default": "0.00" },
+        "disposal_date": { "type": "string", "format": "date" },
+        "disposal_amount": { "type": ["number", "string"] },
+        "post_acquisition": { "type": "boolean", "default": false, "description": "If true, issuing posts Dr 1500 Fixed Assets / Cr payment_account." },
+        "asset_account": { "type": "string", "default": "1500" },
+        "payment_account": { "type": "string", "default": "1000" },
+        "memo": { "type": "string" },
+        "reasoning": { "type": "string" },
+        "source_ref": { "type": "string" }
+      }
+    }
+  }
+]

@@ -1,0 +1,50 @@
+# 临时文件与重型缓存统一外置到 /Users/joshua/Desktop/APP/TEMP/OpenBizBooks-TEMP（通过相对符号链接挂回）
+# 注意：外置软链与缓存目录严禁带尾部 "/"，确保 Git 同时忽略真实目录与符号链接
+.DS_Store
+target
+crates/obb-core/target
+dist
+build
+node_modules
+workers/obb-cloud/node_modules
+.wrangler
+.worktrees
+.cache
+coverage
+test-results
+*.log
+*.tmp
+.codex
+.env
+.env.*
+*.p8
+*.keystore
+keystore.properties
+.local-signing
+*.xcuserdata
+
+# 本机真实账本（Syncthing / 硬盘快照备份，绝不进 git）
+.local-data
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# 网页与移动端内核/热更构建产物（scripts/build-web.sh 等生成）
+apps/web/kernel
+apps/web/pack-manifest.json
+workers/obb-cloud/kernel
+workers/obb-cloud/.wrangler
+apps/ios/OpenBizBooks/Web
+apps/ios/build
+apps/ios/OpenBizBooks.xcodeproj
+apps/ios/OpenBizBooks/Info.plist
+apps/android/app/src/main/assets/web
+apps/android/.gradle
+apps/android/.kotlin
+apps/android/app/build
+apps/android/build
+apps/android/local.properties
+
+# 定时任务产物（每晚速度体检 / 巡检），不进库（D-AI友好治理）
+docs/perf/nightly
+docs/perf/runs

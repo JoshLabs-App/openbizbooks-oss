@@ -1,0 +1,65 @@
+{
+  "author": "JoshLabs",
+  "build": {
+    "appId": "com.openbizbooks.desktop",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.finance",
+      "gatekeeperAssess": false,
+      "hardenedRuntime": false,
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "artifactName": "OpenBizBooks-mac-${arch}.${ext}",
+      "identity": null
+    },
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "oneClick": false
+    },
+    "productName": "OpenBizBooks",
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://downloads.openbizbooks.com/desktop/updates/"
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "artifactName": "OpenBizBooks-win-${arch}.${ext}"
+    }
+  },
+  "description": "OpenBizBooks desktop shell (Mac/Windows): same web pack, hot updates, offline ledger, native notifications.",
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "electron-updater": "^6.3.9"
+  },
+  "license": "UNLICENSED",
+  "main": "main.cjs",
+  "name": "openbizbooks-desktop",
+  "private": true,
+  "scripts": {
+    "dist": "electron-builder --mac dmg zip --arm64 --x64 --win nsis zip --x64",
+    "dist:mac": "electron-builder --mac dmg zip --arm64 --x64",
+    "dist:win": "electron-builder --win nsis zip --x64",
+    "start": "electron ."
+  },
+  "version": "0.1.0",
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  }
+}

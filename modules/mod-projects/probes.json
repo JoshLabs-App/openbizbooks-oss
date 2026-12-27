@@ -1,0 +1,8 @@
+[
+  {
+    "id": "project_budget_overrun",
+    "severity": "warning",
+    "summary": "Project actual costs have reached or exceeded 85% of budget.",
+    "suggestedTool": "get_project_profitability"
+  }
+]

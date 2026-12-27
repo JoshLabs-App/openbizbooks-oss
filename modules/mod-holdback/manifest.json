@@ -1,0 +1,10 @@
+{
+  "id": "mod-holdback",
+  "name": "工程进度款与质保金",
+  "summary": "按施工进度开请款单，自动按比例扣留质保金（Holdback）分项挂账，逾期提醒催收尾款。",
+  "kind": "feature",
+  "version": "0.1.0",
+  "countries": ["CA", "US"],
+  "dependencies": [],
+  "parts": ["schema.json", "tools.json", "probes.json", "views.json"]
+}

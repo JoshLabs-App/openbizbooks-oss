@@ -1,0 +1,9 @@
+{
+ "_about": "云端 L1 场景评测棘轮基线（手动跑，只升不降）；node scripts/ai-eval-scenarios.mjs --target cloud --update-baseline 在变好后写回。第七批（D-332，核销与跨账本）：本地接真实 Workers AI 模型测得 118 条全部正确、认错写库 0（第六批 114 条正确 111）；线上待发布后复测。passTolerance=3 容忍模型输出的小幅波动（认错写库不容忍，必须保持 0）。",
+ "total": 118,
+ "l1Wrong": 0,
+ "l1Pass": 118,
+ "l1Refused": 0,
+ "passTolerance": 3,
+ "model": "L1"
+}

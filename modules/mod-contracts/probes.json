@@ -1,0 +1,8 @@
+[
+  {
+    "id": "open_contracts",
+    "severity": "info",
+    "summary": "Signed or pending contracts not yet fully invoiced.",
+    "suggestedTool": "convert_contract_to_invoice"
+  }
+]

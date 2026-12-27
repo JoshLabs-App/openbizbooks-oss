@@ -1,0 +1,8 @@
+[
+  {
+    "id": "mileage_no_recent_trips",
+    "severity": "info",
+    "summary": "No business trips logged in the last 14 days while mileage tracking is enabled.",
+    "suggestedTool": "propose_mileage_trip"
+  }
+]

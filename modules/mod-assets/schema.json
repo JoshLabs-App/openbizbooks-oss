@@ -1,0 +1,39 @@
+{
+  "docTypes": {
+    "fixed_asset": {
+      "fields": {
+        "name": { "type": "string", "required": true },
+        "purchaseDate": { "type": "string", "required": true },
+        "costCents": { "type": "integer", "required": true },
+        "depreciationMethod": { "type": "string", "enum": ["cca", "section179"], "required": true },
+        "ccaClass": { "type": "string", "enum": ["8", "10", "10.1", "12", "50"] },
+        "halfYearRule": { "type": "boolean" },
+        "businessUseBps": { "type": "integer" },
+        "taxableIncomeCapCents": { "type": "integer" },
+        "section179": { "type": "object" },
+        "salvageValueCents": { "type": "integer" },
+        "disposalDate": { "type": "string" },
+        "disposalAmountCents": { "type": "integer" },
+        "assetAccount": { "type": "string" },
+        "paymentAccount": { "type": "string" },
+        "postAcquisition": { "type": "boolean" },
+        "schedule": { "type": "object" },
+        "memo": { "type": "string" }
+      },
+      "stateMachine": {
+        "draft": ["issued", "void"],
+        "issued": ["void", "draft"],
+        "void": ["archived", "draft"],
+        "archived": ["draft"]
+      },
+      "lockedStatuses": ["issued", "void", "archived"]
+    }
+  },
+  "posting": {
+    "fixed_asset.issue": {
+      "debit": [{ "account": "assetAccount|1500", "amount": "cost_cents" }],
+      "credit": [{ "account": "paymentAccount|1000", "amount": "cost_cents" }]
+    },
+    "fixed_asset.revert_to_draft": { "reverse": "all_postings" }
+  }
+}

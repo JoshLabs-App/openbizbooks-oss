@@ -1,0 +1,10 @@
+[
+  {
+    "id": "overdue_progress_claims",
+    "when": "open_past_due",
+    "severity": "action_required",
+    "title": "工程进度款 / 质保金逾期未收",
+    "summary": "已签发的工程进度单已超过账期，请跟进催收",
+    "suggestedTool": "query_progress_claims"
+  }
+]

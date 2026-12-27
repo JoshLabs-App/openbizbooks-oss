@@ -1,0 +1,722 @@
+{
+ "_about": "OpenBizBooks AI intent golden eval: owner utterance → expected tool + key raw args (never computed amounts). tool=null means the assistant must ask instead of guessing. Gate: ≥95% before shipping a model/prompt change (docs/ARCHITECTURE.md 六.3).",
+ "today": "2026-11-21",
+ "count": 80,
+ "cases": [
+  {
+   "text": "Staples 打印纸 113 含税",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "113",
+     "merchant": "Staples"
+    }
+   }
+  },
+  {
+   "text": "Home Depot 买管件 226",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "226",
+     "merchant": "Home Depot"
+    }
+   }
+  },
+  {
+   "text": "Costco 办公用品 88.80",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "88.80",
+     "merchant": "Costco"
+    }
+   }
+  },
+  {
+   "text": "昨天 Esso 加油 60 块",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "60",
+     "merchant": "Esso"
+    }
+   }
+  },
+  {
+   "text": "Tim Hortons 请客户喝咖啡 12.45",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "12.45",
+     "merchant": "Tim Hortons"
+    }
+   }
+  },
+  {
+   "text": "Adobe 订阅 56.50",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "56.50",
+     "merchant": "Adobe"
+    }
+   }
+  },
+  {
+   "text": "买了 Canadian Tire 工具 349.99 不含税",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "349.99",
+     "merchant": "Canadian Tire",
+     "amount_is_gross": false
+    }
+   }
+  },
+  {
+   "text": "银行手续费 15 免税",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "15",
+     "tax_rate": 0
+    }
+   }
+  },
+  {
+   "text": "Rona 木料 1,250.00",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "1250.00",
+     "merchant": "Rona"
+    }
+   }
+  },
+  {
+   "text": "付了 Rogers 手机费 95",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "95",
+     "merchant": "Rogers"
+    }
+   }
+  },
+  {
+   "text": "spent 45.99 at Amazon",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "45.99",
+     "merchant": "Amazon"
+    }
+   }
+  },
+  {
+   "text": "Shell gas 72.10",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "72.10",
+     "merchant": "Shell"
+    }
+   }
+  },
+  {
+   "text": "Office Depot paper 23.50 plus tax",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "23.50",
+     "merchant": "Office Depot",
+     "amount_is_gross": false
+    }
+   }
+  },
+  {
+   "text": "bought lumber at Lowe's for 410",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "410",
+     "merchant": "Lowe's"
+    }
+   }
+  },
+  {
+   "text": "Uber to client 18.75",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "18.75",
+     "merchant": "Uber"
+    }
+   }
+  },
+  {
+   "text": "parking downtown 9",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "9"
+    }
+   }
+  },
+  {
+   "text": "Zoom monthly 21.46",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "21.46",
+     "merchant": "Zoom"
+    }
+   }
+  },
+  {
+   "text": "lunch with supplier at Earls 64.30",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "64.30",
+     "merchant": "Earls"
+    }
+   }
+  },
+  {
+   "text": "2026-10-03 Esso 60",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "60",
+     "merchant": "Esso",
+     "date": "2026-10-03"
+    }
+   }
+  },
+  {
+   "text": "前天 Walmart 垃圾袋 7.97",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "7.97",
+     "merchant": "Walmart"
+    }
+   }
+  },
+  {
+   "text": "收到 Acme 2260",
+   "expect": {
+    "tool": "propose_income_or_payment",
+    "args": {
+     "amount": "2260",
+     "customer": "Acme"
+    }
+   }
+  },
+  {
+   "text": "收到 Metro Commercial 货款 3390",
+   "expect": {
+    "tool": "propose_income_or_payment",
+    "args": {
+     "amount": "3390",
+     "customer": "Metro Commercial"
+    }
+   }
+  },
+  {
+   "text": "王先生 付了装修尾款 5,000",
+   "expect": {
+    "tool": "propose_income_or_payment",
+    "args": {
+     "amount": "5000"
+    }
+   }
+  },
+  {
+   "text": "收款 李太太 800",
+   "expect": {
+    "tool": "propose_income_or_payment",
+    "args": {
+     "amount": "800",
+     "customer": "李太太"
+    }
+   }
+  },
+  {
+   "text": "received 1200 from Bob's Bakery",
+   "expect": {
+    "tool": "propose_income_or_payment",
+    "args": {
+     "amount": "1200",
+     "customer": "Bob's Bakery"
+    }
+   }
+  },
+  {
+   "text": "got paid 450 by Smith",
+   "expect": {
+    "tool": "propose_income_or_payment",
+    "args": {
+     "amount": "450",
+     "customer": "Smith"
+    }
+   }
+  },
+  {
+   "text": "deposit 3,000 from Northwind",
+   "expect": {
+    "tool": "propose_income_or_payment",
+    "args": {
+     "amount": "3000",
+     "customer": "Northwind"
+    }
+   }
+  },
+  {
+   "text": "进账 1500 现金",
+   "expect": {
+    "tool": "propose_income_or_payment",
+    "args": {
+     "amount": "1500"
+    }
+   }
+  },
+  {
+   "text": "客户 Jane 转账 620",
+   "expect": {
+    "tool": "propose_income_or_payment",
+    "args": {
+     "amount": "620"
+    }
+   }
+  },
+  {
+   "text": "Acme paid invoice 2260",
+   "expect": {
+    "tool": "propose_income_or_payment",
+    "args": {
+     "amount": "2260"
+    }
+   }
+  },
+  {
+   "text": "开票 Acme 2000",
+   "expect": {
+    "tool": "propose_invoice",
+    "args": {
+     "customer": "Acme"
+    }
+   }
+  },
+  {
+   "text": "开张发票给 Metro Commercial 3000",
+   "expect": {
+    "tool": "propose_invoice",
+    "args": {
+     "customer": "Metro Commercial"
+    }
+   }
+  },
+  {
+   "text": "invoice Northwind 1500 for consulting",
+   "expect": {
+    "tool": "propose_invoice",
+    "args": {
+     "customer": "Northwind"
+    }
+   }
+  },
+  {
+   "text": "bill Bob's Bakery 640",
+   "expect": {
+    "tool": "propose_invoice",
+    "args": {
+     "customer": "Bob's Bakery"
+    }
+   }
+  },
+  {
+   "text": "给王先生开发票 4500 装修",
+   "expect": {
+    "tool": "propose_invoice",
+    "args": {}
+   }
+  },
+  {
+   "text": "create an invoice for Smith, 3 hours at 85",
+   "expect": {
+    "tool": "propose_invoice",
+    "args": {
+     "customer": "Smith"
+    }
+   }
+  },
+  {
+   "text": "开车 80 公里 拜访客户",
+   "expect": {
+    "tool": "propose_mileage_trip",
+    "args": {
+     "distance": "80"
+    }
+   }
+  },
+  {
+   "text": "今天跑了 35 公里 去建材市场",
+   "expect": {
+    "tool": "propose_mileage_trip",
+    "args": {
+     "distance": "35"
+    }
+   }
+  },
+  {
+   "text": "drove 120 km to the job site",
+   "expect": {
+    "tool": "propose_mileage_trip",
+    "args": {
+     "distance": "120"
+    }
+   }
+  },
+  {
+   "text": "42 miles to a client meeting",
+   "expect": {
+    "tool": "propose_mileage_trip",
+    "args": {
+     "distance": "42"
+    }
+   }
+  },
+  {
+   "text": "来回 18.5 公里 送货",
+   "expect": {
+    "tool": "propose_mileage_trip",
+    "args": {
+     "distance": "18.5"
+    }
+   }
+  },
+  {
+   "text": "昨天开车 250km 去 Kingston 工地",
+   "expect": {
+    "tool": "propose_mileage_trip",
+    "args": {
+     "distance": "250"
+    }
+   }
+  },
+  {
+   "text": "这个季度要交多少税",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {}
+   }
+  },
+  {
+   "text": "how much HST do I owe",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {}
+   }
+  },
+  {
+   "text": "下个月现金够不够",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {}
+   }
+  },
+  {
+   "text": "cash flow next 30 days",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {}
+   }
+  },
+  {
+   "text": "上个月在 Home Depot 花了多少",
+   "expect": {
+    "tool": "query_ledger",
+    "args": {}
+   }
+  },
+  {
+   "text": "show me all unpaid invoices",
+   "expect": {
+    "tool": "query_ledger",
+    "args": {}
+   }
+  },
+  {
+   "text": "find the Adobe charges",
+   "expect": {
+    "tool": "query_ledger",
+    "args": {}
+   }
+  },
+  {
+   "text": "Acme 还欠我多少钱",
+   "expect": {
+    "tool": "query_ledger",
+    "args": {}
+   }
+  },
+  {
+   "text": "买了点东西",
+   "expect": {
+    "tool": null,
+    "args": {}
+   }
+  },
+  {
+   "text": "帮我记一下",
+   "expect": {
+    "tool": null,
+    "args": {}
+   }
+  },
+  {
+   "text": "what about that thing yesterday",
+   "expect": {
+    "tool": null,
+    "args": {}
+   }
+  },
+  {
+   "text": "Staples 打印纸",
+   "expect": {
+    "tool": null,
+    "args": {}
+   }
+  },
+  {
+   "text": "退款 Amazon 45.99",
+   "expect": {
+    "tool": "propose_income_or_payment",
+    "args": {
+     "amount": "45.99"
+    }
+   }
+  },
+  {
+   "text": "Amazon refunded 45.99",
+   "expect": {
+    "tool": "propose_income_or_payment",
+    "args": {
+     "amount": "45.99"
+    }
+   }
+  },
+  {
+   "text": "保险 年费 1,860",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "1860"
+    }
+   }
+  },
+  {
+   "text": "WSIB premium 312.40",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "312.40"
+    }
+   }
+  },
+  {
+   "text": "accountant fee 750",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "750"
+    }
+   }
+  },
+  {
+   "text": "会计费 750",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "750"
+    }
+   }
+  },
+  {
+   "text": "这季要交多少税？",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {}
+   }
+  },
+  {
+   "text": "现在能放心花多少？",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {}
+   }
+  },
+  {
+   "text": "这个月赚了多少钱？",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {
+     "period": "month"
+    }
+   }
+  },
+  {
+   "text": "今年利润多少？",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {
+     "period": "year"
+    }
+   }
+  },
+  {
+   "text": "谁欠我钱？",
+   "expect": {
+    "tool": "query_ledger",
+    "args": {
+     "scope": "documents",
+     "doc_type": "invoice",
+     "open_only": true
+    }
+   }
+  },
+  {
+   "text": "各账户余额多少？",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {}
+   }
+  },
+  {
+   "text": "有没有重复记账？",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {}
+   }
+  },
+  {
+   "text": "今年里程抵扣多少？",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {}
+   }
+  },
+  {
+   "text": "/税",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {}
+   }
+  },
+  {
+   "text": "/可支配",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {}
+   }
+  },
+  {
+   "text": "过去 6 个月收入和支出按月",
+   "expect": {
+    "tool": "query_ledger",
+    "args": {
+     "group_by": "month"
+    }
+   }
+  },
+  {
+   "text": "今年钱花哪了",
+   "expect": {
+    "tool": "query_ledger",
+    "args": {
+     "group_by": "category",
+     "entry_kind": "expense"
+    }
+   }
+  },
+  {
+   "text": "按客户看今年收入",
+   "expect": {
+    "tool": "query_ledger",
+    "args": {
+     "group_by": "counterparty"
+    }
+   }
+  },
+  {
+   "text": "现在手上有多少钱",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {}
+   }
+  },
+  {
+   "text": "上季要交多少税？",
+   "expect": {
+    "tool": "get_tax_and_cashflow_status",
+    "args": {
+     "period_start": "2026-07-01",
+     "period_end": "2026-09-30"
+    }
+   }
+  },
+  {
+   "text": "Home Depot 买木料 339 含税",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "339",
+     "merchant": "Home Depot",
+     "amount_is_gross": true
+    }
+   }
+  },
+  {
+   "text": "收到 Lee 厨房尾款 4520",
+   "expect": {
+    "tool": "propose_income_or_payment",
+    "args": {
+     "amount": "4520",
+     "customer": "Lee"
+    }
+   }
+  },
+  {
+   "text": "Costco gas 85.40 免税",
+   "expect": {
+    "tool": "propose_expense",
+    "args": {
+     "amount": "85.40",
+     "merchant": "Costco",
+     "tax_rate": 0
+    }
+   }
+  },
+  {
+   "text": "今天开车 45 km 去 Mississauga 现场",
+   "expect": {
+    "tool": "propose_mileage_trip",
+    "args": {
+     "distance": "45"
+    }
+   }
+  },
+  {
+   "text": "开张发票给 Lee 3200",
+   "expect": {
+    "tool": "propose_invoice",
+    "args": {
+     "customer": "Lee"
+    }
+   }
+  }
+ ]
+}

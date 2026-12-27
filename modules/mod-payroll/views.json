@@ -1,0 +1,24 @@
+{
+  "cards": {
+    "employee": {
+      "schema": "ViewCardSchema/v1",
+      "title": "{{docNumber}} · {{payload.name}}",
+      "amounts": [
+        { "label": "每期应发", "field": "payload.grossPayCents", "role": "expense_red", "emphasis": true }
+      ],
+      "editable": ["payload.grossPayCents", "payload.frequency", "payload.province", "payload.state"],
+      "actionsFrom": "allowedActions"
+    },
+    "pay_run": {
+      "schema": "ViewCardSchema/v1",
+      "title": "{{docNumber}} · {{docDate}}",
+      "amounts": [
+        { "label": "实发净薪", "field": "subtotalCents", "role": "expense_red" },
+        { "label": "代扣税费与社保", "field": "taxCents", "role": "tax_blue" },
+        { "label": "用工总成本", "field": "totalCents", "role": "expense_red", "emphasis": true }
+      ],
+      "editable": ["docDate", "payload.memo"],
+      "actionsFrom": "allowedActions"
+    }
+  }
+}

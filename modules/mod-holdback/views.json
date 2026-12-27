@@ -1,0 +1,18 @@
+{
+  "cards": {
+    "progress_claim": {
+      "schema": "ViewCardSchema/v1",
+      "openLabel": "开进度单",
+      "title": "{{docNumber}} · {{payload.customerName}}（{{payload.projectName}}）",
+      "amounts": [
+        { "label": "施工净额", "field": "subtotalCents", "role": "income_green" },
+        { "label": "销项税额", "field": "taxCents", "role": "tax_blue" },
+        { "label": "扣留质保金", "field": "payload.holdback_cents", "role": "neutral" },
+        { "label": "本期即收款", "field": "payload.payable_now_cents", "role": "income_green" },
+        { "label": "单据总计", "field": "totalCents", "role": "income_green", "emphasis": true }
+      ],
+      "editable": ["payload.progressAmount", "payload.holdbackBps", "dueDate", "payload.memo"],
+      "actionsFrom": "allowedActions"
+    }
+  }
+}

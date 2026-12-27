@@ -1,0 +1,12 @@
+{
+  "maxLines": 800,
+  "scan": ["apps/web/src", "apps/web/sw.js", "workers/obb-cloud/src", "workers/obb-site/src", "crates/obb-core/js", "modules", "scripts"],
+  "skip": "(^|/)(node_modules|kernel|dist|build|target|generated|test)(/|$)|\\.test\\.|\\.d\\.ts$",
+  "aliases": {},
+  "rules": [
+    ["crates/obb-core/js/", ["apps/", "workers/", "modules/"], "内核 JS 包装层是最底层，不得引用前端 / Worker / 模块"],
+    ["modules/", ["apps/", "workers/"], "功能模块包不得引用前端或 Worker"],
+    ["workers/", ["apps/"], "Worker 不得引用前端代码"],
+    ["apps/web/src/", ["workers/", "scripts/"], "前端不得引用 Worker 或构建脚本"]
+  ]
+}

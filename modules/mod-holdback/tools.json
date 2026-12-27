@@ -1,0 +1,39 @@
+[
+  {
+    "name": "propose_progress_claim",
+    "handler": "capsule.propose_doc",
+    "docType": "progress_claim",
+    "tier": 1,
+    "description": "Draft a construction/project progress billing claim with automatic holdback retainage calculation in integer cents. Creates a pending proposal card; owner confirms in-app.",
+    "inputSchema": {
+      "type": "object",
+      "required": ["idempotency_key", "customerName", "projectName", "progressAmount"],
+      "properties": {
+        "idempotency_key": { "type": "string" },
+        "dry_run": { "type": "boolean", "default": false },
+        "customerName": { "type": "string", "description": "Client or general contractor name." },
+        "projectName": { "type": "string", "description": "Site or project name." },
+        "progressAmount": { "type": ["string", "number"], "description": "Pre-tax progress billing amount in major currency units, e.g. \"10000.00\"." },
+        "holdbackBps": { "type": "integer", "default": 1000, "description": "Retainage / holdback in basis points (1000 = 10%)." },
+        "date": { "type": "string", "format": "date" },
+        "terms_days": { "type": "integer", "default": 30 },
+        "tax_exempt": { "type": "boolean", "default": false },
+        "memo": { "type": "string" },
+        "reasoning": { "type": "string" },
+        "source_ref": { "type": "string" }
+      }
+    }
+  },
+  {
+    "name": "query_progress_claims",
+    "handler": "capsule.query_docs",
+    "tier": 0,
+    "description": "List progress billing claims and open holdback balances.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "status": { "type": "string" }
+      }
+    }
+  }
+]

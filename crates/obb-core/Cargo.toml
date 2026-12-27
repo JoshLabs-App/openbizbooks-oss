@@ -1,0 +1,30 @@
+[package]
+name = "obb-core"
+version = "0.1.0"
+edition = "2021"
+description = "OpenBizBooks Deterministic Accounting, Tax, Payroll, Module Registry, AI Proposal & OpLog Microkernel"
+
+[lib]
+name = "obb_core"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+# P0-6 官方税包 Ed25519 验签（只验不签；私钥永不进内核/仓库，见 docs/TAXPACK-SIGNING.md）。
+# 关掉 fast 预计算表保 WASM 体积；签名代码未用部分由 LTO 裁掉。
+ed25519-dalek = { version = "2.2", default-features = false, features = ["alloc"] }
+
+[dev-dependencies]
+# 测试里用测试钥匙对签名，证明错钥匙/篡改签名被拒（生产代码只验签）。
+ed25519-dalek = { version = "2.2", default-features = false, features = ["alloc"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+sqlite-wasm-rs = { version = "0.6", default-features = false }

@@ -1,0 +1,51 @@
+[
+  {
+    "name": "propose_invoice",
+    "handler": "invoicing.propose_invoice",
+    "tier": 1,
+    "description": "Draft a new invoice or update an existing DRAFT invoice. Supports line-level tax rates, prices_include_tax, line notes, document_locale (zh/en/fr), customer terms and private merchantNote. Kernel computes every line amount, subtotal, sales tax and total in integer cents.",
+    "inputSchema": {
+      "type": "object",
+      "required": ["idempotency_key", "customer", "lines"],
+      "properties": {
+        "idempotency_key": { "type": "string" },
+        "dry_run": { "type": "boolean", "default": false },
+        "invoice_id": { "type": "string" },
+        "contract_id": { "type": "string" },
+        "customer": { "type": "string" },
+        "customer_email": { "type": "string" },
+        "customer_phone": { "type": "string" },
+        "customer_address": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "due_date": { "type": "string", "format": "date" },
+        "terms_days": { "type": "integer", "minimum": 0, "default": 30 },
+        "prices_include_tax": { "type": "boolean", "default": false },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["description", "unit_price"],
+            "properties": {
+              "description": { "type": "string" },
+              "quantity": { "type": ["number", "string"], "default": 1 },
+              "unit_price": { "type": ["number", "string"] },
+              "tax_rate": { "type": "number" },
+              "line_note": { "type": "string" },
+              "line_private_note": { "type": "string" }
+            }
+          }
+        },
+        "tax_rate": { "type": "number" },
+        "tax_exempt": { "type": "boolean", "default": false },
+        "memo": { "type": "string" },
+        "notes": { "type": "string" },
+        "merchant_note": { "type": "string" },
+        "document_locale": { "type": "string", "enum": ["zh", "en", "fr"], "default": "zh" },
+        "etransfer_email": { "type": "string" },
+        "reasoning": { "type": "string" },
+        "source_ref": { "type": "string" }
+      }
+    }
+  }
+]

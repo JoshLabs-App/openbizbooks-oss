@@ -1,0 +1,91 @@
+[
+  {
+    "name": "propose_project",
+    "handler": "projects.propose_project",
+    "tier": 1,
+    "readOnlyHint": false,
+    "description": "Create or update a project / job order (name, customer, budget, start_date, end_date, status). Stages a pending proposal card in ai_proposals for 1-second owner confirmation; supports dry_run and idempotency_key.",
+    "inputSchema": {
+      "type": "object",
+      "required": ["idempotency_key"],
+      "properties": {
+        "idempotency_key": {
+          "type": "string",
+          "description": "Stable unique key for this user intent. Retrying with the same key never creates a duplicate."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "default": false,
+          "description": "Simulate only: validates and returns card preview without staging."
+        },
+        "project_id": {
+          "type": "string",
+          "description": "Existing project document id or PRJ-number to update (only while in draft). Omit to create a new project."
+        },
+        "name": {
+          "type": "string",
+          "description": "Project or job order name (required when creating a new project)."
+        },
+        "customer": {
+          "type": "string",
+          "description": "Customer display name (matches contacts)."
+        },
+        "budget": {
+          "type": ["string", "number"],
+          "description": "Total cost budget in major currency units as a decimal string, e.g. \"5000.00\"."
+        },
+        "start_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Project start date YYYY-MM-DD (default today)."
+        },
+        "end_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Target or actual end date YYYY-MM-DD."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "on_hold", "completed", "cancelled"],
+          "default": "active",
+          "description": "Operational project lifecycle status."
+        },
+        "memo": {
+          "type": "string"
+        },
+        "reasoning": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_project_profitability",
+    "handler": "projects.get_profitability",
+    "tier": 0,
+    "readOnlyHint": true,
+    "description": "Read-only: compute deterministic integer-cent project P&L (posted revenue, cost breakdown across direct expenses, materials, labor and mileage, gross profit, margin in bps, budget used in bps, over-budget flag) plus most-profitable and over-budget rankings.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "description": "Optional project id or docNumber (e.g. PRJ-0001) to query one project; omit for all projects and rankings."
+        },
+        "include_void": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include voided project documents when listing all projects."
+        },
+        "sort_by": {
+          "type": "string",
+          "enum": ["gross_profit", "margin_bps", "budget_used_bps", "revenue", "cost"],
+          "description": "Optional ordering for the projects array."
+        }
+      }
+    }
+  }
+]

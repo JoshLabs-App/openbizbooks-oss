@@ -1,0 +1,13 @@
+{
+  "id": "mod-assets",
+  "name": "固定资产与折旧",
+  "summary": "登记固定资产，按加拿大 CRA CCA（Class 8/10/10.1/12/50）或美国 IRS Section 179 测算年度折旧表与税盾",
+  "kind": "feature",
+  "version": "0.1.0",
+  "countries": ["CA", "US"],
+  "dependencies": [],
+  "entry": "tools.json",
+  "parts": ["schema.json", "tools.json", "probes.json", "views.json"],
+  "docTypes": ["fixed_asset"],
+  "permissions": []
+}

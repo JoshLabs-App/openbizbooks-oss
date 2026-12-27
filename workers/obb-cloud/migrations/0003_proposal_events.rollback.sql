@@ -1,0 +1,12 @@
+-- 回滚 0003_proposal_events.sql：只删 P0-4 新增的表（回执/回调/订阅记录，丢了不影响账本和收件箱）。
+DROP INDEX IF EXISTS idx_push_subscriptions_user;
+DROP TABLE IF EXISTS push_subscriptions;
+DROP TABLE IF EXISTS owner_notify_state;
+DROP INDEX IF EXISTS idx_mcp_webhook_deliveries_due;
+DROP TABLE IF EXISTS mcp_webhook_deliveries;
+DROP INDEX IF EXISTS idx_mcp_webhooks_user_book;
+DROP TABLE IF EXISTS mcp_webhooks;
+DROP TABLE IF EXISTS mcp_inbox_connections;
+DROP INDEX IF EXISTS idx_mcp_resolutions_proposal;
+DROP INDEX IF EXISTS idx_mcp_resolutions_user;
+DROP TABLE IF EXISTS mcp_proposal_resolutions;
