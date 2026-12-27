@@ -25,7 +25,7 @@ OpenBizBooks never generates payment links and never touches your money.
 
 ## Official cloud vs self-hosted
 
-- **Official cloud (openbizbooks.com)** — free to start. Managed sync,
+- **Official cloud ([openbizbooks.com](https://openbizbooks.com/))** — free to start. Managed sync,
   backups, email sign-in, push/email reminders, desktop apps for Mac/Windows,
   and updates handled for you. Most people should use this.
 - **Self-hosted (this repo)** — run the web app, kernel and Cloudflare
@@ -65,7 +65,7 @@ CPP/EI/T4/T4A/汇缴工作表）／**老板定边界**（默认逐张确认；�
 
 ## 官方云版 vs 自托管
 
-- **官方云版（openbizbooks.com）**：免费开始。托管同步、备份、邮箱登录、
+- **官方云版（[openbizbooks.com](https://openbizbooks.com/)）**：免费开始。托管同步、备份、邮箱登录、
   推送/邮件提醒、Mac/Windows 桌面版与自动更新都替你打理。多数人用这个。
 - **自托管（本仓库）**：自己跑 web 应用、内核与 Cloudflare workers，
   自己运营、自己保障安全、自己备份。AGPL-3.0：以网络服务形式提供修改版时，
