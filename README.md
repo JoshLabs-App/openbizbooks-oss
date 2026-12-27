@@ -1,5 +1,14 @@
 # OpenBizBooks — give your AI a finance brain and a real ledger
 
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+[![MCP](https://img.shields.io/badge/MCP-Remote%20Server-green.svg)](https://openbizbooks.com/developers)
+[![Free to start](https://img.shields.io/badge/Free-to%20start-brightgreen.svg)](https://openbizbooks.com)
+[![CI](https://github.com/JoshLabs-App/openbizbooks-oss/actions/workflows/ci.yml/badge.svg)](https://github.com/JoshLabs-App/openbizbooks-oss/actions/workflows/ci.yml)
+
+**Your AI bookkeeping colleague: Muse, ChatGPT and Claude do the entries, so you stop typing them in one by one. What we open-sourced is the software — not your ledger. Transparent, auditable, no backdoors; your books stay yours.**
+
+**AI 时代的财务同事：Muse / ChatGPT / Claude 帮你记账，不再一条一条录入。开源的是软件，不是你的账本——透明可查、无后门，账本只属于你。**
+
 **Muse + finance = an AI finance teammate. ChatGPT + finance and Claude + finance too.**
 
 Your AI talks and operates; OpenBizBooks is the ledger underneath it. Connect
